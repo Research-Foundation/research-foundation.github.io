@@ -862,7 +862,7 @@
   }
 
   const questionsData = [
-  { "id": 1, "q": "1. តើមីក្រូជីវវិទ្យា (Microbiology) សិក្សាអំពីអ្វី?",
+  { "id": 1, "q": "1. តើមីក្រូជីវសាស្ត្រ (Microbiology) សិក្សាអំពីអ្វី?",
     "options": [
       { "key": "A", "text": "ក. ការសិក្សាអំពីសត្វធំៗ" },
       { "key": "B", "text": "ខ. ការសិក្សាអំពីអតិសុខុមប្រាណ" },
@@ -1043,6 +1043,51 @@
       { "key": "C", "text": "គ. Viroid មាន DNA និង Capsid" },
       { "key": "D", "text": "ឃ. Viroid ជាបាក់តេរីមួយប្រភេទ" } ], "ans": "B" }
   ];
+
+  /* ================= RANDOMIZE ANSWER POSITIONS ================= */
+  const KH_LETTERS = { A: 'ក', B: 'ខ', C: 'គ', D: 'ឃ' };
+  const OPTION_KEYS = ['A', 'B', 'C', 'D'];
+  const FIXED_ORDER_IDS = [4]; // numeric options (២, ៣, ៤, ៥) stay in order
+
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function randomizeQuestions() {
+    const movable = questionsData.filter(q => !FIXED_ORDER_IDS.includes(q.id));
+
+    // Balanced target positions: A, B, C, D appear about equally, in random order
+    const targets = shuffleArray(movable.map((_, i) => OPTION_KEYS[i % 4]));
+
+    movable.forEach((item, i) => {
+      // Strip the old "ក. / ខ. / គ. / ឃ." prefix
+      const stripped = item.options.map(o => ({
+        key: o.key,
+        text: o.text.replace(/^[ក-ឃ]\.\s*/, '')
+      }));
+
+      const correct = stripped.find(o => o.key === item.ans);
+      const others = shuffleArray(stripped.filter(o => o.key !== item.ans));
+
+      // Put the correct answer at its target position
+      const pos = OPTION_KEYS.indexOf(targets[i]);
+      const arranged = [...others];
+      arranged.splice(pos, 0, correct);
+
+      // Relabel A-D with ក-ឃ
+      item.options = arranged.map((o, idx) => ({
+        key: OPTION_KEYS[idx],
+        text: `${KH_LETTERS[OPTION_KEYS[idx]]}. ${o.text}`
+      }));
+      item.ans = targets[i];
+    });
+  }
+
+  randomizeQuestions();
 
   const qContainer = document.getElementById('questionsContainer');
   questionsData.forEach(item => {
