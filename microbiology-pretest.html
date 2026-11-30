@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Kantumruy+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Moul&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  
+
   <!-- បណ្ណាល័យ Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <!-- បណ្ណាល័យ html2canvas និង jsPDF -->
@@ -138,7 +138,7 @@
     .level-badge { display: inline-block; padding: 6px 18px; border-radius: 20px; font-weight: 700; font-size: 1rem; margin-bottom: 12px; }
     .chart-container { position: relative; max-width: 650px; margin: 20px auto 0 auto; height: 320px; }
 
-    /* ================= NEW LUXURY CERTIFICATE DESIGN ================= */
+    /* ================= LUXURY CERTIFICATE DESIGN ================= */
     .certificate-wrapper { display: none; margin-top: 36px; text-align: center; }
     .cert-scroll { overflow-x: auto; padding-bottom: 10px; display: flex; justify-content: center; }
     .cert-actions { display: flex; justify-content: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
@@ -168,7 +168,6 @@
       overflow: hidden;
     }
 
-    /* Double Gold & Navy Border */
     .certificate-card::before {
       content: '';
       position: absolute;
@@ -184,7 +183,6 @@
       pointer-events: none;
     }
 
-    /* Corner Luxury Ornaments */
     .cert-corner-ornament {
       position: absolute;
       width: 44px;
@@ -197,7 +195,6 @@
     .c-bl { bottom: 8px; left: 8px; border-bottom: 5px solid #0f3460; border-left: 5px solid #0f3460; }
     .c-br { bottom: 8px; right: 8px; border-bottom: 5px solid #0f3460; border-right: 5px solid #0f3460; }
 
-    /* Top Left Modern Geometric Accents */
     .cert-top-shapes {
       position: absolute;
       top: 0;
@@ -208,7 +205,6 @@
       z-index: 1;
     }
 
-    /* Left Scientific Watermark (Microscope & DNA) */
     .cert-watermark-left {
       position: absolute;
       top: 130px;
@@ -220,7 +216,6 @@
       z-index: 1;
     }
 
-    /* Right Botanical Watermark */
     .cert-watermark-right {
       position: absolute;
       top: 170px;
@@ -232,7 +227,6 @@
       z-index: 1;
     }
 
-    /* Golden Trophy Badge (Top Right) */
     .cert-gold-badge {
       position: absolute;
       top: 86px;
@@ -333,7 +327,6 @@
       font-weight: 700;
     }
 
-    /* Bottom Signatures & Stamp Layout */
     .cert-bottom-grid {
       display: grid;
       grid-template-columns: 240px 1fr 240px;
@@ -343,7 +336,6 @@
     }
     .cert-bottom-block { text-align: center; }
 
-    /* Red Stamp Seal */
     .cert-stamp-badge {
       width: 78px;
       height: 78px;
@@ -364,7 +356,6 @@
     .stamp-mid { font-size: 0.62rem; margin: 1px 0; color: #dc2626; line-height: 1; }
     .stamp-bot { font-size: 0.55rem; font-weight: 700; line-height: 1.2; }
 
-    /* Middle QR */
     .cert-qr-center-wrap {
       display: flex;
       flex-direction: column;
@@ -406,7 +397,6 @@
       word-break: break-all;
     }
 
-    /* Right Signature */
     .sig-img-wrap { height: 48px; display: flex; align-items: flex-end; justify-content: center; }
     .sig-svg-image { height: 46px; width: auto; display: block; }
     .sig-divider { border-top: 1.5px solid #94a3b8; margin-top: 3px; padding-top: 3px; }
@@ -611,7 +601,7 @@
     </div>
   </div>
 
-  <!-- ================= វិញ្ញាបនបត្រ (REDESIGNED LUXURY) ================= -->
+  <!-- ================= វិញ្ញាបនបត្រ ================= -->
   <div id="certificateWrapper" class="certificate-wrapper">
     <div class="cert-actions">
       <button type="button" id="btnDownloadCert" class="btn-cert-download" onclick="downloadCertificatePDF()">📥 ទាញយកវិញ្ញាបនបត្រ (Download PDF)</button>
@@ -621,22 +611,18 @@
 
     <div class="cert-scroll">
       <div id="certificateCard" class="certificate-card">
-        <!-- Corner Frame Ornaments -->
         <div class="cert-corner-ornament c-tl"></div>
         <div class="cert-corner-ornament c-tr"></div>
         <div class="cert-corner-ornament c-bl"></div>
         <div class="cert-corner-ornament c-br"></div>
 
-        <!-- Top Left Curved Geometric Accent SVG -->
         <svg class="cert-top-shapes" viewBox="0 0 320 140" fill="none">
           <path d="M-20,0 C80,20 160,80 230,0 L0,0 Z" fill="#0f3460" opacity="0.95"/>
           <path d="M-30,0 C70,40 180,105 280,0 L0,0 Z" fill="#b45309" opacity="0.35"/>
           <path d="M-10,0 C90,10 140,55 200,0 L0,0 Z" fill="#eab308" opacity="0.5"/>
         </svg>
 
-        <!-- Left Scientific Watermark (Microscope & DNA) -->
         <svg class="cert-watermark-left" viewBox="0 0 200 350" fill="none" stroke="#0284c7" stroke-width="2.2">
-          <!-- DNA Helix -->
           <path d="M40,20 Q80,50 40,80 T40,140 T40,200" stroke-linecap="round"/>
           <path d="M80,20 Q40,50 80,80 T80,140 T80,200" stroke-linecap="round"/>
           <line x1="45" y1="35" x2="75" y2="35"/>
@@ -645,7 +631,6 @@
           <line x1="42" y1="95" x2="78" y2="95"/>
           <line x1="50" y1="110" x2="70" y2="110"/>
           <line x1="42" y1="125" x2="78" y2="125"/>
-          <!-- Microscope -->
           <circle cx="90" cy="225" r="14" fill="#0284c7" fill-opacity="0.2"/>
           <rect x="76" y="240" width="28" height="42" rx="4" fill="#0284c7" fill-opacity="0.25"/>
           <path d="M50,330 L130,330 L120,315 L60,315 Z" fill="#0284c7" fill-opacity="0.3"/>
@@ -653,7 +638,6 @@
           <line x1="90" y1="210" x2="115" y2="175" stroke-width="5"/>
         </svg>
 
-        <!-- Right Botanical Watermark (Leaves) -->
         <svg class="cert-watermark-right" viewBox="0 0 150 300" fill="#059669">
           <path d="M80,260 Q60,180 120,120 Q100,190 80,260 Z" opacity="0.3"/>
           <path d="M90,240 Q130,190 145,140 Q110,180 90,240 Z" opacity="0.25"/>
@@ -662,24 +646,18 @@
           <path d="M60,150 Q25,110 30,70 Q50,105 60,150 Z" opacity="0.2"/>
         </svg>
 
-        <!-- Golden Trophy Ribbon Badge (SVG Exact Replica) -->
         <svg class="cert-gold-badge" viewBox="0 0 140 200" fill="none">
-          <!-- Blue Ribbons -->
           <path d="M42,120 L25,185 L50,170 L70,185 L56,120 Z" fill="#0f3460"/>
           <path d="M98,120 L115,185 L90,170 L70,185 L84,120 Z" fill="#162a45"/>
-          <!-- Rosette Petals Outer -->
           <circle cx="70" cy="72" r="54" fill="url(#goldGrad)" stroke="#78350f" stroke-width="1.5"/>
-          <!-- Rosette Inner Rim -->
           <circle cx="70" cy="72" r="44" fill="#0a192f" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="3,2"/>
           <circle cx="70" cy="72" r="38" fill="url(#goldGradDark)"/>
-          <!-- Trophy Icon inside -->
           <path d="M58,54 L82,54 L80,68 C79,76 74,80 70,80 C66,80 61,76 60,68 Z" fill="#fbbf24" stroke="#78350f" stroke-width="1"/>
           <path d="M58,57 C52,57 50,65 55,70 C57,72 59,72 60,71" stroke="#fbbf24" stroke-width="1.8" fill="none"/>
           <path d="M82,57 C88,57 90,65 85,70 C83,72 81,72 80,71" stroke="#fbbf24" stroke-width="1.8" fill="none"/>
           <rect x="67" y="80" width="6" height="8" fill="#fbbf24"/>
           <rect x="62" y="88" width="16" height="4" rx="1" fill="#f59e0b"/>
           <polygon points="70,58 72,63 77,63 73,66 75,71 70,68 65,71 67,66 63,63 68,63" fill="#ffffff"/>
-          <!-- Laurel Wreath in Medal -->
           <path d="M50,78 C48,65 52,55 56,50" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/>
           <path d="M90,78 C92,65 88,55 84,50" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/>
           <defs>
@@ -698,18 +676,16 @@
         </svg>
 
         <div class="cert-inner-content">
-          <!-- Top Header -->
           <div class="cert-header">
-            <img id="certLogo" 
-                 src="https://raw.githubusercontent.com/Research-Foundation/research-foundation.github.io/main/logo.png" 
-                 alt="Research Foundation Logo" 
-                 class="cert-rf-logo" 
+            <img id="certLogo"
+                 src="https://raw.githubusercontent.com/Research-Foundation/research-foundation.github.io/main/logo.png"
+                 alt="Research Foundation Logo"
+                 class="cert-rf-logo"
                  crossorigin="anonymous"
                  onerror="this.src='logo.png'">
             <div class="cert-rf-name">RESEARCH FOUNDATION</div>
             <div class="cert-rf-motto">KNOWLEDGE • INNOVATION • IMPACT</div>
 
-            <!-- Khmer Laurel Title -->
             <div style="display:inline-flex; align-items:center; justify-content:center; gap:14px; margin-top:2px;">
               <span style="font-size:1.4rem; color:#b45309;">🌾</span>
               <div class="cert-title-km">វិញ្ញាបនបត្រជោគជ័យ</div>
@@ -718,20 +694,17 @@
             <div class="cert-title-en">CERTIFICATE OF ACHIEVEMENT</div>
           </div>
 
-          <!-- Body Info -->
           <div class="cert-body-section">
             <div class="cert-presented-txt">វិញ្ញាបនបត្រនេះត្រូវបានប្រគល់ជូន</div>
             <div id="certStudentName" class="cert-recipient-name">ឈ្មោះនិស្សិត</div>
-            
+
             <div class="cert-main-desc">
               បានបញ្ចប់ការធ្វើតេស្តក្រោយការរៀន (Post-test) នៃមុខវិជ្ជា <strong>«មីក្រូជីវសាស្ត្រ(Microbiology)»</strong><br>
               ដោយទទួលបានលទ្ធផលពិន្ទុ <span class="cert-score-box" id="certScoreText">25/30 (83.3%)</span> ដែលបញ្ជាក់ពីការយល់ដឹងល្អប្រសើរ។
             </div>
           </div>
 
-          <!-- Bottom Grid: Seal, QR, Signature -->
           <div class="cert-bottom-grid">
-            <!-- Left: Red Official Stamp -->
             <div class="cert-bottom-block">
               <div class="cert-stamp-badge">
                 <span class="stamp-top">RESEARCH</span>
@@ -746,14 +719,12 @@
               </div>
             </div>
 
-            <!-- Center: QR Code & ID Tag -->
             <div class="cert-bottom-block cert-qr-center-wrap">
               <div class="cert-qr-box" id="certQrContainer" title="Scan to Verify Certificate"></div>
               <div id="certIdDisplay" class="cert-id-badge">ID: RF-MIC-2026-XXXX</div>
-              <a id="certVerifyUrlLink" href="#" target="_blank" class="cert-verify-link-wrap">🔗 verify at: researchfoundation.top/microbiology-pretest.html?cert_id=...</a>
+              <a id="certVerifyUrlLink" href="#" target="_blank" class="cert-verify-link-wrap">🔗 verify at: researchfoundation.top/?cert_id=...</a>
             </div>
 
-            <!-- Right: Teacher Signature -->
             <div class="cert-bottom-block">
               <div class="sig-img-wrap">
                 <img class="sig-svg-image" width="70" height="52" alt="Signature"
@@ -846,12 +817,14 @@
 </div>
 
 <script>
+  /* ================= CONFIG ================= */
   const FIREBASE_DB_URL = "https://water-quality-test-91aa2-default-rtdb.asia-southeast1.firebasedatabase.app";
-  const DB_PATH = "biology_assessment_records";
+  const DB_PATH = "microbiology_records";          // ត្រូវតែដូចគ្នានឹង Firebase Rules
+  const LOCAL_KEY = "microbiology_records_cache";  // cache ក្នុង browser តែប៉ុណ្ណោះ
   const ADMIN_PASSWORD = "admin123";
   const TEST_DURATION_MINUTES = 45;
   const GITHUB_LOGO_URL = "https://raw.githubusercontent.com/Research-Foundation/research-foundation.github.io/main/logo.png";
-  
+
   const VERIFY_BASE_URL = window.location.origin + window.location.pathname;
 
   let timeRemaining = TEST_DURATION_MINUTES * 60;
@@ -889,729 +862,201 @@
   }
 
   const questionsData = [
-  {
-    "id": 1,
-    "q": "1. តើមីក្រូជីវវិទ្យា (Microbiology) សិក្សាអំពីអ្វី?",
+  { "id": 1, "q": "1. តើមីក្រូជីវវិទ្យា (Microbiology) សិក្សាអំពីអ្វី?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. ការសិក្សាអំពីសត្វធំៗ"
-      },
-      {
-        "key": "B",
-        "text": "ខ. ការសិក្សាអំពីអតិសុខុមប្រាណ"
-      },
-      {
-        "key": "C",
-        "text": "គ. ការសិក្សាអំពីរុក្ខជាតិធំៗ"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. ការសិក្សាអំពីភូគព្ភសាស្ត្រ"
-      }
-    ],
-    "ans": "B"
-  },
-  {
-    "id": 2,
-    "q": "2. តើឧបករណ៍ណាដែលប្រើសម្រាប់សង្កេតមើលមីក្រូសារពាង្គកាយ?",
+      { "key": "A", "text": "ក. ការសិក្សាអំពីសត្វធំៗ" },
+      { "key": "B", "text": "ខ. ការសិក្សាអំពីអតិសុខុមប្រាណ" },
+      { "key": "C", "text": "គ. ការសិក្សាអំពីរុក្ខជាតិធំៗ" },
+      { "key": "D", "text": "ឃ. ការសិក្សាអំពីភូគព្ភសាស្ត្រ" } ], "ans": "B" },
+  { "id": 2, "q": "2. តើឧបករណ៍ណាដែលប្រើសម្រាប់សង្កេតមើលមីក្រូសារពាង្គកាយ?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. តេឡេស្កុប (Telescope)"
-      },
-      {
-        "key": "B",
-        "text": "ខ. ម៉ាស៊ីនថ្លឹង (Balance)"
-      },
-      {
-        "key": "C",
-        "text": "គ. មីក្រូទស្សន៍ (Microscope)"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. ម៉ាស៊ីនវាស់ pH (pH meter)"
-      }
-    ],
-    "ans": "C"
-  },
-  {
-    "id": 3,
-    "q": "3. តើអ្នកវិទ្យាសាស្ត្រណាដែលល្បីល្បាញក្នុងការសង្កេតឃើញមីក្រូសារពាង្គកាយតាមរយៈមីក្រូទស្សន៍ដំបូងៗ?",
+      { "key": "A", "text": "ក. តេឡេស្កុប (Telescope)" },
+      { "key": "B", "text": "ខ. ម៉ាស៊ីនថ្លឹង (Balance)" },
+      { "key": "C", "text": "គ. មីក្រូទស្សន៍ (Microscope)" },
+      { "key": "D", "text": "ឃ. ម៉ាស៊ីនវាស់ pH (pH meter)" } ], "ans": "C" },
+  { "id": 3, "q": "3. តើអ្នកវិទ្យាសាស្ត្រណាដែលល្បីល្បាញក្នុងការសង្កេតឃើញមីក្រូសារពាង្គកាយតាមរយៈមីក្រូទស្សន៍ដំបូងៗ?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. Louis Pasteur"
-      },
-      {
-        "key": "B",
-        "text": "ខ. Robert Koch"
-      },
-      {
-        "key": "C",
-        "text": "គ. Antonie van Leeuwenhoek"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. Alexander Fleming"
-      }
-    ],
-    "ans": "C"
-  },
-  {
-    "id": 4,
-    "q": "4. តើ Taxonomy រួមមានសកម្មភាពសំខាន់ៗប៉ុន្មាន?",
+      { "key": "A", "text": "ក. Louis Pasteur" },
+      { "key": "B", "text": "ខ. Robert Koch" },
+      { "key": "C", "text": "គ. Antonie van Leeuwenhoek" },
+      { "key": "D", "text": "ឃ. Alexander Fleming" } ], "ans": "C" },
+  { "id": 4, "q": "4. តើ Taxonomy រួមមានសកម្មភាពសំខាន់ៗប៉ុន្មាន?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. ២"
-      },
-      {
-        "key": "B",
-        "text": "ខ. ៣"
-      },
-      {
-        "key": "C",
-        "text": "គ. ៤"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. ៥"
-      }
-    ],
-    "ans": "B"
-  },
-  {
-    "id": 5,
-    "q": "5. តើអ្វីជាគោលបំណងសំខាន់នៃការដាក់ឈ្មោះវិទ្យាសាស្ត្រ (Scientific nomenclature)?",
+      { "key": "A", "text": "ក. ២" },
+      { "key": "B", "text": "ខ. ៣" },
+      { "key": "C", "text": "គ. ៤" },
+      { "key": "D", "text": "ឃ. ៥" } ], "ans": "B" },
+  { "id": 5, "q": "5. តើអ្វីជាគោលបំណងសំខាន់នៃការដាក់ឈ្មោះវិទ្យាសាស្ត្រ (Scientific nomenclature)?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. បង្កើនទំហំរបស់មីក្រុប"
-      },
-      {
-        "key": "B",
-        "text": "ខ. កំណត់ល្បឿនលូតលាស់របស់មីក្រុប"
-      },
-      {
-        "key": "C",
-        "text": "គ. ធ្វើឱ្យមានភាពច្បាស់លាស់ក្នុងការហៅឈ្មោះ និងជៀសវាងការភាន់ច្រឡំ"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. បង្កើនសមត្ថភាពបង្កជំងឺ"
-      }
-    ],
-    "ans": "C"
-  },
-  {
-    "id": 6,
-    "q": "6. តើវិធីសាស្ត្រ PCR (Polymerase Chain Reaction) ត្រូវបានប្រើសម្រាប់អ្វី?",
+      { "key": "A", "text": "ក. បង្កើនទំហំរបស់មីក្រុប" },
+      { "key": "B", "text": "ខ. កំណត់ល្បឿនលូតលាស់របស់មីក្រុប" },
+      { "key": "C", "text": "គ. ធ្វើឱ្យមានភាពច្បាស់លាស់ក្នុងការហៅឈ្មោះ និងជៀសវាងការភាន់ច្រឡំ" },
+      { "key": "D", "text": "ឃ. បង្កើនសមត្ថភាពបង្កជំងឺ" } ], "ans": "C" },
+  { "id": 6, "q": "6. តើវិធីសាស្ត្រ PCR (Polymerase Chain Reaction) ត្រូវបានប្រើសម្រាប់អ្វី?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. វាស់សីតុណ្ហភាព"
-      },
-      {
-        "key": "B",
-        "text": "ខ. បង្កើនចំនួនអង្កត់នៃ DNA តម្រូវតាមការប្រើប្រាស់"
-      },
-      {
-        "key": "C",
-        "text": "គ. វាស់កម្រិត pH"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. វាស់ទំហំកោសិកា"
-      }
-    ],
-    "ans": "B"
-  },
-  {
-    "id": 7,
-    "q": "7. តើវិធីសាស្ត្រ MALDI-TOF MS ត្រូវបានប្រើប្រាស់ជាចម្បងសម្រាប់អ្វី?",
+      { "key": "A", "text": "ក. វាស់សីតុណ្ហភាព" },
+      { "key": "B", "text": "ខ. បង្កើនចំនួនច្បាប់ចម្លងនៃ DNA" },
+      { "key": "C", "text": "គ. វាស់កម្រិត pH" },
+      { "key": "D", "text": "ឃ. វាស់ទំហំកោសិកា" } ], "ans": "B" },
+  { "id": 7, "q": "7. តើវិធីសាស្ត្រ MALDI-TOF MS ត្រូវបានប្រើប្រាស់ជាចម្បងសម្រាប់អ្វី?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. កំណត់អត្តសញ្ញាណមីក្រុបតាមលក្ខណៈទម្រង់ប្រូតេអ៊ីន"
-      },
-      {
-        "key": "B",
-        "text": "ខ. វាស់សម្ពាធខ្យល់"
-      },
-      {
-        "key": "C",
-        "text": "គ. កំណត់សីតុណ្ហភាពលូតលាស់"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. រាប់ចំនួនកោសិកាដោយផ្ទាល់"
-      }
-    ],
-    "ans": "A"
-  },
-  {
-    "id": 8,
-    "q": "8. តើលក្ខណៈសំខាន់មួយរបស់កោសិកាប្រូការីយ៉ូត (Prokaryotic cell) គឺអ្វី?",
+      { "key": "A", "text": "ក. កំណត់អត្តសញ្ញាណមីក្រុបតាមលក្ខណៈទម្រង់ប្រូតេអ៊ីន" },
+      { "key": "B", "text": "ខ. វាស់សម្ពាធខ្យល់" },
+      { "key": "C", "text": "គ. កំណត់សីតុណ្ហភាពលូតលាស់" },
+      { "key": "D", "text": "ឃ. រាប់ចំនួនកោសិកាដោយផ្ទាល់" } ], "ans": "A" },
+  { "id": 8, "q": "8. តើលក្ខណៈសំខាន់មួយរបស់កោសិកាប្រូការីយ៉ូត (Prokaryotic cell) គឺអ្វី?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. មានណ្វៃយ៉ូព័ទ្ធដោយស្រោមណ្វៃយ៉ូ"
-      },
-      {
-        "key": "B",
-        "text": "ខ. គ្មានណ្វៃយ៉ូពិតប្រាកដ"
-      },
-      {
-        "key": "C",
-        "text": "គ. មានមីតូកុងឌ្រី"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. មានក្លរ៉ូប្លាស"
-      }
-    ],
-    "ans": "B"
-  },
-  {
-    "id": 9,
-    "q": "9. តើសមាសធាតុសំខាន់នៃជញ្ជាំងកោសិកាបាក់តេរី (Bacterial cell wall) គឺអ្វី?",
+      { "key": "A", "text": "ក. មានណ្វៃយ៉ូព័ទ្ធដោយស្រោមណ្វៃយ៉ូ" },
+      { "key": "B", "text": "ខ. គ្មានណ្វៃយ៉ូពិតប្រាកដ" },
+      { "key": "C", "text": "គ. មានមីតូកុងឌ្រី" },
+      { "key": "D", "text": "ឃ. មានក្លរ៉ូប្លាស" } ], "ans": "B" },
+  { "id": 9, "q": "9. តើសមាសធាតុសំខាន់នៃជញ្ជាំងកោសិកាបាក់តេរី (Bacterial cell wall) គឺអ្វី?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. Cellulose"
-      },
-      {
-        "key": "B",
-        "text": "ខ. Chitin"
-      },
-      {
-        "key": "C",
-        "text": "គ. Peptidoglycan"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. Starch"
-      }
-    ],
-    "ans": "C"
-  },
-  {
-    "id": 10,
-    "q": "10. តើការជ្រលក់ពណ៌ Gram staining មានគោលបំណងសំខាន់អ្វី?",
+      { "key": "A", "text": "ក. Cellulose" },
+      { "key": "B", "text": "ខ. Chitin" },
+      { "key": "C", "text": "គ. Peptidoglycan" },
+      { "key": "D", "text": "ឃ. Starch" } ], "ans": "C" },
+  { "id": 10, "q": "10. តើការជ្រលក់ពណ៌ Gram staining មានគោលបំណងសំខាន់អ្វី?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. កំណត់ប្រភេទបាក់តេរីតាមលក្ខណៈជញ្ជាំងកោសិកា"
-      },
-      {
-        "key": "B",
-        "text": "ខ. វាស់ចំនួន ATP"
-      },
-      {
-        "key": "C",
-        "text": "គ. កំណត់សីតុណ្ហភាព"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. កំណត់បរិមាណទឹកក្នុងកោសិកា"
-      }
-    ],
-    "ans": "A"
-  },
-  {
-    "id": 11,
-    "q": "11. តើរីបូសូម (Ribosome) មានមុខងារសំខាន់អ្វី?",
+      { "key": "A", "text": "ក. កំណត់ប្រភេទបាក់តេរីតាមលក្ខណៈជញ្ជាំងកោសិកា" },
+      { "key": "B", "text": "ខ. វាស់ចំនួន ATP" },
+      { "key": "C", "text": "គ. កំណត់សីតុណ្ហភាព" },
+      { "key": "D", "text": "ឃ. កំណត់បរិមាណទឹកក្នុងកោសិកា" } ], "ans": "A" },
+  { "id": 11, "q": "11. តើរីបូសូម (Ribosome) មានមុខងារសំខាន់អ្វី?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. ផលិតថាមពល ATP"
-      },
-      {
-        "key": "B",
-        "text": "ខ. សំយោគប្រូតេអ៊ីន"
-      },
-      {
-        "key": "C",
-        "text": "គ. រក្សាទុកទឹក"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. បំផ្លាញជញ្ជាំងកោសិកា"
-      }
-    ],
-    "ans": "B"
-  },
-  {
-    "id": 12,
-    "q": "12. តើកោសិកាអឺការីយ៉ូត (Eukaryotic cell) មានលក្ខណៈខុសពីប្រូការីយ៉ូតយ៉ាងដូចម្តេច?",
+      { "key": "A", "text": "ក. ផលិតថាមពល ATP" },
+      { "key": "B", "text": "ខ. សំយោគប្រូតេអ៊ីន" },
+      { "key": "C", "text": "គ. រក្សាទុកទឹក" },
+      { "key": "D", "text": "ឃ. បំផ្លាញជញ្ជាំងកោសិកា" } ], "ans": "B" },
+  { "id": 12, "q": "12. តើកោសិកាអឺការីយ៉ូត (Eukaryotic cell) មានលក្ខណៈខុសពីប្រូការីយ៉ូតយ៉ាងដូចម្តេច?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. គ្មាន DNA"
-      },
-      {
-        "key": "B",
-        "text": "ខ. គ្មានស៊ីតូប្លាស"
-      },
-      {
-        "key": "C",
-        "text": "គ. មានណ្វៃយ៉ូពិតប្រាកដដែលព័ទ្ធដោយស្រោមណ្វៃយ៉ូ"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. គ្មានរីបូសូម"
-      }
-    ],
-    "ans": "C"
-  },
-  {
-    "id": 13,
-    "q": "13. តើកត្តាមួយណាដែលជាកត្តារូបវិទ្យាមានឥទ្ធិពលលើការលូតលាស់របស់មីក្រុប?",
+      { "key": "A", "text": "ក. គ្មាន DNA" },
+      { "key": "B", "text": "ខ. គ្មានស៊ីតូប្លាស" },
+      { "key": "C", "text": "គ. មានណ្វៃយ៉ូពិតប្រាកដដែលព័ទ្ធដោយស្រោមណ្វៃយ៉ូ" },
+      { "key": "D", "text": "ឃ. គ្មានរីបូសូម" } ], "ans": "C" },
+  { "id": 13, "q": "13. តើកត្តាមួយណាដែលជាកត្តារូបវិទ្យាមានឥទ្ធិពលលើការលូតលាស់របស់មីក្រុប?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. សីតុណ្ហភាព"
-      },
-      {
-        "key": "B",
-        "text": "ខ. កាបូន"
-      },
-      {
-        "key": "C",
-        "text": "គ. អាសូត"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. ផូស្វ័រ"
-      }
-    ],
-    "ans": "A"
-  },
-  {
-    "id": 14,
-    "q": "14. តើដំណាក់កាលណាដែលបាក់តេរីកំពុងសម្របខ្លួនទៅនឹងមជ្ឈដ្ឋានថ្មី ហើយមិនទាន់បែងចែកខ្លួនយ៉ាងសកម្ម?",
+      { "key": "A", "text": "ក. សីតុណ្ហភាព" },
+      { "key": "B", "text": "ខ. កាបូន" },
+      { "key": "C", "text": "គ. អាសូត" },
+      { "key": "D", "text": "ឃ. ផូស្វ័រ" } ], "ans": "A" },
+  { "id": 14, "q": "14. តើដំណាក់កាលណាដែលបាក់តេរីកំពុងសម្របខ្លួនទៅនឹងមជ្ឈដ្ឋានថ្មី ហើយមិនទាន់បែងចែកខ្លួនយ៉ាងសកម្ម?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. Log phase"
-      },
-      {
-        "key": "B",
-        "text": "ខ. Lag phase"
-      },
-      {
-        "key": "C",
-        "text": "គ. Stationary phase"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. Death phase"
-      }
-    ],
-    "ans": "B"
-  },
-  {
-    "id": 15,
-    "q": "15. តើដំណាក់កាលណាដែលបាក់តេរីលូតលាស់ និងបែងចែកខ្លួនយ៉ាងលឿនបំផុត?",
+      { "key": "A", "text": "ក. Log phase" },
+      { "key": "B", "text": "ខ. Lag phase" },
+      { "key": "C", "text": "គ. Stationary phase" },
+      { "key": "D", "text": "ឃ. Death phase" } ], "ans": "B" },
+  { "id": 15, "q": "15. តើដំណាក់កាលណាដែលបាក់តេរីលូតលាស់ និងបែងចែកខ្លួនយ៉ាងលឿនបំផុត?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. Lag phase"
-      },
-      {
-        "key": "B",
-        "text": "ខ. Log phase"
-      },
-      {
-        "key": "C",
-        "text": "គ. Stationary phase"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. Death phase"
-      }
-    ],
-    "ans": "B"
-  },
-  {
-    "id": 16,
-    "q": "16. តើវិធីសាស្ត្រ Streak plate មានគោលបំណងសំខាន់អ្វី?",
+      { "key": "A", "text": "ក. Lag phase" },
+      { "key": "B", "text": "ខ. Log phase" },
+      { "key": "C", "text": "គ. Stationary phase" },
+      { "key": "D", "text": "ឃ. Death phase" } ], "ans": "B" },
+  { "id": 16, "q": "16. តើវិធីសាស្ត្រ Streak plate មានគោលបំណងសំខាន់អ្វី?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. បង្កើនសីតុណ្ហភាព"
-      },
-      {
-        "key": "B",
-        "text": "ខ. ញែកកូឡូនីបាក់តេរីដាច់ដោយឡែក ដើម្បីទទួលបានពូជសុទ្ធ"
-      },
-      {
-        "key": "C",
-        "text": "គ. វាស់បរិមាណអុកស៊ីសែន"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. កំណត់កម្រិតអាស៊ីត"
-      }
-    ],
-    "ans": "B"
-  },
-  {
-    "id": 17,
-    "q": "17. តើអុកស៊ីសែន (Oxygen) មានតួនាទីយ៉ាងដូចម្តេចចំពោះការលូតលាស់របស់មីក្រុប?",
+      { "key": "A", "text": "ក. បង្កើនសីតុណ្ហភាព" },
+      { "key": "B", "text": "ខ. ញែកកូឡូនីបាក់តេរីដាច់ដោយឡែក ដើម្បីទទួលបានពូជសុទ្ធ" },
+      { "key": "C", "text": "គ. វាស់បរិមាណអុកស៊ីសែន" },
+      { "key": "D", "text": "ឃ. កំណត់កម្រិតអាស៊ីត" } ], "ans": "B" },
+  { "id": 17, "q": "17. តើអុកស៊ីសែន (Oxygen) មានតួនាទីយ៉ាងដូចម្តេចចំពោះការលូតលាស់របស់មីក្រុប?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. មីក្រុបទាំងអស់ត្រូវការអុកស៊ីសែន"
-      },
-      {
-        "key": "B",
-        "text": "ខ. មីក្រុបទាំងអស់មិនត្រូវការអុកស៊ីសែន"
-      },
-      {
-        "key": "C",
-        "text": "គ. តម្រូវការអុកស៊ីសែនខុសៗគ្នាតាមប្រភេទមីក្រុប"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. អុកស៊ីសែនមិនមានឥទ្ធិពលលើមីក្រុបទេ"
-      }
-    ],
-    "ans": "C"
-  },
-  {
-    "id": 18,
-    "q": "18. តើមេតាបូលីស (Metabolism) មានន័យដូចម្តេច?",
+      { "key": "A", "text": "ក. មីក្រុបទាំងអស់ត្រូវការអុកស៊ីសែន" },
+      { "key": "B", "text": "ខ. មីក្រុបទាំងអស់មិនត្រូវការអុកស៊ីសែន" },
+      { "key": "C", "text": "គ. តម្រូវការអុកស៊ីសែនខុសៗគ្នាតាមប្រភេទមីក្រុប" },
+      { "key": "D", "text": "ឃ. អុកស៊ីសែនមិនមានឥទ្ធិពលលើមីក្រុបទេ" } ], "ans": "C" },
+  { "id": 18, "q": "18. តើមេតាបូលីស (Metabolism) មានន័យដូចម្តេច?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. ដំណើរការបែងចែកកោសិកាតែមួយមុខ"
-      },
-      {
-        "key": "B",
-        "text": "ខ. សំណុំប្រតិកម្មគីមីទាំងអស់ដែលកើតឡើងក្នុងកោសិកា"
-      },
-      {
-        "key": "C",
-        "text": "គ. ដំណើរការស្រូបយកទឹកតែមួយមុខ"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. ដំណើរការបំផ្លាញ DNA"
-      }
-    ],
-    "ans": "B"
-  },
-  {
-    "id": 19,
-    "q": "19. តើអង់ស៊ីម (Enzyme) មានមុខងារសំខាន់អ្វី?",
+      { "key": "A", "text": "ក. ដំណើរការបែងចែកកោសិកាតែមួយមុខ" },
+      { "key": "B", "text": "ខ. សំណុំប្រតិកម្មគីមីទាំងអស់ដែលកើតឡើងក្នុងកោសិកា" },
+      { "key": "C", "text": "គ. ដំណើរការស្រូបយកទឹកតែមួយមុខ" },
+      { "key": "D", "text": "ឃ. ដំណើរការបំផ្លាញ DNA" } ], "ans": "B" },
+  { "id": 19, "q": "19. តើអង់ស៊ីម (Enzyme) មានមុខងារសំខាន់អ្វី?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. បង្កើនថាមពលសកម្មភាពប្រតិកម្ម"
-      },
-      {
-        "key": "B",
-        "text": "ខ. បន្ថយថាមពលសកម្មភាព (Activation energy) នៃប្រតិកម្ម"
-      },
-      {
-        "key": "C",
-        "text": "គ. បញ្ឈប់ប្រតិកម្មគីមីទាំងអស់"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. បង្កើនសីតុណ្ហភាពកោសិកា"
-      }
-    ],
-    "ans": "B"
-  },
-  {
-    "id": 20,
-    "q": "20. តើ ATP (Adenosine Triphosphate) មានតួនាទីអ្វីក្នុងកោសិកា?",
+      { "key": "A", "text": "ក. បង្កើនថាមពលសកម្មភាពប្រតិកម្ម" },
+      { "key": "B", "text": "ខ. បន្ថយថាមពលសកម្មភាព (Activation energy) នៃប្រតិកម្ម" },
+      { "key": "C", "text": "គ. បញ្ឈប់ប្រតិកម្មគីមីទាំងអស់" },
+      { "key": "D", "text": "ឃ. បង្កើនសីតុណ្ហភាពកោសិកា" } ], "ans": "B" },
+  { "id": 20, "q": "20. តើ ATP (Adenosine Triphosphate) មានតួនាទីអ្វីក្នុងកោសិកា?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. ជាឃ្លាំងព័ត៌មានហ្សែន"
-      },
-      {
-        "key": "B",
-        "text": "ខ. ជាប្រភពផ្ទុក និងផ្ទេរថាមពល"
-      },
-      {
-        "key": "C",
-        "text": "គ. ជាសមាសធាតុជញ្ជាំងកោសិកា"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. ជាសារធាតុពណ៌"
-      }
-    ],
-    "ans": "B"
-  },
-  {
-    "id": 21,
-    "q": "21. តើ Glycolysis ជាដំណើរការអ្វី?",
+      { "key": "A", "text": "ក. ជាឃ្លាំងព័ត៌មានហ្សែន" },
+      { "key": "B", "text": "ខ. ជាប្រភពផ្ទុក និងផ្ទេរថាមពល" },
+      { "key": "C", "text": "គ. ជាសមាសធាតុជញ្ជាំងកោសិកា" },
+      { "key": "D", "text": "ឃ. ជាសារធាតុពណ៌" } ], "ans": "B" },
+  { "id": 21, "q": "21. តើ Glycolysis ជាដំណើរការអ្វី?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. ការបំបែកគ្លុយកូសទៅជាអាស៊ីតពីរូវីក (Pyruvate)"
-      },
-      {
-        "key": "B",
-        "text": "ខ. ការបង្កើត DNA"
-      },
-      {
-        "key": "C",
-        "text": "គ. ការសំយោគប្រូតេអ៊ីន"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. ការបង្កើតជញ្ជាំងកោសិកា"
-      }
-    ],
-    "ans": "A"
-  },
-  {
-    "id": 22,
-    "q": "22. តើការបំប្លែងស្ករទៅជាអាស៊ីតឡាក់ទិច (Lactic acid) គឺជាដំណើរការអ្វី?",
+      { "key": "A", "text": "ក. ការបំបែកគ្លុយកូសទៅជាអាស៊ីតពីរូវីក (Pyruvate)" },
+      { "key": "B", "text": "ខ. ការបង្កើត DNA" },
+      { "key": "C", "text": "គ. ការសំយោគប្រូតេអ៊ីន" },
+      { "key": "D", "text": "ឃ. ការបង្កើតជញ្ជាំងកោសិកា" } ], "ans": "A" },
+  { "id": 22, "q": "22. តើការបំប្លែងស្ករទៅជាអាស៊ីតឡាក់ទិច (Lactic acid) គឺជាដំណើរការអ្វី?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. Photosynthesis"
-      },
-      {
-        "key": "B",
-        "text": "ខ. Alcoholic fermentation"
-      },
-      {
-        "key": "C",
-        "text": "គ. Lactic acid fermentation"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. Aerobic respiration"
-      }
-    ],
-    "ans": "C"
-  },
-  {
-    "id": 23,
-    "q": "23. តើអ្វីជាតួនាទីសំខាន់របស់ដំណើរការ Photosynthesis?",
+      { "key": "A", "text": "ក. Photosynthesis" },
+      { "key": "B", "text": "ខ. Alcoholic fermentation" },
+      { "key": "C", "text": "គ. Lactic acid fermentation" },
+      { "key": "D", "text": "ឃ. Aerobic respiration" } ], "ans": "C" },
+  { "id": 23, "q": "23. តើអ្វីជាតួនាទីសំខាន់របស់ដំណើរការ Photosynthesis?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. បំបែកប្រូតេអ៊ីន"
-      },
-      {
-        "key": "B",
-        "text": "ខ. បម្លែងថាមពលពន្លឺទៅជាថាមពលគីមី"
-      },
-      {
-        "key": "C",
-        "text": "គ. បំផ្លាញ ATP"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. បង្កើតអាស៊ីតឡាក់ទិច"
-      }
-    ],
-    "ans": "B"
-  },
-  {
-    "id": 24,
-    "q": "24. តើសមាសធាតុសំខាន់មួយនៃជញ្ជាំងកោសិកាផ្សិត (Fungi) គឺអ្វី?",
+      { "key": "A", "text": "ក. បំបែកប្រូតេអ៊ីន" },
+      { "key": "B", "text": "ខ. បម្លែងថាមពលពន្លឺទៅជាថាមពលគីមី" },
+      { "key": "C", "text": "គ. បំផ្លាញ ATP" },
+      { "key": "D", "text": "ឃ. បង្កើតអាស៊ីតឡាក់ទិច" } ], "ans": "B" },
+  { "id": 24, "q": "24. តើសមាសធាតុសំខាន់មួយនៃជញ្ជាំងកោសិកាផ្សិត (Fungi) គឺអ្វី?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. Peptidoglycan"
-      },
-      {
-        "key": "B",
-        "text": "ខ. Chitin"
-      },
-      {
-        "key": "C",
-        "text": "គ. Lipopolysaccharide"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. Cellulose តែមួយមុខ"
-      }
-    ],
-    "ans": "B"
-  },
-  {
-    "id": 25,
-    "q": "25. តើការបន្តពូជរបស់ផ្សិតសមតំបែ (Yeast) ជាទូទៅអាចកើតឡើងតាមរយៈវិធីណា?",
+      { "key": "A", "text": "ក. Peptidoglycan" },
+      { "key": "B", "text": "ខ. Chitin" },
+      { "key": "C", "text": "គ. Lipopolysaccharide" },
+      { "key": "D", "text": "ឃ. Cellulose តែមួយមុខ" } ], "ans": "B" },
+  { "id": 25, "q": "25. តើការបន្តពូជរបស់ផ្សិតសមតំបែ (Yeast) ជាទូទៅអាចកើតឡើងតាមរយៈវិធីណា?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. Budding"
-      },
-      {
-        "key": "B",
-        "text": "ខ. Binary fission តែមួយមុខ"
-      },
-      {
-        "key": "C",
-        "text": "គ. Photosynthesis"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. Sporulation តែមួយមុខ"
-      }
-    ],
-    "ans": "A"
-  },
-  {
-    "id": 26,
-    "q": "26. តើសារាយ (Algae) មានសារៈសំខាន់ក្នុងប្រព័ន្ធអេកូឡូស៊ីដោយសារមូលហេតុអ្វី?",
+      { "key": "A", "text": "ក. Budding" },
+      { "key": "B", "text": "ខ. Binary fission តែមួយមុខ" },
+      { "key": "C", "text": "គ. Photosynthesis" },
+      { "key": "D", "text": "ឃ. Sporulation តែមួយមុខ" } ], "ans": "A" },
+  { "id": 26, "q": "26. តើសារាយ (Algae) មានសារៈសំខាន់ក្នុងប្រព័ន្ធអេកូឡូស៊ីដោយសារមូលហេតុអ្វី?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. ផលិតអុកស៊ីសែនតាមរយៈ Photosynthesis"
-      },
-      {
-        "key": "B",
-        "text": "ខ. បំផ្លាញសារធាតុរ៉ែទាំងអស់"
-      },
-      {
-        "key": "C",
-        "text": "គ. បង្កើតជំងឺតែមួយមុខ"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. ស្រូបយកអុកស៊ីសែនតែមួយមុខ"
-      }
-    ],
-    "ans": "A"
-  },
-  {
-    "id": 27,
-    "q": "27. តើប្រូតូសូអា (Protozoa) ជាទូទៅមានលក្ខណៈដូចម្តេច?",
+      { "key": "A", "text": "ក. ផលិតអុកស៊ីសែនតាមរយៈ Photosynthesis" },
+      { "key": "B", "text": "ខ. បំផ្លាញសារធាតុរ៉ែទាំងអស់" },
+      { "key": "C", "text": "គ. បង្កើតជំងឺតែមួយមុខ" },
+      { "key": "D", "text": "ឃ. ស្រូបយកអុកស៊ីសែនតែមួយមុខ" } ], "ans": "A" },
+  { "id": 27, "q": "27. តើប្រូតូសូអា (Protozoa) ជាទូទៅមានលក្ខណៈដូចម្តេច?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. ជាសារពាង្គកាយពហុកោសិកាទាំងអស់"
-      },
-      {
-        "key": "B",
-        "text": "ខ. ជាសារពាង្គកាយអឺការីយ៉ូតដែលភាគច្រើនជាឯកកោសិកា"
-      },
-      {
-        "key": "C",
-        "text": "គ. ជាបាក់តេរីប្រូការីយ៉ូត"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. ជាវីរុសដែលមានសំបក"
-      }
-    ],
-    "ans": "B"
-  },
-  {
-    "id": 28,
-    "q": "28. តើវីរុស (Virus) មានលក្ខណៈពិសេសអ្វី?",
+      { "key": "A", "text": "ក. ជាសារពាង្គកាយពហុកោសិកាទាំងអស់" },
+      { "key": "B", "text": "ខ. ជាសារពាង្គកាយអឺការីយ៉ូតដែលភាគច្រើនជាឯកកោសិកា" },
+      { "key": "C", "text": "គ. ជាបាក់តេរីប្រូការីយ៉ូត" },
+      { "key": "D", "text": "ឃ. ជាវីរុសដែលមានសំបក" } ], "ans": "B" },
+  { "id": 28, "q": "28. តើវីរុស (Virus) មានលក្ខណៈពិសេសអ្វី?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. មានកោសិកាពេញលេញ"
-      },
-      {
-        "key": "B",
-        "text": "ខ. អាចបន្តពូជដោយខ្លួនឯងនៅក្នុងបរិស្ថានគ្មានកោសិកា"
-      },
-      {
-        "key": "C",
-        "text": "គ. ត្រូវការកោសិកាម្ចាស់ផ្ទះ ដើម្បីបង្កើនចំនួន"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. មានទាំងណ្វៃយ៉ូ និងស៊ីតូប្លាស"
-      }
-    ],
-    "ans": "C"
-  },
-  {
-    "id": 29,
-    "q": "29. តើ Capsid របស់វីរុសមានមុខងារសំខាន់អ្វី?",
+      { "key": "A", "text": "ក. មានកោសិកាពេញលេញ" },
+      { "key": "B", "text": "ខ. អាចបន្តពូជដោយខ្លួនឯងនៅក្នុងបរិស្ថានគ្មានកោសិកា" },
+      { "key": "C", "text": "គ. ត្រូវការកោសិកាម្ចាស់ផ្ទះ ដើម្បីបង្កើនចំនួន" },
+      { "key": "D", "text": "ឃ. មានទាំងណ្វៃយ៉ូ និងស៊ីតូប្លាស" } ], "ans": "C" },
+  { "id": 29, "q": "29. តើ Capsid របស់វីរុសមានមុខងារសំខាន់អ្វី?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. ការពារសារធាតុហ្សែនរបស់វីរុស"
-      },
-      {
-        "key": "B",
-        "text": "ខ. ផលិត ATP"
-      },
-      {
-        "key": "C",
-        "text": "គ. សំយោគប្រូតេអ៊ីនដោយខ្លួនឯង"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. បង្កើតជញ្ជាំងកោសិកា"
-      }
-    ],
-    "ans": "A"
-  },
-  {
-    "id": 30,
-    "q": "30. តើអ្វីជាភាពខុសគ្នាសំខាន់រវាង Viroid និង Virus?",
+      { "key": "A", "text": "ក. ការពារសារធាតុហ្សែនរបស់វីរុស" },
+      { "key": "B", "text": "ខ. ផលិត ATP" },
+      { "key": "C", "text": "គ. សំយោគប្រូតេអ៊ីនដោយខ្លួនឯង" },
+      { "key": "D", "text": "ឃ. បង្កើតជញ្ជាំងកោសិកា" } ], "ans": "A" },
+  { "id": 30, "q": "30. តើអ្វីជាភាពខុសគ្នាសំខាន់រវាង Viroid និង Virus?",
     "options": [
-      {
-        "key": "A",
-        "text": "ក. Viroid មានជញ្ជាំងកោសិកា"
-      },
-      {
-        "key": "B",
-        "text": "ខ. Viroid មាន RNA តែប៉ុណ្ណោះ និងគ្មាន Capsid"
-      },
-      {
-        "key": "C",
-        "text": "គ. Viroid មាន DNA និង Capsid"
-      },
-      {
-        "key": "D",
-        "text": "ឃ. Viroid ជាបាក់តេរីមួយប្រភេទ"
-      }
-    ],
-    "ans": "B"
-  }
-];
+      { "key": "A", "text": "ក. Viroid មានជញ្ជាំងកោសិកា" },
+      { "key": "B", "text": "ខ. Viroid មាន RNA តែប៉ុណ្ណោះ និងគ្មាន Capsid" },
+      { "key": "C", "text": "គ. Viroid មាន DNA និង Capsid" },
+      { "key": "D", "text": "ឃ. Viroid ជាបាក់តេរីមួយប្រភេទ" } ], "ans": "B" }
+  ];
 
-  // Shuffle answer choices independently for each question.
-  // The original option key (A/B/C/D) is retained, so scoring remains correct.
-  function shuffleOptions(options) {
-    const shuffled = [...options];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled;
-  }
-
-  const KHMER_OPTION_LABELS = ['ក.', 'ខ.', 'គ.', 'ឃ.'];
   const qContainer = document.getElementById('questionsContainer');
-
   questionsData.forEach(item => {
     const card = document.createElement('div');
     card.className = 'question-card';
-    const displayOptions = shuffleOptions(item.options);
-
     card.innerHTML = `
       <div class="q-title">${item.q}</div>
       <div class="options">
-        ${displayOptions.map((opt, index) => {
-          const cleanOptionText = String(opt.text).replace(/^(ក|ខ|គ|ឃ)\.\s*/, '');
-          return `
-            <label class="option-label">
-              <input type="radio" name="q${item.id}" value="${opt.key}">
-              <span>${KHMER_OPTION_LABELS[index]} ${cleanOptionText}</span>
-            </label>
-          `;
-        }).join('')}
+        ${item.options.map(opt => `
+          <label class="option-label">
+            <input type="radio" name="q${item.id}" value="${opt.key}">
+            ${opt.text}
+          </label>
+        `).join('')}
       </div>
     `;
     qContainer.appendChild(card);
@@ -1736,13 +1181,7 @@
       const sign = diff >= 0 ? `+${diff}` : `${diff}`;
       summaryElem.innerHTML = `និស្សិតបានបញ្ចប់តេស្តទាំងពីរ៖ <strong>Pre-test: ${updatedStudent.pre} ពិន្ទុ</strong> | <strong>Post-test: ${updatedStudent.post} ពិន្ទុ</strong> (ការប្រែប្រួល៖ <span class="${diff >= 0 ? 'gain-positive' : 'gain-negative'}">${sign} ពិន្ទុ</span>)`;
     } else {
-      summaryElem.innerText = `ចម្លើយត្រូវបានកត់ត្រា។`;
-    }
-
-    if (updatedStudent.cloudSaved) {
-      summaryElem.innerText += ' ✓ បានរក្សាទុកលើ Cloud ហើយ ឧបករណ៍ផ្សេងអាចមើលឃើញបន្ទាប់ពី Sync។';
-    } else {
-      summaryElem.innerText += ' ⚠️ រក្សាទុកតែលើឧបករណ៍នេះប៉ុណ្ណោះ៖ Firebase មិនទទួលការផ្ញើទិន្នន័យទេ។ សូមពិនិត្យ Firebase Database Rules និងការតភ្ជាប់អ៊ីនធឺណិត។';
+      summaryElem.innerText = `ចម្លើយត្រូវបានកត់ត្រា និងរក្សាទុកដោយជោគជ័យ។`;
     }
 
     if (testType === 'Post-test' && score > 20) {
@@ -1760,7 +1199,7 @@
   function generateCertQRCode(verifyUrl) {
     const qrContainer = document.getElementById('certQrContainer');
     qrContainer.innerHTML = '';
-    
+
     new QRCode(qrContainer, {
       text: verifyUrl,
       width: 66,
@@ -1791,7 +1230,8 @@
 
     const verifyFullUrl = `${VERIFY_BASE_URL}?cert_id=${encodeURIComponent(actualCertId)}`;
     document.getElementById('certVerifyUrlLink').href = verifyFullUrl;
-    document.getElementById('certVerifyUrlLink').innerText = `🔗 verify at: researchfoundation.top/microbiology-pretest.html?cert_id=${actualCertId}`;
+    document.getElementById('certVerifyUrlLink').innerText =
+      `🔗 verify at: ${VERIFY_BASE_URL.replace(/^https?:\/\//, '')}?cert_id=${actualCertId}`;
 
     generateCertQRCode(verifyFullUrl);
   }
@@ -1830,7 +1270,7 @@
       : new Promise(res => { im.onload = res; im.onerror = res; })));
   }
 
-  /* PDF Generation with High-Res Fit */
+  /* ================= PDF DOWNLOAD ================= */
   async function downloadCertificatePDF() {
     const btn = document.getElementById('btnDownloadCert');
     const card = document.getElementById('certificateCard');
@@ -1862,7 +1302,7 @@
 
       const imgData = canvas.toDataURL('image/jpeg', 0.95);
       const { jsPDF } = window.jspdf;
-      
+
       const pdf = new jsPDF('landscape', 'mm', 'a4');
       const pdfWidth = 297;
       const pdfHeight = 210;
@@ -1902,7 +1342,7 @@
     }
   }
 
-  /* Bar Chart */
+  /* ================= CHART ================= */
   let chartInstance = null;
   function renderChart(student) {
     const ctx = document.getElementById('scoreChart').getContext('2d');
@@ -1938,36 +1378,40 @@
     });
   }
 
-  /* Firebase Storage Engine */
+  /* ================= FIREBASE STORAGE ENGINE ================= */
   function getLocalRecords() {
     try {
-      return JSON.parse(localStorage.getItem('microbiology_assessment_records') || '{}');
+      return JSON.parse(localStorage.getItem(LOCAL_KEY) || '{}');
     } catch (e) {
       return {};
     }
   }
 
   function saveLocalRecords(data) {
-    localStorage.setItem('microbiology_assessment_records', JSON.stringify(data));
+    try {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
+    } catch (e) {
+      console.warn("localStorage unavailable:", e);
+    }
   }
 
   async function pullFromCloud() {
     try {
-      const res = await fetch(`${FIREBASE_DB_URL}/${DB_PATH}.json?_cb=${Date.now()}`, {
-        method: 'GET',
-        cache: 'no-store'
-      });
-      if (!res.ok) {
-        throw new Error(`Firebase read failed (${res.status}): ${await res.text()}`);
+      const res = await fetch(`${FIREBASE_DB_URL}/${DB_PATH}.json?_cb=${Date.now()}`);
+      if (res.ok) {
+        const cloudData = await res.json();
+        if (!cloudData) {
+          saveLocalRecords({});
+          return {};
+        }
+        saveLocalRecords(cloudData);
+        return cloudData;
       }
-      const cloudData = await res.json();
-      const safeData = cloudData && typeof cloudData === 'object' ? cloudData : {};
-      saveLocalRecords(safeData);
-      return safeData;
+      console.warn("Firebase read failed:", res.status, await res.text());
     } catch (err) {
-      console.error("Firebase cloud read failed; showing this device's cached records:", err);
-      return getLocalRecords();
+      console.warn("Could not pull from Firebase cloud, using local cache:", err);
     }
+    return getLocalRecords();
   }
 
   async function patchRecordToCloud(key, partialData) {
@@ -1978,12 +1422,11 @@
         body: JSON.stringify(partialData)
       });
       if (!res.ok) {
-        const details = await res.text();
-        throw new Error(`Firebase write failed (${res.status}): ${details}`);
+        console.error("Firebase write failed:", res.status, await res.text());
       }
-      return true;
+      return res.ok;
     } catch (e) {
-      console.error("Failed to save result to Firebase:", e);
+      console.error("Failed to patch record to cloud:", e);
       return false;
     }
   }
@@ -2029,11 +1472,13 @@
 
     records[existingKey].lastDate = date;
 
-    // Save locally first, then confirm that Firebase accepted the submission.
     saveLocalRecords(records);
-    const cloudSaved = await patchRecordToCloud(existingKey, payload);
+    const ok = await patchRecordToCloud(existingKey, payload);
+    if (!ok) {
+      alert("⚠️ ទិន្នន័យមិនបានរក្សាទុកលើ Cloud ទេ! សូមពិនិត្យអ៊ីនធឺណិត ឬ Firebase Rules។ (ឧបករណ៍ផ្សេងនឹងមិនឃើញលទ្ធផលនេះទេ)");
+    }
 
-    return { ...records[existingKey], cloudSaved };
+    return records[existingKey];
   }
 
   async function manualSyncFromCloud() {
@@ -2044,7 +1489,7 @@
     if (btn) btn.innerText = "🔄 Sync Now";
   }
 
-  /* Admin Authentication */
+  /* ================= ADMIN ================= */
   function isAdminLoggedIn() {
     return sessionStorage.getItem('admin_logged_in') === 'true' || localStorage.getItem('RF_ADMIN_LOGGED_IN') === 'true';
   }
@@ -2099,9 +1544,14 @@
     const student = records[key];
     if (!student) return;
     if (confirm(`តើលោកគ្រូពិតជាចង់លុបទិន្នន័យរបស់និស្សិត "${student.name}" មែនទេ?`)) {
-      delete records[key];
-      saveLocalRecords(records);
-      await fetch(`${FIREBASE_DB_URL}/${DB_PATH}/${encodeURIComponent(key)}.json`, { method: 'DELETE' });
+      // លុបគ្រប់ key ដែលមានឈ្មោះដូចគ្នា (ករណី record ស្ទួន)
+      const target = cleanStudentName(student.name).toLowerCase();
+      const keysToDelete = Object.keys(records).filter(k =>
+        k === key || (records[k] && records[k].name && cleanStudentName(records[k].name).toLowerCase() === target)
+      );
+      await Promise.all(keysToDelete.map(k =>
+        fetch(`${FIREBASE_DB_URL}/${DB_PATH}/${encodeURIComponent(k)}.json`, { method: 'DELETE' })
+      ));
       await pullFromCloud();
       renderTable();
     }
@@ -2110,8 +1560,13 @@
   async function adminClearAll() {
     if (!isAdminLoggedIn()) return;
     if (confirm("តើលោកគ្រូពិតជាចង់លុបទិន្នន័យតេស្តរបស់និស្សិតទាំងអស់មែនទេ? (ទិន្នន័យនឹងបាត់បង់ទាំងស្រុង)")) {
+      const records = await pullFromCloud();
+      // Rules អនុញ្ញាតតែ write នៅកម្រិត $recordId ដូច្នេះលុបម្តងមួយ record
+      await Promise.all(Object.keys(records).map(k =>
+        fetch(`${FIREBASE_DB_URL}/${DB_PATH}/${encodeURIComponent(k)}.json`, { method: 'DELETE' })
+      ));
       saveLocalRecords({});
-      await fetch(`${FIREBASE_DB_URL}/${DB_PATH}.json`, { method: 'DELETE' });
+      await pullFromCloud();
       renderTable();
       alert("ទិន្នន័យទាំងអស់ត្រូវបានលុបជោគជ័យ!");
     }
@@ -2126,7 +1581,7 @@
     certWrapper.scrollIntoView({ behavior: 'smooth' });
   }
 
-  /* Scoreboard Rendering */
+  /* ================= SCOREBOARD ================= */
   function renderTable() {
     const tbody = document.getElementById('studentTableBody');
     const records = getLocalRecords();
@@ -2143,7 +1598,7 @@
       const item = records[k];
       if (!item || !item.name) return;
       const normalized = cleanStudentName(item.name).toLowerCase();
-      
+
       if (!mergedMap[normalized]) {
         mergedMap[normalized] = {
           primaryKey: k,
@@ -2221,7 +1676,7 @@
     if (btn.dataset.action === 'delete') deleteStudentRow(key);
   });
 
-  /* Export CSV */
+  /* ================= CSV EXPORT ================= */
   function csvCell(v) {
     return `"${String(v).replace(/"/g, '""')}"`;
   }
@@ -2258,7 +1713,7 @@
 
     const students = Object.values(mergedMap);
     let csvContent = "\uFEFFល.រ,ឈ្មោះនិស្សិត,Pre-test (30),Post-test (30),ការរីកចម្រើន (Gain),កាលបរិច្ឆេទចុងក្រោយ,ស្ថានភាពជាប់,Certificate ID\n";
-    
+
     students.forEach((r, i) => {
       const hasPre = (r.pre !== null && r.pre !== undefined);
       const hasPost = (r.post !== null && r.post !== undefined);
@@ -2281,7 +1736,7 @@
     URL.revokeObjectURL(url);
   }
 
-  /* Digital Verification Modal */
+  /* ================= VERIFICATION MODAL ================= */
   function openVerifyModal(data) {
     document.getElementById('vStudentName').innerText = data.name;
     document.getElementById('vCertId').innerText = data.id;
