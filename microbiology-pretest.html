@@ -567,7 +567,7 @@
 
   <div id="timerContainer" class="timer-container">
     <span>⏱️ ពេលវេលានៅសល់៖</span>
-    <span id="timerDisplay" class="timer-time">30:00</span>
+    <span id="timerDisplay" class="timer-time">45:00</span>
   </div>
 
   <form id="quizForm">
@@ -591,7 +591,7 @@
 
     <div id="startArea" class="start-area">
       <p style="margin-bottom: 14px; font-size: 1rem; color: #475569;">
-        សូមបំពេញព័ត៌មានខាងលើឱ្យបានត្រឹមត្រូវ រួចចុចប៊ូតុងខាងក្រោមដើម្បីចាប់ផ្ដើម។ នាឡិកានឹងរាប់ថយក្រោយ <strong>៣០ នាទី</strong> ហើយប្រព័ន្ធនឹងបញ្ជូនចម្លើយដោយស្វ័យប្រវត្តិនៅពេលអស់ម៉ោង។
+        សូមបំពេញព័ត៌មានខាងលើឱ្យបានត្រឹមត្រូវ រួចចុចប៊ូតុងខាងក្រោមដើម្បីចាប់ផ្ដើម។ នាឡិកានឹងរាប់ថយក្រោយ <strong>៤៥ នាទី</strong> ហើយប្រព័ន្ធនឹងបញ្ជូនចម្លើយដោយស្វ័យប្រវត្តិនៅពេលអស់ម៉ោង។
       </p>
       <button type="button" class="btn-start" onclick="startTest()">▶ ចាប់ផ្ដើមធ្វើតេស្ត (Start Test)</button>
     </div>
@@ -1581,19 +1581,37 @@
   }
 ];
 
+  // Shuffle answer choices independently for each question.
+  // The original option key (A/B/C/D) is retained, so scoring remains correct.
+  function shuffleOptions(options) {
+    const shuffled = [...options];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }
+
+  const KHMER_OPTION_LABELS = ['ក.', 'ខ.', 'គ.', 'ឃ.'];
   const qContainer = document.getElementById('questionsContainer');
+
   questionsData.forEach(item => {
     const card = document.createElement('div');
     card.className = 'question-card';
+    const displayOptions = shuffleOptions(item.options);
+
     card.innerHTML = `
       <div class="q-title">${item.q}</div>
       <div class="options">
-        ${item.options.map(opt => `
-          <label class="option-label">
-            <input type="radio" name="q${item.id}" value="${opt.key}">
-            ${opt.text}
-          </label>
-        `).join('')}
+        ${displayOptions.map((opt, index) => {
+          const cleanOptionText = String(opt.text).replace(/^(ក|ខ|គ|ឃ)\.\s*/, '');
+          return `
+            <label class="option-label">
+              <input type="radio" name="q${item.id}" value="${opt.key}">
+              <span>${KHMER_OPTION_LABELS[index]} ${cleanOptionText}</span>
+            </label>
+          `;
+        }).join('')}
       </div>
     `;
     qContainer.appendChild(card);
@@ -1718,7 +1736,13 @@
       const sign = diff >= 0 ? `+${diff}` : `${diff}`;
       summaryElem.innerHTML = `និស្សិតបានបញ្ចប់តេស្តទាំងពីរ៖ <strong>Pre-test: ${updatedStudent.pre} ពិន្ទុ</strong> | <strong>Post-test: ${updatedStudent.post} ពិន្ទុ</strong> (ការប្រែប្រួល៖ <span class="${diff >= 0 ? 'gain-positive' : 'gain-negative'}">${sign} ពិន្ទុ</span>)`;
     } else {
-      summaryElem.innerText = `ចម្លើយត្រូវបានកត់ត្រា និងរក្សាទុកដោយជោគជ័យ។`;
+      summaryElem.innerText = `ចម្លើយត្រូវបានកត់ត្រា។`;
+    }
+
+    if (updatedStudent.cloudSaved) {
+      summaryElem.innerText += ' ✓ បានរក្សាទុកលើ Cloud ហើយ ឧបករណ៍ផ្សេងអាចមើលឃើញបន្ទាប់ពី Sync។';
+    } else {
+      summaryElem.innerText += ' ⚠️ រក្សាទុកតែលើឧបករណ៍នេះប៉ុណ្ណោះ៖ Firebase មិនទទួលការផ្ញើទិន្នន័យទេ។ សូមពិនិត្យ Firebase Database Rules និងការតភ្ជាប់អ៊ីនធឺណិត។';
     }
 
     if (testType === 'Post-test' && score > 20) {
@@ -1929,32 +1953,37 @@
 
   async function pullFromCloud() {
     try {
-      const res = await fetch(`${FIREBASE_DB_URL}/${DB_PATH}.json?_cb=${Date.now()}`);
-      if (res.ok) {
-        const cloudData = await res.json();
-        if (!cloudData) {
-          saveLocalRecords({});
-          return {};
-        }
-        saveLocalRecords(cloudData);
-        return cloudData;
+      const res = await fetch(`${FIREBASE_DB_URL}/${DB_PATH}.json?_cb=${Date.now()}`, {
+        method: 'GET',
+        cache: 'no-store'
+      });
+      if (!res.ok) {
+        throw new Error(`Firebase read failed (${res.status}): ${await res.text()}`);
       }
+      const cloudData = await res.json();
+      const safeData = cloudData && typeof cloudData === 'object' ? cloudData : {};
+      saveLocalRecords(safeData);
+      return safeData;
     } catch (err) {
-      console.warn("Could not pull from Firebase cloud, using local cache:", err);
+      console.error("Firebase cloud read failed; showing this device's cached records:", err);
+      return getLocalRecords();
     }
-    return getLocalRecords();
   }
 
   async function patchRecordToCloud(key, partialData) {
     try {
-      const res = await fetch(`${FIREBASE_DB_URL}/${DB_PATH}/${key}.json`, {
+      const res = await fetch(`${FIREBASE_DB_URL}/${DB_PATH}/${encodeURIComponent(key)}.json`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(partialData)
       });
-      return res.ok;
+      if (!res.ok) {
+        const details = await res.text();
+        throw new Error(`Firebase write failed (${res.status}): ${details}`);
+      }
+      return true;
     } catch (e) {
-      console.error("Failed to patch record to cloud:", e);
+      console.error("Failed to save result to Firebase:", e);
       return false;
     }
   }
@@ -2000,10 +2029,11 @@
 
     records[existingKey].lastDate = date;
 
+    // Save locally first, then confirm that Firebase accepted the submission.
     saveLocalRecords(records);
-    await patchRecordToCloud(existingKey, payload);
+    const cloudSaved = await patchRecordToCloud(existingKey, payload);
 
-    return records[existingKey];
+    return { ...records[existingKey], cloudSaved };
   }
 
   async function manualSyncFromCloud() {
