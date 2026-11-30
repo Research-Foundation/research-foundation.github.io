@@ -556,12 +556,12 @@
     <h1 id="pageHeading">ការវាយតម្លៃមីក្រូជីវសាស្ត្រ</h1>
     <div class="exam-info">
       <span class="badge">កម្រិតបរិញ្ញាបត្រ</span>
-      <span class="badge">រយៈពេល៖ ៣០ នាទី</span>
+      <span class="badge">រយៈពេល៖ ៤៥ នាទី</span>
       <span class="badge">ពិន្ទុសរុប៖ ៣០ ពិន្ទុ</span>
       <span class="badge" style="background:#fef3c7; color:#92400e;">ជាប់ទទួលវិញ្ញាបនបត្រ៖ &gt; ២០ ពិន្ទុ</span>
     </div>
     <div class="objective" id="objectiveText">
-      <strong>គោលបំណង៖</strong> វាស់ស្ទង់ និងវាយតម្លៃចំណេះដឹងរបស់និស្សិតលើមុខវិជ្ជាមីក្រូជីវវិទ្យា មុន និងក្រោយការបង្រៀន (Pre-test vs Post-test)។ និស្សិតដែលប្រឡង Post-test ទទួលបានពិន្ទុលើសពី ២០ ពិន្ទុ នឹងទទួលបានវិញ្ញាបនបត្រផ្លូវការដែលមាន QR Code ផ្ទៀងផ្ទាត់សុពលភាពលើប្រព័ន្ធ។
+      <strong>គោលបំណង៖</strong> វាស់ស្ទង់ និងវាយតម្លៃចំណេះដឹងរបស់និស្សិតលើខ្លឹមសារសៀវភៅ «មូលដ្ឋានគ្រឹះមីក្រូជីវវិទ្យា» ទាំង ៧ ជំពូក មុន និងក្រោយការបង្រៀន (Pre-test vs Post-test)។ និស្សិតដែលប្រឡង Post-test ទទួលបានពិន្ទុលើសពី ២០ ពិន្ទុ នឹងទទួលបានវិញ្ញាបនបត្រផ្លូវការដែលមាន QR Code ផ្ទៀងផ្ទាត់សុពលភាពលើប្រព័ន្ធ។
     </div>
   </header>
 
@@ -849,7 +849,7 @@
   const FIREBASE_DB_URL = "https://water-quality-test-91aa2-default-rtdb.asia-southeast1.firebasedatabase.app";
   const DB_PATH = "microbiology_assessment_records";
   const ADMIN_PASSWORD = "admin123";
-  const TEST_DURATION_MINUTES = 30;
+  const TEST_DURATION_MINUTES = 45;
   const GITHUB_LOGO_URL = "https://raw.githubusercontent.com/Research-Foundation/research-foundation.github.io/main/logo.png";
   
   const VERIFY_BASE_URL = window.location.origin + window.location.pathname;
@@ -889,217 +889,697 @@
   }
 
   const questionsData = [
-    { id: 1, q: "១. តើមីក្រូជីវសាស្ត្រសិក្សាអំពីអ្វី?",
-      options: [
-        { key: "A", text: "A. សិក្សាអំពីសត្វធំៗ" },
-        { key: "B", text: "B. សិក្សាអំពីសារពាង្គកាយតូចៗដែលមើលមិនឃើញដោយភ្នែកទទេ" },
-        { key: "C", text: "C. សិក្សាអំពីរុក្ខជាតិផ្កា" },
-        { key: "D", text: "D. សិក្សាអំពីថ្ម និងដី" }
-      ], ans: "B" },
-    { id: 2, q: "២. តើសារពាង្គកាយណាមួយខាងក្រោមជាបាក់តេរី?",
-      options: [
-        { key: "A", text: "A. Escherichia coli" },
-        { key: "B", text: "B. Agaricus bisporus" },
-        { key: "C", text: "C. Plasmodium" },
-        { key: "D", text: "D. Yeast" }
-      ], ans: "A" },
-    { id: 3, q: "៣. តើបាក់តេរីជាសារពាង្គកាយប្រភេទណា?",
-      options: [
-        { key: "A", text: "A. Eukaryotic" },
-        { key: "B", text: "B. Prokaryotic" },
-        { key: "C", text: "C. Multicellular" },
-        { key: "D", text: "D. Acellular" }
-      ], ans: "B" },
-    { id: 4, q: "៤. តើផ្នែកណាមួយរបស់បាក់តេរីមានតួនាទីការពារ និងកំណត់ទម្រង់កោសិកា?",
-      options: [
-        { key: "A", text: "A. Nucleus" },
-        { key: "B", text: "B. Cell wall" },
-        { key: "C", text: "C. Mitochondria" },
-        { key: "D", text: "D. Chloroplast" }
-      ], ans: "B" },
-    { id: 5, q: "៥. តើបាក់តេរីភាគច្រើនបន្តពូជតាមរយៈវិធីណា?",
-      options: [
-        { key: "A", text: "A. Budding" },
-        { key: "B", text: "B. Binary fission" },
-        { key: "C", text: "C. Meiosis" },
-        { key: "D", text: "D. Pollination" }
-      ], ans: "B" },
-    { id: 6, q: "៦. តើបាក់តេរីមានរាងមូលគេហៅថាអ្វី?",
-      options: [
-        { key: "A", text: "A. Bacillus" },
-        { key: "B", text: "B. Coccus" },
-        { key: "C", text: "C. Spirillum" },
-        { key: "D", text: "D. Vibrio" }
-      ], ans: "B" },
-    { id: 7, q: "៧. តើបាក់តេរីមានរាងដំបងគេហៅថាអ្វី?",
-      options: [
-        { key: "A", text: "A. Coccus" },
-        { key: "B", text: "B. Bacillus" },
-        { key: "C", text: "C. Spirillum" },
-        { key: "D", text: "D. Spirochete" }
-      ], ans: "B" },
-    { id: 8, q: "៨. តើផ្នែកណាមួយជួយឱ្យបាក់តេរីធ្វើចលនា?",
-      options: [
-        { key: "A", text: "A. Capsule" },
-        { key: "B", text: "B. Flagellum" },
-        { key: "C", text: "C. Cell wall" },
-        { key: "D", text: "D. Ribosome" }
-      ], ans: "B" },
-    { id: 9, q: "៩. តើមុខងារសំខាន់របស់ Capsule នៅក្នុងបាក់តេរីគឺជាអ្វី?",
-      options: [
-        { key: "A", text: "A. ផលិតថាមពល" },
-        { key: "B", text: "B. ជួយការពារបាក់តេរីពីកត្តាបរិស្ថាន និងប្រព័ន្ធភាពស៊ាំរបស់ម្ចាស់ផ្ទះ" },
-        { key: "C", text: "C. បង្កើតប្រូតេអ៊ីន" },
-        { key: "D", text: "D. បង្កើតស្ព័ររបស់ផ្សិត" }
-      ], ans: "B" },
-    { id: 10, q: "១០. តើមីក្រូសារពាង្គកាយមួយណាមានរចនាសម្ព័ន្ធជាកោសិកា Eukaryotic?",
-      options: [
-        { key: "A", text: "A. Bacteria" },
-        { key: "B", text: "B. Virus" },
-        { key: "C", text: "C. Fungi" },
-        { key: "D", text: "D. Archaea" }
-      ], ans: "C" },
-    { id: 11, q: "១១. តើ NA (Nutrient Agar) ត្រូវបានប្រើប្រាស់សម្រាប់អ្វី?",
-      options: [
-        { key: "A", text: "A. ដាំដុះបាក់តេរីទូទៅ" },
-        { key: "B", text: "B. ដាំដុះតែផ្សិតប៉ុណ្ណោះ" },
-        { key: "C", text: "C. ដាំដុះវីរុស" },
-        { key: "D", text: "D. សម្លាប់បាក់តេរី" }
-      ], ans: "A" },
-    { id: 12, q: "១២. តើ PDA (Potato Dextrose Agar) ត្រូវបានប្រើប្រាស់ជាទូទៅសម្រាប់ដាំដុះអ្វី?",
-      options: [
-        { key: "A", text: "A. បាក់តេរី" },
-        { key: "B", text: "B. ផ្សិត និង Yeast" },
-        { key: "C", text: "C. វីរុស" },
-        { key: "D", text: "D. សារាយសមុទ្រតែប៉ុណ្ណោះ" }
-      ], ans: "B" },
-    { id: 13, q: "១៣. តើសីតុណ្ហភាពណាមួយត្រូវបានប្រើប្រាស់ជាទូទៅសម្រាប់ដាំដុះបាក់តេរីជាច្រើនប្រភេទដែលមានទំនាក់ទំនងនឹងមនុស្ស?",
-      options: [
-        { key: "A", text: "A. ០°C" },
-        { key: "B", text: "B. ១០°C" },
-        { key: "C", text: "C. ៣៧°C" },
-        { key: "D", text: "D. ១០០°C" }
-      ], ans: "C" },
-    { id: 14, q: "១៤. តើគោលបំណងសំខាន់នៃការប្រើប្រាស់ Autoclave គឺអ្វី?",
-      options: [
-        { key: "A", text: "A. បង្កើនចំនួនបាក់តេរី" },
-        { key: "B", text: "B. សម្លាប់មីក្រូសារពាង្គកាយដោយប្រើចំហាយទឹកក្រោមសម្ពាធ" },
-        { key: "C", text: "C. វាស់ pH" },
-        { key: "D", text: "D. វាស់សីតុណ្ហភាព" }
-      ], ans: "B" },
-    { id: 15, q: "១៥. តើ Gram staining ប្រើប្រាស់សម្រាប់គោលបំណងអ្វី?",
-      options: [
-        { key: "A", text: "A. កំណត់ប្រភេទដី" },
-        { key: "B", text: "B. បែងចែកបាក់តេរីជា Gram-positive និង Gram-negative" },
-        { key: "C", text: "C. វាស់ចំនួនផ្សិត" },
-        { key: "D", text: "D. វាស់ល្បឿនកំណើនបាក់តេរី" }
-      ], ans: "B" },
-    { id: 16, q: "១៦. តើបាក់តេរី Gram-positive មានពណ៌អ្វីបន្ទាប់ពីធ្វើ Gram staining?",
-      options: [
-        { key: "A", text: "A. ពណ៌ផ្កាឈូក" },
-        { key: "B", text: "B. ពណ៌ស្វាយ" },
-        { key: "C", text: "C. ពណ៌លឿង" },
-        { key: "D", text: "D. ពណ៌បៃតង" }
-      ], ans: "B" },
-    { id: 17, q: "១៧. តើបាក់តេរី Gram-negative មានពណ៌អ្វីបន្ទាប់ពីធ្វើ Gram staining?",
-      options: [
-        { key: "A", text: "A. ពណ៌ស្វាយ" },
-        { key: "B", text: "B. ពណ៌ខៀវ" },
-        { key: "C", text: "C. ពណ៌ផ្កាឈូក ឬក្រហម" },
-        { key: "D", text: "D. ពណ៌ខ្មៅ" }
-      ], ans: "C" },
-    { id: 18, q: "១៨. តើ Serial dilution មានគោលបំណងអ្វី?",
-      options: [
-        { key: "A", text: "A. បង្កើនទំហំកោសិកា" },
-        { key: "B", text: "B. បន្ថយកំហាប់សំណាកជាបន្តបន្ទាប់" },
-        { key: "C", text: "C. សម្លាប់បាក់តេរីទាំងអស់" },
-        { key: "D", text: "D. បង្កើនសីតុណ្ហភាព" }
-      ], ans: "B" },
-    { id: 19, q: "១៩. តើ CFU មានន័យដូចម្តេច?",
-      options: [
-        { key: "A", text: "A. Cell Formation Unit" },
-        { key: "B", text: "B. Colony Forming Unit" },
-        { key: "C", text: "C. Culture Filtration Unit" },
-        { key: "D", text: "D. Chemical Formation Unit" }
-      ], ans: "B" },
-    { id: 20, q: "២០. ប្រសិនបើចាន Petri មានអាណានិគមបាក់តេរីចំនួន ៨០ ហើយដាក់សំណាក 0.1 mL ពីការរំលាយ 10⁻⁴ តើកំហាប់បាក់តេរីដើមមានប៉ុន្មាន CFU/mL?",
-      options: [
-        { key: "A", text: "A. 8 × 10⁴ CFU/mL" },
-        { key: "B", text: "B. 8 × 10⁵ CFU/mL" },
-        { key: "C", text: "C. 8 × 10⁶ CFU/mL" },
-        { key: "D", text: "D. 8 × 10⁷ CFU/mL" }
-      ], ans: "C" },
-    { id: 21, q: "២១. តើផ្សិត Trichoderma spp. មានសារៈសំខាន់អ្វីក្នុងកសិកម្ម?",
-      options: [
-        { key: "A", text: "A. ជួយគ្រប់គ្រងផ្សិតបង្កជំងឺរុក្ខជាតិ" },
-        { key: "B", text: "B. បង្កើតជំងឺគ្រប់ប្រភេទក្នុងរុក្ខជាតិ" },
-        { key: "C", text: "C. បំផ្លាញសារធាតុចិញ្ចឹមទាំងអស់ក្នុងដី" },
-        { key: "D", text: "D. បង្កើតវីរុស" }
-      ], ans: "A" },
-    { id: 22, q: "២២. តើវីរុសខុសពីបាក់តេរីយ៉ាងដូចម្តេច?",
-      options: [
-        { key: "A", text: "A. វីរុសមានកោសិកាពេញលេញ" },
-        { key: "B", text: "B. វីរុសអាចបន្តពូជដោយខ្លួនឯងនៅក្នុងបរិស្ថាន" },
-        { key: "C", text: "C. វីរុសត្រូវការកោសិកាម្ចាស់ផ្ទះដើម្បីបង្កើតច្បាប់ចម្លងថ្មី" },
-        { key: "D", text: "D. វីរុសមានជញ្ជាំងកោសិកា Peptidoglycan" }
-      ], ans: "C" },
-    { id: 23, q: "២៣. តើ Escherichia coli ជាទូទៅមានរាងដូចម្តេច?",
-      options: [
-        { key: "A", text: "A. រាងមូល" },
-        { key: "B", text: "B. រាងដំបង" },
-        { key: "C", text: "C. រាងស្ពៀរ" },
-        { key: "D", text: "D. រាងផ្កាយ" }
-      ], ans: "B" },
-    { id: 24, q: "២៤. តើមីក្រូសារពាង្គកាយណាមួយត្រូវបានគេស្គាល់ថាអាចបង្កជំងឺអាសន្នរោគ (Cholera)?",
-      options: [
-        { key: "A", text: "A. Vibrio cholerae" },
-        { key: "B", text: "B. Escherichia coli" },
-        { key: "C", text: "C. Bacillus subtilis" },
-        { key: "D", text: "D. Saccharomyces cerevisiae" }
-      ], ans: "A" },
-    { id: 25, q: "២៥. តើមីក្រូសារពាង្គកាយណាមួយជាផ្សិតប្រភេទ Yeast?",
-      options: [
-        { key: "A", text: "A. E. coli" },
-        { key: "B", text: "B. Saccharomyces cerevisiae" },
-        { key: "C", text: "C. Pseudomonas aeruginosa" },
-        { key: "D", text: "D. Bacillus subtilis" }
-      ], ans: "B" },
-    { id: 26, q: "២៦. តើហេតុអ្វីបានជាត្រូវប្រើបច្ចេកទេស Aseptic technique នៅក្នុងមន្ទីរពិសោធន៍?",
-      options: [
-        { key: "A", text: "A. ដើម្បីធ្វើឱ្យបាក់តេរីលូតលាស់លឿន" },
-        { key: "B", text: "B. ដើម្បីការពារការចម្លងរោគ និងការបំពុលសំណាក" },
-        { key: "C", text: "C. ដើម្បីបង្កើនសីតុណ្ហភាព" },
-        { key: "D", text: "D. ដើម្បីផ្លាស់ប្តូរពណ៌បាក់តេរី" }
-      ], ans: "B" },
-    { id: 27, q: "២៧. តើអ្វីជាមូលហេតុដែលត្រូវលាងដៃមុន និងក្រោយពេលធ្វើការក្នុងមន្ទីរពិសោធន៍?",
-      options: [
-        { key: "A", text: "A. ដើម្បីបង្កើនកំណើនមីក្រូសារពាង្គកាយ" },
-        { key: "B", text: "B. ដើម្បីកាត់បន្ថយការចម្លងមេរោគ" },
-        { key: "C", text: "C. ដើម្បីធ្វើឱ្យដៃស្អាតតែប៉ុណ្ណោះ" },
-        { key: "D", text: "D. ដើម្បីបង្កើនសកម្មភាពអង់ស៊ីម" }
-      ], ans: "B" },
-    { id: 28, q: "២៨. តើការប្រើប្រាស់ Microscope មានគោលបំណងអ្វី?",
-      options: [
-        { key: "A", text: "A. វាស់ទម្ងន់សំណាក" },
-        { key: "B", text: "B. ពង្រីករូបភាពដើម្បីសង្កេតមើលមីក្រូសារពាង្គកាយ" },
-        { key: "C", text: "C. វាស់ pH" },
-        { key: "D", text: "D. សម្លាប់មេរោគ" }
-      ], ans: "B" },
-    { id: 29, q: "២៩. តើមីក្រូសារពាង្គកាយណាមួយមានសមត្ថភាពជួយបំបែកសារធាតុសរីរាង្គនៅក្នុងបរិស្ថាន?",
-      options: [
-        { key: "A", text: "A. ផ្សិត និងបាក់តេរីមួយចំនួន" },
-        { key: "B", text: "B. វីរុសទាំងអស់" },
-        { key: "C", text: "C. សត្វល្អិតតែប៉ុណ្ណោះ" },
-        { key: "D", text: "D. ត្រីទឹកសាប" }
-      ], ans: "A" },
-    { id: 30, q: "៣០. តើមីក្រូសារពាង្គកាយមានសារៈសំខាន់អ្វីក្នុងវិស័យកសិកម្ម?",
-      options: [
-        { key: "A", text: "A. ជួយបំបែកសារធាតុសរីរាង្គ និងជួយផ្គត់ផ្គង់សារធាតុចិញ្ចឹមដល់ដី" },
-        { key: "B", text: "B. បង្កជំងឺដល់រុក្ខជាតិទាំងអស់" },
-        { key: "C", text: "C. បំផ្លាញជីជាតិដីទាំងស្រុង" },
-        { key: "D", text: "D. រារាំងការលូតលាស់របស់រុក្ខជាតិទាំងអស់" }
-      ], ans: "A" }
-  ];
+  {
+    "id": 1,
+    "q": "1. តើមីក្រូជីវវិទ្យា (Microbiology) សិក្សាអំពីអ្វី?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. ការសិក្សាអំពីសត្វធំៗ"
+      },
+      {
+        "key": "B",
+        "text": "ខ. ការសិក្សាអំពីអតិសុខុមប្រាណ"
+      },
+      {
+        "key": "C",
+        "text": "គ. ការសិក្សាអំពីរុក្ខជាតិធំៗ"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. ការសិក្សាអំពីភូគព្ភសាស្ត្រ"
+      }
+    ],
+    "ans": "B"
+  },
+  {
+    "id": 2,
+    "q": "2. តើឧបករណ៍ណាដែលប្រើសម្រាប់សង្កេតមើលមីក្រូសារពាង្គកាយ?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. តេឡេស្កុប (Telescope)"
+      },
+      {
+        "key": "B",
+        "text": "ខ. ម៉ាស៊ីនថ្លឹង (Balance)"
+      },
+      {
+        "key": "C",
+        "text": "គ. មីក្រូទស្សន៍ (Microscope)"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. ម៉ាស៊ីនវាស់ pH (pH meter)"
+      }
+    ],
+    "ans": "C"
+  },
+  {
+    "id": 3,
+    "q": "3. តើអ្នកវិទ្យាសាស្ត្រណាដែលល្បីល្បាញក្នុងការសង្កេតឃើញមីក្រូសារពាង្គកាយតាមរយៈមីក្រូទស្សន៍ដំបូងៗ?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. Louis Pasteur"
+      },
+      {
+        "key": "B",
+        "text": "ខ. Robert Koch"
+      },
+      {
+        "key": "C",
+        "text": "គ. Antonie van Leeuwenhoek"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. Alexander Fleming"
+      }
+    ],
+    "ans": "C"
+  },
+  {
+    "id": 4,
+    "q": "4. តើ Taxonomy រួមមានសកម្មភាពសំខាន់ៗប៉ុន្មាន?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. ២"
+      },
+      {
+        "key": "B",
+        "text": "ខ. ៣"
+      },
+      {
+        "key": "C",
+        "text": "គ. ៤"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. ៥"
+      }
+    ],
+    "ans": "B"
+  },
+  {
+    "id": 5,
+    "q": "5. តើអ្វីជាគោលបំណងសំខាន់នៃការដាក់ឈ្មោះវិទ្យាសាស្ត្រ (Scientific nomenclature)?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. បង្កើនទំហំរបស់មីក្រុប"
+      },
+      {
+        "key": "B",
+        "text": "ខ. កំណត់ល្បឿនលូតលាស់របស់មីក្រុប"
+      },
+      {
+        "key": "C",
+        "text": "គ. ធ្វើឱ្យមានភាពច្បាស់លាស់ក្នុងការហៅឈ្មោះ និងជៀសវាងការភាន់ច្រឡំ"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. បង្កើនសមត្ថភាពបង្កជំងឺ"
+      }
+    ],
+    "ans": "C"
+  },
+  {
+    "id": 6,
+    "q": "6. តើវិធីសាស្ត្រ PCR (Polymerase Chain Reaction) ត្រូវបានប្រើសម្រាប់អ្វី?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. វាស់សីតុណ្ហភាព"
+      },
+      {
+        "key": "B",
+        "text": "ខ. បង្កើនចំនួនច្បាប់ចម្លងនៃ DNA"
+      },
+      {
+        "key": "C",
+        "text": "គ. វាស់កម្រិត pH"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. វាស់ទំហំកោសិកា"
+      }
+    ],
+    "ans": "B"
+  },
+  {
+    "id": 7,
+    "q": "7. តើវិធីសាស្ត្រ MALDI-TOF MS ត្រូវបានប្រើប្រាស់ជាចម្បងសម្រាប់អ្វី?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. កំណត់អត្តសញ្ញាណមីក្រុបតាមលក្ខណៈទម្រង់ប្រូតេអ៊ីន"
+      },
+      {
+        "key": "B",
+        "text": "ខ. វាស់សម្ពាធខ្យល់"
+      },
+      {
+        "key": "C",
+        "text": "គ. កំណត់សីតុណ្ហភាពលូតលាស់"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. រាប់ចំនួនកោសិកាដោយផ្ទាល់"
+      }
+    ],
+    "ans": "A"
+  },
+  {
+    "id": 8,
+    "q": "8. តើលក្ខណៈសំខាន់មួយរបស់កោសិកាប្រូការីយ៉ូត (Prokaryotic cell) គឺអ្វី?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. មានណ្វៃយ៉ូព័ទ្ធដោយស្រោមណ្វៃយ៉ូ"
+      },
+      {
+        "key": "B",
+        "text": "ខ. គ្មានណ្វៃយ៉ូពិតប្រាកដ"
+      },
+      {
+        "key": "C",
+        "text": "គ. មានមីតូកុងឌ្រី"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. មានក្លរ៉ូប្លាស"
+      }
+    ],
+    "ans": "B"
+  },
+  {
+    "id": 9,
+    "q": "9. តើសមាសធាតុសំខាន់នៃជញ្ជាំងកោសិកាបាក់តេរី (Bacterial cell wall) គឺអ្វី?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. Cellulose"
+      },
+      {
+        "key": "B",
+        "text": "ខ. Chitin"
+      },
+      {
+        "key": "C",
+        "text": "គ. Peptidoglycan"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. Starch"
+      }
+    ],
+    "ans": "C"
+  },
+  {
+    "id": 10,
+    "q": "10. តើការជ្រលក់ពណ៌ Gram staining មានគោលបំណងសំខាន់អ្វី?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. កំណត់ប្រភេទបាក់តេរីតាមលក្ខណៈជញ្ជាំងកោសិកា"
+      },
+      {
+        "key": "B",
+        "text": "ខ. វាស់ចំនួន ATP"
+      },
+      {
+        "key": "C",
+        "text": "គ. កំណត់សីតុណ្ហភាព"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. កំណត់បរិមាណទឹកក្នុងកោសិកា"
+      }
+    ],
+    "ans": "A"
+  },
+  {
+    "id": 11,
+    "q": "11. តើរីបូសូម (Ribosome) មានមុខងារសំខាន់អ្វី?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. ផលិតថាមពល ATP"
+      },
+      {
+        "key": "B",
+        "text": "ខ. សំយោគប្រូតេអ៊ីន"
+      },
+      {
+        "key": "C",
+        "text": "គ. រក្សាទុកទឹក"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. បំផ្លាញជញ្ជាំងកោសិកា"
+      }
+    ],
+    "ans": "B"
+  },
+  {
+    "id": 12,
+    "q": "12. តើកោសិកាអឺការីយ៉ូត (Eukaryotic cell) មានលក្ខណៈខុសពីប្រូការីយ៉ូតយ៉ាងដូចម្តេច?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. គ្មាន DNA"
+      },
+      {
+        "key": "B",
+        "text": "ខ. គ្មានស៊ីតូប្លាស"
+      },
+      {
+        "key": "C",
+        "text": "គ. មានណ្វៃយ៉ូពិតប្រាកដដែលព័ទ្ធដោយស្រោមណ្វៃយ៉ូ"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. គ្មានរីបូសូម"
+      }
+    ],
+    "ans": "C"
+  },
+  {
+    "id": 13,
+    "q": "13. តើកត្តាមួយណាដែលជាកត្តារូបវិទ្យាមានឥទ្ធិពលលើការលូតលាស់របស់មីក្រុប?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. សីតុណ្ហភាព"
+      },
+      {
+        "key": "B",
+        "text": "ខ. កាបូន"
+      },
+      {
+        "key": "C",
+        "text": "គ. អាសូត"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. ផូស្វ័រ"
+      }
+    ],
+    "ans": "A"
+  },
+  {
+    "id": 14,
+    "q": "14. តើដំណាក់កាលណាដែលបាក់តេរីកំពុងសម្របខ្លួនទៅនឹងមជ្ឈដ្ឋានថ្មី ហើយមិនទាន់បែងចែកខ្លួនយ៉ាងសកម្ម?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. Log phase"
+      },
+      {
+        "key": "B",
+        "text": "ខ. Lag phase"
+      },
+      {
+        "key": "C",
+        "text": "គ. Stationary phase"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. Death phase"
+      }
+    ],
+    "ans": "B"
+  },
+  {
+    "id": 15,
+    "q": "15. តើដំណាក់កាលណាដែលបាក់តេរីលូតលាស់ និងបែងចែកខ្លួនយ៉ាងលឿនបំផុត?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. Lag phase"
+      },
+      {
+        "key": "B",
+        "text": "ខ. Log phase"
+      },
+      {
+        "key": "C",
+        "text": "គ. Stationary phase"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. Death phase"
+      }
+    ],
+    "ans": "B"
+  },
+  {
+    "id": 16,
+    "q": "16. តើវិធីសាស្ត្រ Streak plate មានគោលបំណងសំខាន់អ្វី?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. បង្កើនសីតុណ្ហភាព"
+      },
+      {
+        "key": "B",
+        "text": "ខ. ញែកកូឡូនីបាក់តេរីដាច់ដោយឡែក ដើម្បីទទួលបានពូជសុទ្ធ"
+      },
+      {
+        "key": "C",
+        "text": "គ. វាស់បរិមាណអុកស៊ីសែន"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. កំណត់កម្រិតអាស៊ីត"
+      }
+    ],
+    "ans": "B"
+  },
+  {
+    "id": 17,
+    "q": "17. តើអុកស៊ីសែន (Oxygen) មានតួនាទីយ៉ាងដូចម្តេចចំពោះការលូតលាស់របស់មីក្រុប?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. មីក្រុបទាំងអស់ត្រូវការអុកស៊ីសែន"
+      },
+      {
+        "key": "B",
+        "text": "ខ. មីក្រុបទាំងអស់មិនត្រូវការអុកស៊ីសែន"
+      },
+      {
+        "key": "C",
+        "text": "គ. តម្រូវការអុកស៊ីសែនខុសៗគ្នាតាមប្រភេទមីក្រុប"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. អុកស៊ីសែនមិនមានឥទ្ធិពលលើមីក្រុបទេ"
+      }
+    ],
+    "ans": "C"
+  },
+  {
+    "id": 18,
+    "q": "18. តើមេតាបូលីស (Metabolism) មានន័យដូចម្តេច?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. ដំណើរការបែងចែកកោសិកាតែមួយមុខ"
+      },
+      {
+        "key": "B",
+        "text": "ខ. សំណុំប្រតិកម្មគីមីទាំងអស់ដែលកើតឡើងក្នុងកោសិកា"
+      },
+      {
+        "key": "C",
+        "text": "គ. ដំណើរការស្រូបយកទឹកតែមួយមុខ"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. ដំណើរការបំផ្លាញ DNA"
+      }
+    ],
+    "ans": "B"
+  },
+  {
+    "id": 19,
+    "q": "19. តើអង់ស៊ីម (Enzyme) មានមុខងារសំខាន់អ្វី?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. បង្កើនថាមពលសកម្មភាពប្រតិកម្ម"
+      },
+      {
+        "key": "B",
+        "text": "ខ. បន្ថយថាមពលសកម្មភាព (Activation energy) នៃប្រតិកម្ម"
+      },
+      {
+        "key": "C",
+        "text": "គ. បញ្ឈប់ប្រតិកម្មគីមីទាំងអស់"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. បង្កើនសីតុណ្ហភាពកោសិកា"
+      }
+    ],
+    "ans": "B"
+  },
+  {
+    "id": 20,
+    "q": "20. តើ ATP (Adenosine Triphosphate) មានតួនាទីអ្វីក្នុងកោសិកា?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. ជាឃ្លាំងព័ត៌មានហ្សែន"
+      },
+      {
+        "key": "B",
+        "text": "ខ. ជាប្រភពផ្ទុក និងផ្ទេរថាមពល"
+      },
+      {
+        "key": "C",
+        "text": "គ. ជាសមាសធាតុជញ្ជាំងកោសិកា"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. ជាសារធាតុពណ៌"
+      }
+    ],
+    "ans": "B"
+  },
+  {
+    "id": 21,
+    "q": "21. តើ Glycolysis ជាដំណើរការអ្វី?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. ការបំបែកគ្លុយកូសទៅជាអាស៊ីតពីរូវីក (Pyruvate)"
+      },
+      {
+        "key": "B",
+        "text": "ខ. ការបង្កើត DNA"
+      },
+      {
+        "key": "C",
+        "text": "គ. ការសំយោគប្រូតេអ៊ីន"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. ការបង្កើតជញ្ជាំងកោសិកា"
+      }
+    ],
+    "ans": "A"
+  },
+  {
+    "id": 22,
+    "q": "22. តើការបំប្លែងស្ករទៅជាអាស៊ីតឡាក់ទិច (Lactic acid) គឺជាដំណើរការអ្វី?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. Photosynthesis"
+      },
+      {
+        "key": "B",
+        "text": "ខ. Alcoholic fermentation"
+      },
+      {
+        "key": "C",
+        "text": "គ. Lactic acid fermentation"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. Aerobic respiration"
+      }
+    ],
+    "ans": "C"
+  },
+  {
+    "id": 23,
+    "q": "23. តើអ្វីជាតួនាទីសំខាន់របស់ដំណើរការ Photosynthesis?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. បំបែកប្រូតេអ៊ីន"
+      },
+      {
+        "key": "B",
+        "text": "ខ. បម្លែងថាមពលពន្លឺទៅជាថាមពលគីមី"
+      },
+      {
+        "key": "C",
+        "text": "គ. បំផ្លាញ ATP"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. បង្កើតអាស៊ីតឡាក់ទិច"
+      }
+    ],
+    "ans": "B"
+  },
+  {
+    "id": 24,
+    "q": "24. តើសមាសធាតុសំខាន់មួយនៃជញ្ជាំងកោសិកាផ្សិត (Fungi) គឺអ្វី?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. Peptidoglycan"
+      },
+      {
+        "key": "B",
+        "text": "ខ. Chitin"
+      },
+      {
+        "key": "C",
+        "text": "គ. Lipopolysaccharide"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. Cellulose តែមួយមុខ"
+      }
+    ],
+    "ans": "B"
+  },
+  {
+    "id": 25,
+    "q": "25. តើការបន្តពូជរបស់ផ្សិតសមតំបែ (Yeast) ជាទូទៅអាចកើតឡើងតាមរយៈវិធីណា?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. Budding"
+      },
+      {
+        "key": "B",
+        "text": "ខ. Binary fission តែមួយមុខ"
+      },
+      {
+        "key": "C",
+        "text": "គ. Photosynthesis"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. Sporulation តែមួយមុខ"
+      }
+    ],
+    "ans": "A"
+  },
+  {
+    "id": 26,
+    "q": "26. តើសារាយ (Algae) មានសារៈសំខាន់ក្នុងប្រព័ន្ធអេកូឡូស៊ីដោយសារមូលហេតុអ្វី?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. ផលិតអុកស៊ីសែនតាមរយៈ Photosynthesis"
+      },
+      {
+        "key": "B",
+        "text": "ខ. បំផ្លាញសារធាតុរ៉ែទាំងអស់"
+      },
+      {
+        "key": "C",
+        "text": "គ. បង្កើតជំងឺតែមួយមុខ"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. ស្រូបយកអុកស៊ីសែនតែមួយមុខ"
+      }
+    ],
+    "ans": "A"
+  },
+  {
+    "id": 27,
+    "q": "27. តើប្រូតូសូអា (Protozoa) ជាទូទៅមានលក្ខណៈដូចម្តេច?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. ជាសារពាង្គកាយពហុកោសិកាទាំងអស់"
+      },
+      {
+        "key": "B",
+        "text": "ខ. ជាសារពាង្គកាយអឺការីយ៉ូតដែលភាគច្រើនជាឯកកោសិកា"
+      },
+      {
+        "key": "C",
+        "text": "គ. ជាបាក់តេរីប្រូការីយ៉ូត"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. ជាវីរុសដែលមានសំបក"
+      }
+    ],
+    "ans": "B"
+  },
+  {
+    "id": 28,
+    "q": "28. តើវីរុស (Virus) មានលក្ខណៈពិសេសអ្វី?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. មានកោសិកាពេញលេញ"
+      },
+      {
+        "key": "B",
+        "text": "ខ. អាចបន្តពូជដោយខ្លួនឯងនៅក្នុងបរិស្ថានគ្មានកោសិកា"
+      },
+      {
+        "key": "C",
+        "text": "គ. ត្រូវការកោសិកាម្ចាស់ផ្ទះ ដើម្បីបង្កើនចំនួន"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. មានទាំងណ្វៃយ៉ូ និងស៊ីតូប្លាស"
+      }
+    ],
+    "ans": "C"
+  },
+  {
+    "id": 29,
+    "q": "29. តើ Capsid របស់វីរុសមានមុខងារសំខាន់អ្វី?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. ការពារសារធាតុហ្សែនរបស់វីរុស"
+      },
+      {
+        "key": "B",
+        "text": "ខ. ផលិត ATP"
+      },
+      {
+        "key": "C",
+        "text": "គ. សំយោគប្រូតេអ៊ីនដោយខ្លួនឯង"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. បង្កើតជញ្ជាំងកោសិកា"
+      }
+    ],
+    "ans": "A"
+  },
+  {
+    "id": 30,
+    "q": "30. តើអ្វីជាភាពខុសគ្នាសំខាន់រវាង Viroid និង Virus?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ក. Viroid មានជញ្ជាំងកោសិកា"
+      },
+      {
+        "key": "B",
+        "text": "ខ. Viroid មាន RNA តែប៉ុណ្ណោះ និងគ្មាន Capsid"
+      },
+      {
+        "key": "C",
+        "text": "គ. Viroid មាន DNA និង Capsid"
+      },
+      {
+        "key": "D",
+        "text": "ឃ. Viroid ជាបាក់តេរីមួយប្រភេទ"
+      }
+    ],
+    "ans": "B"
+  }
+];
 
   const qContainer = document.getElementById('questionsContainer');
   questionsData.forEach(item => {
@@ -1152,7 +1632,7 @@
       updateTimerDisplay();
       if (timeRemaining <= 0) {
         clearInterval(timerInterval);
-        alert("⏰ អស់រយៈពេល ៣០ នាទីហើយ! ប្រព័ន្ធនឹងបញ្ជូនចម្លើយដោយស្វ័យប្រវត្តិ។");
+        alert("⏰ អស់រយៈពេល ៤៥ នាទីហើយ! ប្រព័ន្ធនឹងបញ្ជូនចម្លើយដោយស្វ័យប្រវត្តិ។");
         submitExam();
       }
     }, 1000);
@@ -1271,7 +1751,7 @@
     const standardizedName = cleanStudentName(name);
     const key = makeStudentKey(standardizedName);
     const actualCertId = certId || generateCertId(key, date);
-    const percent = ((score / 30) * 100).toFixed(1);
+    const percent = ((score / questionsData.length) * 100).toFixed(1);
 
     currentActiveCertData = {
       id: actualCertId,
@@ -1281,7 +1761,7 @@
     };
 
     document.getElementById('certStudentName').innerText = standardizedName;
-    document.getElementById('certScoreText').innerText = `${score}/30 (${percent}%)`;
+    document.getElementById('certScoreText').innerText = `${score}/${questionsData.length} (${percent}%)`;
     document.getElementById('certDateText').innerText = `កាលបរិច្ឆេទ៖ ${date}`;
     document.getElementById('certIdDisplay').innerText = `ID: ${actualCertId}`;
 
@@ -1423,7 +1903,7 @@
         responsive: true,
         maintainAspectRatio: false,
         scales: {
-          y: { beginAtZero: true, max: 30, ticks: { font: { family: "'Kantumruy Pro', sans-serif" } } },
+          y: { beginAtZero: true, max: questionsData.length, ticks: { font: { family: "'Kantumruy Pro', sans-serif" } } },
           x: { ticks: { font: { family: "'Kantumruy Pro', sans-serif" } } }
         },
         plugins: {
@@ -1776,7 +2256,7 @@
     document.getElementById('vStudentName').innerText = data.name;
     document.getElementById('vCertId').innerText = data.id;
     document.getElementById('vDate').innerText = data.date;
-    document.getElementById('vScore').innerText = `${data.score} / 30 ពិន្ទុ`;
+    document.getElementById('vScore').innerText = `${data.score} / ${questionsData.length} ពិន្ទុ`;
     const modal = document.getElementById('verifyModal');
     modal.style.display = 'flex';
   }
