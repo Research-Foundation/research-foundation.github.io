@@ -806,7 +806,7 @@
 
 <script>
   const TOTAL_SECONDS = 30 * 60;
-  const PASS_SCORE = 20; // > 20 points earns certificate
+  const PASS_SCORE = 20;
   const STORAGE_KEY = 'rf_plant_pathology_records_v1';
   const ADMIN_PASSCODE = 'RF2026';
 
@@ -888,7 +888,6 @@
     }
   ];
 
-  // Each question is worth 2 points -> 15 * 2 = 30 points total
   const POINTS_PER_QUESTION = 2;
 
   let timerInterval = null;
