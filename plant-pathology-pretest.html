@@ -364,6 +364,8 @@
       gap: 3px;
     }
     .cert-qr-box {
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease;
       width: 74px;
       height: 74px;
       background: #ffffff;
@@ -374,6 +376,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+    .cert-qr-box:hover {
+      transform: scale(1.06);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
     }
     .cert-qr-box canvas { width: 66px !important; height: 66px !important; display: block !important; margin: 0 auto !important; }
     .cert-qr-box img { display: none !important; }
@@ -699,8 +705,9 @@
             <div id="certStudentName" class="cert-recipient-name">ឈ្មោះនិស្សិត</div>
 
             <div class="cert-main-desc">
-              បានបញ្ចប់ការធ្វើតេស្តក្រោយការរៀន (Post-test) នៃមុខវិជ្ជា <strong>«ជំងឺរុក្ខជាតិ (Plant Pathology)»</strong><br>
-              ដោយទទួលបានលទ្ធផលពិន្ទុ <span class="cert-score-box" id="certScoreText">25/30 (83.3%)</span> ដែលបញ្ជាក់ពីការយល់ដឹងល្អប្រសើរ។
+              បានបញ្ចប់ការវាយតម្លៃក្រោយការសិក្សា (Post-test) លើមុខវិជ្ជា <strong>«ភូតគាមរោគវិទ្យា (Plant Pathology)»</strong><br>
+              គ្របដណ្ដប់លើជំងឺរុក្ខជាតិបង្កដោយផ្សិត បាក់តេរី វីរុស ណេម៉ាតូត និង Oomycetes។<br>
+              ទទួលបានពិន្ទុ <span class="cert-score-box" id="certScoreText">25/30 (83.3%)</span> ក្នុងការវាយតម្លៃសរុប ៣០ សំណួរ។
             </div>
           </div>
 
@@ -722,7 +729,7 @@
             <div class="cert-bottom-block cert-qr-center-wrap">
               <div class="cert-qr-box" id="certQrContainer" title="Scan to Verify Certificate"></div>
               <div id="certIdDisplay" class="cert-id-badge">ID: RF-PPT-2026-XXXX</div>
-              <a id="certVerifyUrlLink" href="#" target="_blank" class="cert-verify-link-wrap">🔗 verify at: researchfoundation.top/?cert_id=...</a>
+              <a id="certVerifyUrlLink" href="#" target="_blank" class="cert-verify-link-wrap">ចុច ឬស្កេន QR Code ដើម្បីផ្ទៀងផ្ទាត់</a>
             </div>
 
             <div class="cert-bottom-block">
@@ -777,7 +784,7 @@
 <!-- ================= OFFICIAL VERIFICATION MODAL ================= -->
 <div id="verifyModal" class="verify-modal-backdrop">
   <div class="verify-modal">
-    <div class="verify-badge">✓ វិញ្ញាបនបត្រត្រឹមត្រូវផ្លូវការ (VERIFIED)</div>
+    <div class="verify-badge" id="verifyStatusBadge">✓ វិញ្ញាបនបត្រត្រឹមត្រូវផ្លូវការ (VERIFIED)</div>
     <h3 style="font-size:1.25rem; font-weight:700; color:#0f172a;">ការផ្ទៀងផ្ទាត់វិញ្ញាបនបត្រសិក្សា</h3>
     <p style="font-size:0.8rem; color:#64748b; margin-top:2px;">Research Foundation Digital Credential System</p>
 
@@ -1279,6 +1286,17 @@
       `🔗 verify at: ${VERIFY_BASE_URL.replace(/^https?:\/\//, '')}?cert_id=${actualCertId}`;
 
     generateCertQRCode(verifyFullUrl);
+    const qrBox = document.getElementById('certQrContainer');
+    qrBox.setAttribute('role', 'link');
+    qrBox.setAttribute('tabindex', '0');
+    qrBox.setAttribute('aria-label', 'ចុច ឬស្កេន QR Code ដើម្បីផ្ទៀងផ្ទាត់វិញ្ញាបនបត្រ');
+    qrBox.onclick = () => window.open(verifyFullUrl, '_blank', 'noopener');
+    qrBox.onkeydown = (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        window.open(verifyFullUrl, '_blank', 'noopener');
+      }
+    };
   }
 
   function prepareLogo() {
@@ -1783,12 +1801,43 @@
 
   /* ================= VERIFICATION MODAL ================= */
   function openVerifyModal(data) {
-    document.getElementById('vStudentName').innerText = data.name;
-    document.getElementById('vCertId').innerText = data.id;
-    document.getElementById('vDate').innerText = data.date;
-    document.getElementById('vScore').innerText = `${data.score} / ${questionsData.length} ពិន្ទុ`;
-    const modal = document.getElementById('verifyModal');
-    modal.style.display = 'flex';
+    const badge = document.getElementById('verifyStatusBadge');
+    const details = document.querySelector('#verifyModal .verify-details');
+    const heading = document.querySelector('#verifyModal h3');
+
+    if (data.status === 'invalid') {
+      badge.textContent = '✕ រកមិនឃើញវិញ្ញាបនបត្រនេះ (NOT VERIFIED)';
+      badge.style.background = '#fef2f2';
+      badge.style.color = '#b91c1c';
+      badge.style.borderColor = '#fecaca';
+      heading.textContent = 'មិនអាចផ្ទៀងផ្ទាត់វិញ្ញាបនបត្រ';
+      details.innerHTML = `<div style="font-weight:700;color:#b91c1c;text-align:center;">លេខកូដ ${esc(data.id || '')} មិនមានក្នុងប្រព័ន្ធទេ។ សូមពិនិត្យលេខកូដ ឬទាក់ទង Research Foundation។</div>`;
+    } else if (data.status === 'offline') {
+      badge.textContent = '⚠ មិនអាចភ្ជាប់ប្រព័ន្ធបាន (CHECK CONNECTION)';
+      badge.style.background = '#fffbeb';
+      badge.style.color = '#92400e';
+      badge.style.borderColor = '#fde68a';
+      heading.textContent = 'មិនអាចផ្ទៀងផ្ទាត់នៅពេលនេះ';
+      details.innerHTML = `<div style="font-weight:600;color:#92400e;text-align:center;">មិនអាចភ្ជាប់ទៅប្រព័ន្ធផ្ទៀងផ្ទាត់បានទេ។ សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិត ហើយសាកល្បងម្ដងទៀត។</div>`;
+    } else {
+      badge.textContent = '✓ វិញ្ញាបនបត្រត្រឹមត្រូវផ្លូវការ (VERIFIED)';
+      badge.style.background = '#ecfdf5';
+      badge.style.color = '#059669';
+      badge.style.borderColor = '#a7f3d0';
+      heading.textContent = 'ការផ្ទៀងផ្ទាត់វិញ្ញាបនបត្រសិក្សា';
+      details.innerHTML = `
+        <div class="verify-details-row"><span style="color:#64748b;">ឈ្មោះនិស្សិត៖</span><strong id="vStudentName" style="color:#0f172a;"></strong></div>
+        <div class="verify-details-row"><span style="color:#64748b;">លេខកូដសញ្ញាបត្រ (ID)៖</span><strong id="vCertId" style="font-family:'JetBrains Mono',monospace;color:#059669;"></strong></div>
+        <div class="verify-details-row"><span style="color:#64748b;">ថ្ងៃខែប្រឡង៖</span><span id="vDate" style="color:#0f172a;font-weight:600;"></span></div>
+        <div class="verify-details-row"><span style="color:#64748b;">ឈ្មោះមុខវិជ្ជា៖</span><span style="font-weight:600;color:#0f172a;">ជំងឺរុក្ខជាតិ (Plant Pathology)</span></div>
+        <div class="verify-details-row"><span style="color:#64748b;">ពិន្ទុទទួលបាន៖</span><strong id="vScore" style="color:#16a34a;"></strong></div>
+        <div class="verify-details-row"><span style="color:#64748b;">ស្ថាប័នចេញ៖</span><strong style="color:#0f172a;">Research Foundation</strong></div>`;
+      document.getElementById('vStudentName').innerText = data.name || '';
+      document.getElementById('vCertId').innerText = data.id || '';
+      document.getElementById('vDate').innerText = data.date || '';
+      document.getElementById('vScore').innerText = `${data.score} / ${questionsData.length} ពិន្ទុ`;
+    }
+    document.getElementById('verifyModal').style.display = 'flex';
   }
 
   function closeVerifyModal() {
@@ -1803,25 +1852,37 @@
     }
   }
 
-  // ពិនិត្យ Query Parameter ?cert_id=... នៅពេលស្កេន QR Code
+  // QR Code verification: always check the authoritative Firebase record.
   async function checkUrlVerification() {
     const params = new URLSearchParams(window.location.search);
     const certId = params.get('cert_id');
     if (!certId) return;
 
-    const records = await pullFromCloud();
-    for (const k in records) {
-      const item = records[k];
-      const testId = item.certId || generateCertId(k, item.lastDate);
-      if (testId.trim().toUpperCase() === certId.trim().toUpperCase()) {
-        openVerifyModal({
-          id: testId,
-          name: item.name,
-          score: item.post || 0,
-          date: item.lastDate || ''
-        });
-        return;
+    try {
+      const response = await fetch(`${FIREBASE_DB_URL}/${DB_PATH}.json?_verify=${Date.now()}`, {
+        cache: 'no-store'
+      });
+      if (!response.ok) throw new Error(`Firebase HTTP ${response.status}`);
+      const records = await response.json() || {};
+      for (const key of Object.keys(records)) {
+        const item = records[key] || {};
+        const storedId = String(item.certId || '').trim().toUpperCase();
+        if (storedId && storedId === certId.trim().toUpperCase() &&
+            Number(item.post) > 20) {
+          openVerifyModal({
+            status: 'valid',
+            id: storedId,
+            name: item.name || '',
+            score: Number(item.post),
+            date: item.lastDate || ''
+          });
+          return;
+        }
       }
+      openVerifyModal({ status: 'invalid', id: certId });
+    } catch (error) {
+      console.error('Certificate verification failed:', error);
+      openVerifyModal({ status: 'offline', id: certId });
     }
   }
 
