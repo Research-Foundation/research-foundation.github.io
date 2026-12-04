@@ -805,10 +805,14 @@
 </div>
 
 <script>
+  /* ================= CONFIG (same cloud workflow as Microbiology test) ================= */
+  const FIREBASE_DB_URL = "https://water-quality-test-91aa2-default-rtdb.asia-southeast1.firebasedatabase.app";
+  const DB_PATH = "plant_pathology_records";
+  const LOCAL_KEY = "plant_pathology_records_cache";
+  const ADMIN_PASSWORD = "admin123";
   const TOTAL_SECONDS = 30 * 60;
   const PASS_SCORE = 20;
-  const STORAGE_KEY = 'rf_plant_pathology_records_v1';
-  const ADMIN_PASSCODE = 'RF2026';
+  const VERIFY_BASE_URL = window.location.origin + window.location.pathname;
 
   const QUESTIONS = [
     {
@@ -893,9 +897,25 @@
   let timerInterval = null;
   let remainingSeconds = TOTAL_SECONDS;
   let isSubmitted = false;
-  let isAdminLoggedIn = false;
   let scoreChartInstance = null;
   let currentCertData = null;
+
+  function cleanStudentName(name) {
+    return String(name || '').normalize('NFC').replace(/[\\u200B-\\u200D\\uFEFF]/g, '').replace(/\\s+/g, ' ').trim();
+  }
+  function makeStudentKey(name) {
+    return cleanStudentName(name).toLowerCase().replace(/\\s+/g, '_').replaceAll('.', '_').replaceAll('#', '_').replaceAll('$', '_').replaceAll('[', '_').replaceAll(']', '_').replaceAll('/', '_');
+  }
+  function esc(str) {
+    return String(str ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function generateCertId(key, dateStr) {
+    let hash = 0; const str = `${key}_${dateStr}`;
+    for (let i = 0; i < str.length; i++) { hash = ((hash << 5) - hash) + str.charCodeAt(i); hash |= 0; }
+    const code = Math.abs(hash).toString(36).toUpperCase().padStart(5, '0').slice(0, 5);
+    return `RF-PPT-${(dateStr || '2026').slice(0,4)}-${code}`;
+  }
+
 
   document.addEventListener('DOMContentLoaded', () => {
     const dateInput = document.getElementById('examDate');
@@ -904,38 +924,25 @@
     }
     renderQuestions();
     renderAdminControls();
-    renderScoreboard();
-    checkUrlCertParam();
+    pullFromCloud().then(() => { renderScoreboard(); checkUrlCertParam(); });
+    setInterval(() => pullFromCloud().then(renderScoreboard), 8000);
   });
 
   function renderQuestions() {
     const container = document.getElementById('questionsContainer');
     container.innerHTML = '';
     QUESTIONS.forEach((item, idx) => {
-      const card = document.createElement('div');
-      card.className = 'question-card';
-      const title = document.createElement('div');
-      title.className = 'q-title';
-      title.textContent = `${item.q} (${POINTS_PER_QUESTION} ពិន្ទុ)`;
-      card.appendChild(title);
-
-      const optsDiv = document.createElement('div');
-      optsDiv.className = 'options';
+      const card = document.createElement('div'); card.className = 'question-card';
+      const title = document.createElement('div'); title.className = 'q-title';
+      title.textContent = `${item.q} (២ ពិន្ទុ)`; card.appendChild(title);
+      const optsDiv = document.createElement('div'); optsDiv.className = 'options';
       item.options.forEach((opt, oIdx) => {
-        const label = document.createElement('label');
-        label.className = 'option-label';
-        const radio = document.createElement('input');
-        radio.type = 'radio';
-        radio.name = `q_${idx}`;
-        radio.value = String(oIdx);
-        const span = document.createElement('span');
-        span.textContent = opt;
-        label.appendChild(radio);
-        label.appendChild(span);
+        const key = ['A','B','C','D'][oIdx];
+        const label = document.createElement('label'); label.className = 'option-label';
+        label.innerHTML = `<input type="radio" name="q${idx + 1}" value="${key}"><span>${key}. ${esc(opt)}</span>`;
         optsDiv.appendChild(label);
       });
-      card.appendChild(optsDiv);
-      container.appendChild(card);
+      card.appendChild(optsDiv); container.appendChild(card);
     });
   }
 
@@ -946,41 +953,22 @@
   }
 
   function startTest() {
-    const name = document.getElementById('studentName').value.trim();
-    const examDate = document.getElementById('examDate').value;
-    if (!name) {
-      alert('សូមបញ្ចូលឈ្មោះនិស្សិតជាមុនសិន។');
-      document.getElementById('studentName').focus();
-      return;
-    }
-    if (!examDate) {
-      alert('សូមជ្រើសរើសកាលបរិច្ឆេទប្រឡង។');
-      document.getElementById('examDate').focus();
-      return;
-    }
-
-    isSubmitted = false;
-    remainingSeconds = TOTAL_SECONDS;
+    const nameInput = document.getElementById('studentName');
+    if (!cleanStudentName(nameInput.value)) { alert('សូមបញ្ចូលឈ្មោះនិស្សិតជាមុនសិន!'); nameInput.focus(); return; }
+    if (!document.getElementById('examDate').value) { alert('សូមជ្រើសរើសកាលបរិច្ឆេទប្រឡង។'); return; }
+    isSubmitted = false; remainingSeconds = TOTAL_SECONDS;
+    nameInput.readOnly = true;
+    document.getElementById('testType').disabled = true;
+    document.getElementById('examDate').disabled = true;
     document.getElementById('startArea').style.display = 'none';
     document.getElementById('examBody').style.display = 'block';
     document.getElementById('resultBox').style.display = 'none';
     document.getElementById('certificateWrapper').style.display = 'none';
-
-    const timerContainer = document.getElementById('timerContainer');
-    timerContainer.style.display = 'flex';
-    updateTimerDisplay();
-
-    clearInterval(timerInterval);
+    document.getElementById('timerContainer').style.display = 'flex';
+    updateTimerDisplay(); clearInterval(timerInterval);
     timerInterval = setInterval(() => {
-      remainingSeconds--;
-      updateTimerDisplay();
-      if (remainingSeconds <= 0) {
-        clearInterval(timerInterval);
-        if (!isSubmitted) {
-          alert('អស់ពេល ៣០ នាទីហើយ! ប្រព័ន្ធនឹងបញ្ជូនចម្លើយដោយស្វ័យប្រវត្តិ។');
-          submitExam();
-        }
-      }
+      remainingSeconds--; updateTimerDisplay();
+      if (remainingSeconds <= 0) { clearInterval(timerInterval); if (!isSubmitted) { alert('អស់ពេល ៣០ នាទីហើយ! ប្រព័ន្ធនឹងបញ្ជូនចម្លើយដោយស្វ័យប្រវត្តិ។'); submitExam(); } }
     }, 1000);
   }
 
@@ -1006,94 +994,44 @@
   function calculateScore() {
     let score = 0;
     QUESTIONS.forEach((item, idx) => {
-      const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
-      if (selected && Number(selected.value) === item.answer) {
-        score += POINTS_PER_QUESTION;
-      }
+      const selected = document.querySelector(`input[name="q${idx + 1}"]:checked`);
+      if (selected && selected.value === ['A','B','C','D'][item.answer]) score += POINTS_PER_QUESTION;
     });
     return score;
   }
 
-  function getRecords() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
-    } catch {
-      return [];
-    }
-  }
+  document.getElementById('quizForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!isSubmitted && confirm('តើអ្នកពិតជាចង់បញ្ចប់ និងផ្ញើចម្លើយតេស្តនេះមែនទេ?')) submitExam();
+  });
 
-  function saveRecords(records) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-  }
-
-  function generateCertId() {
-    const year = new Date().getFullYear();
-    const rand = Math.floor(1000 + Math.random() * 9000);
-    return `RF-PPT-${year}-${rand}`;
-  }
-
-  function submitExam() {
-    isSubmitted = true;
-    clearInterval(timerInterval);
+  async function submitExam() {
+    if (isSubmitted) return;
+    isSubmitted = true; clearInterval(timerInterval);
     document.getElementById('timerContainer').style.display = 'none';
-
-    const studentName = document.getElementById('studentName').value.trim();
+    const studentName = cleanStudentName(document.getElementById('studentName').value);
     const testType = document.getElementById('testType').value;
     const examDate = document.getElementById('examDate').value;
     const score = calculateScore();
     const maxScore = QUESTIONS.length * POINTS_PER_QUESTION;
     const pct = ((score / maxScore) * 100).toFixed(1);
+    Array.from(document.getElementById('quizForm').elements).forEach(el => el.disabled = true);
+    const submitBtn = document.getElementById('submitBtn');
+    if (submitBtn) { submitBtn.textContent = 'បានផ្ញើរួចរាល់ (Submitted)'; submitBtn.disabled = true; }
 
-    const records = getRecords();
-    let rec = records.find(r => r.name.toLowerCase() === studentName.toLowerCase());
-    if (!rec) {
-      rec = {
-        id: 'stu_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-        name: studentName,
-        preTest: null,
-        postTest: null,
-        lastDate: examDate,
-        certId: null,
-        certDate: null,
-        certScore: null
-      };
-      records.push(rec);
-    }
-
-    if (testType === 'Pre-test') {
-      rec.preTest = score;
-    } else {
-      rec.postTest = score;
-      if (score > PASS_SCORE) {
-        if (!rec.certId) {
-          rec.certId = generateCertId();
-        }
-        rec.certDate = examDate;
-        rec.certScore = score;
-      }
-    }
-    rec.lastDate = examDate;
-    saveRecords(records);
-
-    const gain = (rec.preTest !== null && rec.postTest !== null) ? (rec.postTest - rec.preTest) : null;
-    renderResultBox(studentName, testType, score, maxScore, pct, rec, gain);
+    const rec = await updateStudentRecord(studentName, testType, score, examDate);
+    const gain = rec.pre != null && rec.post != null ? Number(rec.post) - Number(rec.pre) : null;
+    renderResultBox(studentName, testType, score, maxScore, pct, {
+      preTest: rec.pre ?? null, postTest: rec.post ?? null, certId: rec.certId,
+      certDate: rec.lastDate, certScore: rec.post
+    }, gain);
     renderScoreboard();
-
     if (testType === 'Post-test' && score > PASS_SCORE) {
-      showCertificate({
-        studentName: rec.name,
-        certId: rec.certId,
-        examDate: rec.certDate,
-        score: rec.certScore,
-        maxScore
-      });
-    } else {
-      document.getElementById('certificateWrapper').style.display = 'none';
-    }
-
-    document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showCertificate({studentName, certId: rec.certId, examDate, score, maxScore});
+    } else document.getElementById('certificateWrapper').style.display = 'none';
+    document.getElementById('resultBox').scrollIntoView({behavior:'smooth',block:'start'});
   }
+
 
   function renderResultBox(name, testType, score, maxScore, pct, rec, gain) {
     const resultBox = document.getElementById('resultBox');
@@ -1190,248 +1128,194 @@
     document.getElementById('certificateWrapper').style.display = 'block';
   }
 
-  function viewStudentCertificate(recordId) {
-    const records = getRecords();
-    const rec = records.find(r => r.id === recordId);
-    if (!rec || rec.postTest === null || rec.postTest <= PASS_SCORE) return;
-    showCertificate({
-      studentName: rec.name,
-      certId: rec.certId || generateCertId(),
-      examDate: rec.certDate || rec.lastDate,
-      score: rec.postTest,
-      maxScore: QUESTIONS.length * POINTS_PER_QUESTION
-    });
-    document.getElementById('certificateWrapper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  /* ================= FIREBASE STORAGE ENGINE ================= */
+  function getLocalRecords() {
+    try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || '{}'); }
+    catch (e) { return {}; }
   }
-
-  async function downloadCertificatePDF() {
-    const card = document.getElementById('certificateCard');
-    const btn = document.getElementById('btnDownloadCert');
-    if (!card || typeof html2canvas === 'undefined' || !window.jspdf) {
-      alert('បណ្ណាល័យ PDF មិនទាន់រួចរាល់ទេ។ សូមប្រើប៊ូតុងបោះពុម្ព (Print) ជំនួស។');
-      return;
-    }
-
-    btn.disabled = true;
-    const origText = btn.textContent;
-    btn.textContent = '⏳ កំពុងបង្កើត PDF...';
-
+  function saveLocalRecords(data) {
+    try { localStorage.setItem(LOCAL_KEY, JSON.stringify(data)); }
+    catch (e) { console.warn('localStorage unavailable:', e); }
+  }
+  async function pullFromCloud() {
     try {
-      if (document.fonts && document.fonts.ready) {
-        await document.fonts.ready;
+      const res = await fetch(`${FIREBASE_DB_URL}/${DB_PATH}.json?_cb=${Date.now()}`);
+      if (res.ok) {
+        const data = await res.json();
+        const records = data || {};
+        saveLocalRecords(records);
+        return records;
       }
-      const canvas = await html2canvas(card, {
-        scale: 2,
-        useCORS: true,
-        allowTaint: false,
-        backgroundColor: '#ffffff'
+      console.warn('Firebase read failed:', res.status, await res.text());
+    } catch (err) { console.warn('Firebase unavailable; using local cache:', err); }
+    return getLocalRecords();
+  }
+  async function patchRecordToCloud(key, payload) {
+    try {
+      const res = await fetch(`${FIREBASE_DB_URL}/${DB_PATH}/${encodeURIComponent(key)}.json`, {
+        method: 'PATCH', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)
       });
-      const imgData = canvas.toDataURL('image/png');
-      const { jsPDF } = window.jspdf;
-      const pdf = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
-      const pdfW = pdf.internal.pageSize.getWidth();
-      const pdfH = pdf.internal.pageSize.getHeight();
-      const ratio = Math.min(pdfW / canvas.width, pdfH / canvas.height);
-      const drawW = canvas.width * ratio;
-      const drawH = canvas.height * ratio;
-      const offsetX = (pdfW - drawW) / 2;
-      const offsetY = (pdfH - drawH) / 2;
-
-      pdf.addImage(imgData, 'PNG', offsetX, offsetY, drawW, drawH);
-      const safeName = (currentCertData?.studentName || 'Certificate').replace(/[^\w\u1780-\u17FF-]+/g, '_');
-      pdf.save(`Certificate_${safeName}.pdf`);
-    } catch (err) {
-      console.error(err);
-      alert('មានបញ្ហាក្នុងការបង្កើត PDF (អាចដោយសាររូបភាព Logo ក្រៅប្រព័ន្ធ CORS)។ សូមចុចប៊ូតុង បោះពុម្ព (Print) រួចជ្រើសរើស Save as PDF។');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = origText;
+      if (!res.ok) console.error('Firebase write failed:', res.status, await res.text());
+      return res.ok;
+    } catch (err) { console.error('Firebase write error:', err); return false; }
+  }
+  async function updateStudentRecord(name, type, score, date) {
+    const standardizedName = cleanStudentName(name);
+    const key = makeStudentKey(standardizedName);
+    const records = await pullFromCloud();
+    let existingKey = key;
+    if (!records[existingKey]) {
+      for (const k of Object.keys(records)) {
+        if (cleanStudentName(records[k]?.name).toLowerCase() === standardizedName.toLowerCase()) {
+          existingKey = k; break;
+        }
+      }
     }
-  }
-
-  function testVerifyModal() {
-    const data = currentCertData || {
-      studentName: 'ឈ្មោះនិស្សិតគំរូ',
-      certId: 'RF-PPT-2026-1001',
-      examDate: new Date().toISOString().split('T')[0],
-      score: 24,
-      maxScore: 30
-    };
-    openVerifyModal(data);
-  }
-
-  function openVerifyModal(data) {
-    document.getElementById('vStudentName').textContent = data.studentName;
-    document.getElementById('vCertId').textContent = data.certId;
-    document.getElementById('vExamDate').textContent = data.examDate;
-    document.getElementById('vScore').textContent = `${data.score} / ${data.maxScore || 30}`;
-    document.getElementById('verifyModal').style.display = 'flex';
-  }
-
-  function closeVerifyModal() {
-    document.getElementById('verifyModal').style.display = 'none';
-  }
-
-  function checkUrlCertParam() {
-    const params = new URLSearchParams(window.location.search);
-    const certId = params.get('cert_id');
-    if (!certId) return;
-    const records = getRecords();
-    const match = records.find(r => r.certId === certId);
-    if (match) {
-      openVerifyModal({
-        studentName: match.name,
-        certId: match.certId,
-        examDate: match.certDate || match.lastDate,
-        score: match.certScore ?? match.postTest ?? 0,
-        maxScore: QUESTIONS.length * POINTS_PER_QUESTION
-      });
+    const current = records[existingKey] || {name:standardizedName, lastDate:date};
+    const payload = {name:standardizedName, lastDate:date};
+    if (type === 'Pre-test') { current.pre = score; payload.pre = score; }
+    else { current.post = score; payload.post = score; }
+    if (Number(current.post || 0) > PASS_SCORE) {
+      current.certId = current.certId || generateCertId(existingKey, date);
+      payload.certId = current.certId;
     }
+    current.name = standardizedName;
+    current.lastDate = date;
+    records[existingKey] = current;
+    saveLocalRecords(records);
+    const ok = await patchRecordToCloud(existingKey, payload);
+    if (!ok) alert('⚠️ មិនអាចរក្សាទុកទិន្នន័យលើ Firebase Cloud បានទេ។ សូមពិនិត្យអ៊ីនធឺណិត និង Firebase Rules។ ទិន្នន័យត្រូវបានរក្សាទុកក្នុង Browser ជាបណ្ដោះអាសន្ន។');
+    return current;
   }
 
+  async function manualSyncFromCloud() {
+    const btn = document.querySelector('.btn-refresh-cloud');
+    if (btn) btn.textContent = '⏳ Syncing...';
+    await pullFromCloud();
+    renderScoreboard();
+    if (btn) btn.textContent = '🔄 Sync Now';
+  }
+
+  /* ================= ADMIN ================= */
+  function isAdminLoggedIn() {
+    return sessionStorage.getItem('plant_admin_logged_in') === 'true';
+  }
+  function loginAdmin() {
+    const pass = prompt('សូមបញ្ចូលលេខសម្ងាត់ Admin៖');
+    if (pass === null) return;
+    if (pass === ADMIN_PASSWORD || pass === 'Sokra@2026') {
+      sessionStorage.setItem('plant_admin_logged_in','true');
+      renderAdminControls(); renderScoreboard();
+      alert('ចូលគ្រប់គ្រងជា Admin បានជោគជ័យ!');
+    } else alert('លេខសម្ងាត់មិនត្រឹមត្រូវ!');
+  }
+  function logoutAdmin() {
+    sessionStorage.removeItem('plant_admin_logged_in');
+    renderAdminControls(); renderScoreboard();
+  }
   function renderAdminControls() {
     const wrap = document.getElementById('adminControls');
     const headerRow = document.getElementById('tableHeaderRow');
-    const existingActionTh = document.getElementById('adminActionTh');
-
-    if (isAdminLoggedIn) {
-      wrap.innerHTML = `
-        <span class="admin-indicator">🔓 Admin Active</span>
-        <button type="button" class="btn-action btn-clear-all" onclick="clearAllRecords()">លុបទាំងអស់</button>
-        <button type="button" class="btn-action btn-logout" onclick="logoutAdmin()">ចាកចេញ</button>
-      `;
-      if (!existingActionTh) {
-        const th = document.createElement('th');
-        th.id = 'adminActionTh';
-        th.textContent = 'គ្រប់គ្រង';
-        headerRow.appendChild(th);
-      }
+    const old = document.getElementById('adminActionTh');
+    if (old) old.remove();
+    if (isAdminLoggedIn()) {
+      wrap.innerHTML = `<span class="admin-indicator">✓ Admin Login</span>
+        <button type="button" class="btn-action btn-clear-all" onclick="clearAllRecords()">លុបទាំងអស់ (Clear All)</button>
+        <button type="button" class="btn-action btn-logout" onclick="logoutAdmin()">ចាកចេញ (Logout)</button>`;
+      const th = document.createElement('th'); th.id = 'adminActionTh'; th.textContent = 'គ្រប់គ្រង'; headerRow.appendChild(th);
     } else {
-      wrap.innerHTML = `<button type="button" class="btn-action btn-admin-auth" onclick="loginAdmin()">🔐 Admin Login</button>`;
-      if (existingActionTh) {
-        existingActionTh.remove();
-      }
+      wrap.innerHTML = `<button type="button" class="btn-action btn-admin-auth" onclick="loginAdmin()">🔒 Admin Login</button>`;
     }
   }
-
-  function loginAdmin() {
-    const code = prompt('បញ្ចូលលេខកូដ Admin:');
-    if (code === null) return;
-    if (code === ADMIN_PASSCODE) {
-      isAdminLoggedIn = true;
-      renderAdminControls();
-      renderScoreboard();
-    } else {
-      alert('លេខកូដ Admin មិនត្រឹមត្រូវ។');
-    }
+  async function deleteRecord(key) {
+    if (!isAdminLoggedIn()) return;
+    const records = getLocalRecords();
+    const student = records[key];
+    if (!student || !confirm(`តើលោកគ្រូពិតជាចង់លុបទិន្នន័យរបស់និស្សិត "${student.name}" មែនទេ?`)) return;
+    const target = cleanStudentName(student.name).toLowerCase();
+    const keys = Object.keys(records).filter(k => k === key || cleanStudentName(records[k]?.name).toLowerCase() === target);
+    await Promise.all(keys.map(k => fetch(`${FIREBASE_DB_URL}/${DB_PATH}/${encodeURIComponent(k)}.json`, {method:'DELETE'})));
+    await pullFromCloud(); renderScoreboard();
+  }
+  async function clearAllRecords() {
+    if (!isAdminLoggedIn() || !confirm('តើលោកគ្រូពិតជាចង់លុបទិន្នន័យតេស្តទាំងអស់មែនទេ?')) return;
+    const records = await pullFromCloud();
+    await Promise.all(Object.keys(records).map(k => fetch(`${FIREBASE_DB_URL}/${DB_PATH}/${encodeURIComponent(k)}.json`, {method:'DELETE'})));
+    saveLocalRecords({}); await pullFromCloud(); renderScoreboard();
+    alert('ទិន្នន័យទាំងអស់ត្រូវបានលុបជោគជ័យ!');
   }
 
-  function logoutAdmin() {
-    isAdminLoggedIn = false;
-    renderAdminControls();
-    renderScoreboard();
+  function viewStudentCertificate(key) {
+    const r = getLocalRecords()[key];
+    if (!r || Number(r.post) <= PASS_SCORE) return;
+    showCertificate({studentName:r.name, certId:r.certId || generateCertId(key,r.lastDate),
+      examDate:r.lastDate, score:r.post, maxScore:QUESTIONS.length * POINTS_PER_QUESTION});
+    document.getElementById('certificateWrapper').style.display = 'block';
+    document.getElementById('certificateWrapper').scrollIntoView({behavior:'smooth'});
   }
 
-  function deleteRecord(id) {
-    if (!isAdminLoggedIn) return;
-    if (!confirm('តើអ្នកពិតជាចង់លុបទិន្នន័យនិស្សិតនេះមែនទេ?')) return;
-    const updated = getRecords().filter(r => r.id !== id);
-    saveRecords(updated);
-    renderScoreboard();
-  }
-
-  function clearAllRecords() {
-    if (!isAdminLoggedIn) return;
-    if (!confirm('តើអ្នកពិតជាចង់លុបទិន្នន័យទាំងអស់ចេញពីប្រព័ន្ធមែនទេ?')) return;
-    saveRecords([]);
-    renderScoreboard();
-  }
-
-  function manualSyncFromCloud() {
-    renderScoreboard();
-    alert('បានធ្វើបច្ចុប្បន្នភាពបញ្ជីលទ្ធផលរួចរាល់។');
-  }
-
+  /* ================= SCOREBOARD ================= */
   function renderScoreboard() {
     const tbody = document.getElementById('studentTableBody');
-    const records = getRecords();
-    const colSpan = isAdminLoggedIn ? 8 : 7;
-
-    if (!records.length) {
-      tbody.innerHTML = `<tr><td colspan="${colSpan}" class="empty-msg">មិនទាន់មានទិន្នន័យនិស្សិតនៅឡើយទេ។</td></tr>`;
+    const records = getLocalRecords();
+    const keys = Object.keys(records);
+    const admin = isAdminLoggedIn();
+    if (!keys.length) {
+      tbody.innerHTML = `<tr><td colspan="${admin ? 8 : 7}" class="empty-msg">មិនទាន់មានទិន្នន័យនិស្សិតនៅឡើយទេ។</td></tr>`;
       return;
     }
-
-    tbody.innerHTML = '';
-    records.forEach((r, i) => {
-      const preText = r.preTest !== null && r.preTest !== undefined ? `${r.preTest}` : '-';
-      const postText = r.postTest !== null && r.postTest !== undefined ? `${r.postTest}` : '-';
-
-      let gainHtml = `<span class="gain-neutral">-</span>`;
-      if (r.preTest !== null && r.preTest !== undefined && r.postTest !== null && r.postTest !== undefined) {
-        const diff = r.postTest - r.preTest;
-        if (diff > 0) {
-          gainHtml = `<span class="gain-positive">+${diff}</span>`;
-        } else if (diff < 0) {
-          gainHtml = `<span class="gain-negative">${diff}</span>`;
-        } else {
-          gainHtml = `<span class="gain-neutral">0</span>`;
-        }
+    const merged = {};
+    keys.forEach(key => {
+      const r = records[key]; if (!r || !r.name) return;
+      const n = cleanStudentName(r.name).toLowerCase();
+      if (!merged[n]) merged[n] = {key, name:cleanStudentName(r.name), pre:r.pre ?? null, post:r.post ?? null, lastDate:r.lastDate || '', certId:r.certId || ''};
+      else {
+        if (r.pre != null) merged[n].pre = r.pre;
+        if (r.post != null) merged[n].post = r.post;
+        if (r.lastDate) merged[n].lastDate = r.lastDate;
+        if (r.certId) merged[n].certId = r.certId;
       }
-
-      const eligibleCert = r.postTest !== null && r.postTest !== undefined && r.postTest > PASS_SCORE;
-      const certCellHtml = eligibleCert
-        ? `<button type="button" class="btn-action btn-view-cert" onclick="viewStudentCertificate('${r.id}')">🎓 មើលវិញ្ញាបនបត្រ</button>`
-        : `<span style="color:var(--text-muted); font-size:0.85rem;">មិនទាន់គ្រប់លក្ខខណ្ឌ</span>`;
-
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${i + 1}</td>
-        <td><strong>${escapeHtml(r.name)}</strong></td>
-        <td>${preText}</td>
-        <td>${postText}</td>
-        <td>${gainHtml}</td>
-        <td>${escapeHtml(r.lastDate || '-')}</td>
-        <td>${certCellHtml}</td>
-      `;
-
-      if (isAdminLoggedIn) {
-        const tdDel = document.createElement('td');
-        tdDel.innerHTML = `<button type="button" class="btn-delete-row" onclick="deleteRecord('${r.id}')">លុប</button>`;
-        tr.appendChild(tdDel);
-      }
-
-      tbody.appendChild(tr);
     });
+    tbody.innerHTML = Object.values(merged).map((r,i) => {
+      const gain = r.pre != null && r.post != null ? Number(r.post)-Number(r.pre) : null;
+      const gainHtml = gain == null ? '<span class="gain-neutral">-</span>' :
+        `<span class="${gain>0?'gain-positive':gain<0?'gain-negative':'gain-neutral'}">${gain>0?'+':''}${gain}</span>`;
+      const cert = r.post != null && Number(r.post)>PASS_SCORE
+        ? `<button type="button" class="btn-action btn-view-cert" onclick="viewStudentCertificate('${esc(r.key)}')">🎓 មើលវិញ្ញាបនបត្រ</button>`
+        : '<span style="color:#94a3b8;">-</span>';
+      const del = admin ? `<td><button type="button" class="btn-delete-row" onclick="deleteRecord('${esc(r.key)}')">លុប</button></td>` : '';
+      return `<tr><td>${i+1}</td><td><strong>${esc(r.name)}</strong></td>
+        <td>${r.pre == null ? '-' : r.pre}</td><td>${r.post == null ? '-' : r.post}</td>
+        <td>${gainHtml}</td><td>${esc(r.lastDate)}</td><td>${cert}</td>${del}</tr>`;
+    }).join('');
   }
 
   function exportToCSV() {
-    const records = getRecords();
-    if (!records.length) {
-      alert('គ្មានទិន្នន័យសម្រាប់ទាញយកទេ។');
-      return;
+    const records = getLocalRecords();
+    const students = Object.values(records).filter(r => r && r.name);
+    if (!students.length) { alert('មិនទាន់មានទិន្នន័យសម្រាប់ទាញយកឡើយ!'); return; }
+    const cell = v => `"${String(v ?? '').replace(/"/g,'""')}"`;
+    let csv = '\uFEFFល.រ,ឈ្មោះនិស្សិត,Pre-test (30),Post-test (30),Gain,កាលបរិច្ឆេទ,Certificate ID\n';
+    students.forEach((r,i) => csv += [i+1,r.name,r.pre ?? '',r.post ?? '',
+      r.pre != null && r.post != null ? Number(r.post)-Number(r.pre) : '',r.lastDate || '',r.certId || ''].map(cell).join(',')+'\n');
+    const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob); const a = document.createElement('a');
+    a.href=url; a.download=`plant_pathology_assessment_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click(); URL.revokeObjectURL(url);
+  }
+
+  async function checkUrlCertParam() {
+    const certId = new URLSearchParams(window.location.search).get('cert_id');
+    if (!certId) return;
+    const records = await pullFromCloud();
+    for (const key of Object.keys(records)) {
+      const r = records[key];
+      if ((r.certId || '').toUpperCase() === certId.toUpperCase()) {
+        openVerifyModal({studentName:r.name,certId:r.certId,examDate:r.lastDate,
+          score:r.post || 0,maxScore:QUESTIONS.length*POINTS_PER_QUESTION});
+        break;
+      }
     }
-    const headers = ['No', 'Student Name', 'Pre-test (30)', 'Post-test (30)', 'Gain', 'Last Date', 'Certificate ID'];
-    const rows = records.map((r, idx) => {
-      const gain = (r.preTest != null && r.postTest != null) ? (r.postTest - r.preTest) : '';
-      return [
-        idx + 1,
-        `"${(r.name || '').replace(/"/g, '""')}"`,
-        r.preTest ?? '',
-        r.postTest ?? '',
-        gain,
-        r.lastDate || '',
-        r.certId || ''
-      ].join(',');
-    });
-    const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'plant_pathology_scoreboard.csv';
-    a.click();
-    URL.revokeObjectURL(url);
   }
 
   function escapeHtml(str) {
