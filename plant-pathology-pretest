@@ -682,7 +682,7 @@
                  alt="Research Foundation Logo"
                  class="cert-rf-logo"
                  crossorigin="anonymous"
-                 onerror="this.src='logo.png'">
+                 onerror="this.style.display='none'">
             <div class="cert-rf-name">RESEARCH FOUNDATION</div>
             <div class="cert-rf-motto">KNOWLEDGE • INNOVATION • IMPACT</div>
 
@@ -713,7 +713,7 @@
                 <span class="stamp-bot">មូលដ្ឋានស្រាវជ្រាវ</span>
               </div>
               <div style="font-size:0.75rem; color:#64748b; line-height:1.3;">
-                <div id="certDateText">កាលបរិច្ឆេទ៖ 2026-11-06</div>
+                <div id="certDateText">កាលបរិច្ឆេទ៖ 2026-12-04</div>
                 <div style="font-weight:700; color:#0f172a;">Research Foundation</div>
                 <div style="font-size:0.7rem;">ស្ថាប័នស្រាវជ្រាវ និងវាយតម្លៃ</div>
               </div>
@@ -722,7 +722,7 @@
             <div class="cert-bottom-block cert-qr-center-wrap">
               <div class="cert-qr-box" id="certQrContainer" title="Scan to Verify Certificate"></div>
               <div id="certIdDisplay" class="cert-id-badge">ID: RF-PPT-2026-XXXX</div>
-              <a id="certVerifyUrlLink" href="#" target="_blank" class="cert-verify-link-wrap">🔗 verify at: researchfoundation.top/?cert_id=...</a>
+              <a id="certVerifyUrlLink" href="#" target="_blank" rel="noopener noreferrer" class="cert-verify-link-wrap">🔗 verify at: researchfoundation.top/?cert_id=...</a>
             </div>
 
             <div class="cert-bottom-block">
@@ -792,1052 +792,656 @@
       </div>
       <div class="verify-details-row">
         <span style="color:#64748b;">ថ្ងៃខែប្រឡង៖</span>
-        <span id="vDate" style="color:#0f172a; font-weight:600;"></span>
+        <strong id="vExamDate" style="color:#0f172a;"></strong>
       </div>
       <div class="verify-details-row">
-        <span style="color:#64748b;">ឈ្មោះមុខវិជ្ជា៖</span>
-        <span style="font-weight:600; color:#0f172a;">ជំងឺរុក្ខជាតិ (Plant Pathology)</span>
-      </div>
-      <div class="verify-details-row">
-        <span style="color:#64748b;">ពិន្ទុទទួលបាន៖</span>
-        <strong id="vScore" style="color:#16a34a;"></strong>
-      </div>
-      <div class="verify-details-row">
-        <span style="color:#64748b;">ស្ថាប័នចេញ៖</span>
-        <span style="font-weight:600; color:#0f172a;">មូលដ្ឋានស្រាវជ្រាវ - Research Foundation</span>
-      </div>
-      <div class="verify-details-row">
-        <span style="color:#64748b;">គ្រូទទួលបន្ទុក៖</span>
-        <span style="font-weight:700; color:#0f172a;">លោកគ្រូ អិន សុខរ៉ា (In Sokra)</span>
+        <span style="color:#64748b;">ពិន្ទុ Post-test៖</span>
+        <strong id="vScore" style="color:#0f172a;"></strong>
       </div>
     </div>
 
-    <button type="button" class="btn-close-verify" onclick="closeVerifyModal()">បិទផ្ទាំងផ្ទៀងផ្ទាត់</button>
+    <button type="button" class="btn-close-verify" onclick="closeVerifyModal()">បិទ (Close)</button>
   </div>
 </div>
 
 <script>
-  /* ================= CONFIG ================= */
-  const FIREBASE_DB_URL = "https://water-quality-test-91aa2-default-rtdb.asia-southeast1.firebasedatabase.app";
-  const DB_PATH = "plant_pathology_records";          // ត្រូវតែដូចគ្នានឹង Firebase Rules
-  const LOCAL_KEY = "plant_pathology_records_cache";  // cache ក្នុង browser តែប៉ុណ្ណោះ
-  const ADMIN_PASSWORD = "admin123";
-  const TEST_DURATION_MINUTES = 30;
-  const GITHUB_LOGO_URL = "https://raw.githubusercontent.com/Research-Foundation/research-foundation.github.io/main/logo.png";
+  const TOTAL_SECONDS = 30 * 60;
+  const PASS_SCORE = 20; // > 20 points earns certificate
+  const STORAGE_KEY = 'rf_plant_pathology_records_v1';
+  const ADMIN_PASSCODE = 'RF2026';
 
-  const VERIFY_BASE_URL = window.location.origin + window.location.pathname;
-
-  let timeRemaining = TEST_DURATION_MINUTES * 60;
-  let timerInterval = null;
-  let isTestSubmitted = false;
-  let currentActiveCertData = null;
-
-  function esc(str) {
-    return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  }
-
-  function cleanStudentName(name) {
-    return String(name || '')
-      .normalize('NFC')
-      .replace(/[\u200B-\u200D\uFEFF]/g, '')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
-
-  function makeStudentKey(name) {
-    const clean = cleanStudentName(name).toLowerCase();
-    return clean.replace(/[\s\.\#\$\[\]\/\\]+/g, '_');
-  }
-
-  function generateCertId(key, dateStr) {
-    let hash = 0;
-    const str = `${key}_${dateStr}`;
-    for (let i = 0; i < str.length; i++) {
-      hash = ((hash << 5) - hash) + str.charCodeAt(i);
-      hash |= 0;
+  const QUESTIONS = [
+    {
+      q: "១. ជំងឺបំប្លែងពណ៌ស្លឹក (Mosaic) លើរុក្ខជាតិភាគច្រើនបង្កឡើងដោយភ្នាក់ងារណា?",
+      options: ["ផ្សិត (Fungi)", "វីរុស (Viruses)", "សេម៉ាតូត (Nematodes)", "Oomycetes"],
+      answer: 1
+    },
+    {
+      q: "២. ភ្នាក់ងារណាដែលមានជញ្ជាំងកោសិកាផ្សំពី Cellulose និង Glucan ជំនួសឱ្យ Chitin?",
+      options: ["Ascomycetes", "Basidiomycetes", "Oomycetes", "Deuteromycetes"],
+      answer: 2
+    },
+    {
+      q: "៣. រោគសញ្ញា Bacterial ooze ឬ Water-soaked lesions ជាទូទៅទាក់ទងនឹងភ្នាក់ងារណា?",
+      options: ["បាក់តេរី (Bacteria)", "វីរុស (Viruses)", "Mycorrhizae", "សេម៉ាតូត (Nematodes)"],
+      answer: 0
+    },
+    {
+      q: "៤. សេម៉ាតូតបង្កជំងឺ Root-knot (Meloidogyne spp.) ធ្វើឱ្យឫសរុក្ខជាតិមានលក្ខណៈដូចម្ដេច?",
+      options: ["ដុះពន្លកផ្សិតពណ៌ស", "កើតដុំពក/ក្រិន (Galls) លើឫស", "ប្រែពណ៌លឿងតែនៅគល់ស្លឹក", "ជ្រុះផ្កាទាំងអស់"],
+      answer: 1
+    },
+    {
+      q: "៥. តើ «ដំណាក់កាល Inoculation» ក្នុងវដ្តជំងឺរុក្ខជាតិ (Disease Cycle) មានន័យដូចម្ដេច?",
+      options: ["ភ្នាក់ងារបង្កជំងឺចូលទៅប៉ះពាល់ ឬភ្ជាប់នឹងផ្ទៃរុក្ខជាតិម្ចាស់ផ្ទះ", "ការប្រមូលផលដំណាំ", "ការបាញ់ថ្នាំការពារ", "ការស្លាប់នៃរុក្ខជាតិ"],
+      answer: 0
+    },
+    {
+      q: "៦. ជំងឺ Rust (ច្រែះ) ជាទូទៅបង្កឡើងដោយក្រុមភ្នាក់ងារណា?",
+      options: ["Pucciniales (Basidiomycetes)", "Phytoplasmas", "Rhabdoviruses", "Xanthomonas"],
+      answer: 0
+    },
+    {
+      q: "៧. ជំងឺ Powdery mildew មានលក្ខណៈសម្គាល់ជាម្សៅពណ៌សនៅលើផ្ទៃស្លឹក ហើយជាទូទៅលូតលាស់ល្អក្នុងលក្ខខណ្ឌណា?",
+      options: ["ទឹកជំនន់ឫស", "សំណើមផ្ទៃស្លឹកខ្ពស់ ឬម្លប់ដែលមានខ្យល់ចេញចូលតិច", "ដីមានជាតិអំបិលខ្ពស់", "កំដៅលើស ៥០°C"],
+      answer: 1
+    },
+    {
+      q: "៨. តើគោលការណ៍ណាមួយមិនស្ថិតក្នុងការគ្រប់គ្រងជំងឺរុក្ខជាតិ (Principles of Plant Disease Management)?",
+      options: ["Exclusion (ការទប់ស្កាត់មិនឱ្យចូល)", "Eradication (ការកម្ចាត់ចោល)", "Protection (ការការពារ)", "Inoculation (ការបង្កជំងឺដោយចេតនា)"],
+      answer: 3
+    },
+    {
+      q: "៩. តើ Phytophthora infestans បង្កជំងឺអ្វីល្បីល្បាញលើដំឡូងបារាំង និងប៉េងប៉ោះ?",
+      options: ["Late blight (ជំងឺរលួយចុងស្លឹក/ផ្លែយឺត)", "Root-knot", "Tobacco mosaic", "Crown gall"],
+      answer: 0
+    },
+    {
+      q: "១០. ជំងឺ Crown gall (Agrobacterium tumefaciens) ជាឧទាហរណ៍នៃជំងឺបង្កដោយអ្វី?",
+      options: ["បាក់តេរី (Bacteria)", "ផ្សិត (Fungi)", "វីរុស (Viruses)", "សេម៉ាតូត (Nematodes)"],
+      answer: 0
+    },
+    {
+      q: "១១. ក្នុង «Disease Triangle» កត្តាបីដែលចាំបាច់សម្រាប់ការកើតជំងឺរួមមានអ្វីខ្លះ?",
+      options: ["Host, Pathogen, Environment", "Soil, Water, Fertilizer", "Seed, Light, Temperature", "Fungicide, Insecticide, Herbicide"],
+      answer: 0
+    },
+    {
+      q: "១២. តើវីរុសរុក្ខជាតិភាគច្រើនចម្លងពីរុក្ខជាតិមួយទៅមួយទៀតតាមរយៈអ្វី?",
+      options: ["សត្វល្អិតចម្លង (Vectors) ដូចជា Aphids, Whiteflies, Thrips", "ការបន្សាបជាតិអាស៊ីតដី", "ការស្រោចទឹកក្ដៅ", "ការជីកដីជ្រៅ"],
+      answer: 0
+    },
+    {
+      q: "១៣. តើ «Sign» ក្នុង Plant Pathology ខុសពី «Symptom» យ៉ាងដូចម្ដេច?",
+      options: ["Sign គឺជាភ្នាក់ងារបង្កជំងឺ ឬរចនាសម្ព័ន្ធរបស់វា (ដូចជា Mycelium, Spores) លើរុក្ខជាតិ", "Sign គឺជាពិន្ទុប្រឡង", "Symptom គឺជាឈ្មោះវិទ្យាសាស្ត្រ", "គ្មានភាពខុសគ្នាទេ"],
+      answer: 0
+    },
+    {
+      q: "១៤. ការប្រើប្រាស់ពូជធន់ (Resistant cultivars) គឺជាវិធានការប្រភេទណា?",
+      options: ["Resistance (ភាពធន់របស់ម្ចាស់ផ្ទះ)", "Chemical spraying only", "Soil solarization", "Flooding"],
+      answer: 0
+    },
+    {
+      q: "១៥. តើ Trichoderma spp. ត្រូវបានប្រើប្រាស់ជាញឹកញាប់ក្នុងវិស័យកសិកម្មដើម្បីអ្វី?",
+      options: ["Biological control (ការគ្រប់គ្រងជីវសាស្ត្រ) ប្រឆាំងផ្សិតបង្កជំងឺក្នុងដី", "បង្កើនជាតិក្លរីនក្នុងទឹក", "ធ្វើឱ្យស្លឹកជ្រុះមុនកាលកំណត់", "សម្លាប់ត្រី"],
+      answer: 0
     }
-    const code = Math.abs(hash).toString(36).toUpperCase().padStart(5, '0').slice(0, 5);
-    const yr = (dateStr || '2026').slice(0, 4);
-    return `RF-PPT-${yr}-${code}`;
-  }
-
-  const questionsData = [
-  { "id": 1, "q": "១. តើ Plant Pathology សិក្សាអំពីអ្វី?",
-    "options": [
-      { "key": "A", "text": "ក. ការលូតលាស់របស់សត្វល្អិត" },
-      { "key": "B", "text": "ខ. មូលហេតុ រោគសញ្ញា ការរាលដាល ការធ្វើរោគវិនិច្ឆ័យ និងការគ្រប់គ្រងជំងឺរុក្ខជាតិ" },
-      { "key": "C", "text": "គ. ការកែលម្អដីកសិកម្មតែប៉ុណ្ណោះ" },
-      { "key": "D", "text": "ឃ. ការផលិតជីគីមី" } ], "ans": "B" },
-  { "id": 2, "q": "២. តើ Disease Triangle មានធាតុសំខាន់ៗចំនួនប៉ុន្មាន?",
-    "options": [
-      { "key": "A", "text": "ក. ២" },
-      { "key": "B", "text": "ខ. ៣" },
-      { "key": "C", "text": "គ. ៤" },
-      { "key": "D", "text": "ឃ. ៥" } ], "ans": "B" },
-  { "id": 3, "q": "៣. តើមួយណាជាឧទាហរណ៍នៃ Symptom របស់ជំងឺរុក្ខជាតិ?",
-    "options": [
-      { "key": "A", "text": "ក. Fungal spores" },
-      { "key": "B", "text": "ខ. Bacterial ooze" },
-      { "key": "C", "text": "គ. Leaf yellowing" },
-      { "key": "D", "text": "ឃ. Fungal mycelium" } ], "ans": "C" },
-  { "id": 4, "q": "៤. តើមួយណាជា Sign របស់ភ្នាក់ងារបង្កជំងឺ?",
-    "options": [
-      { "key": "A", "text": "ក. Wilting" },
-      { "key": "B", "text": "ខ. Leaf yellowing" },
-      { "key": "C", "text": "គ. Necrosis" },
-      { "key": "D", "text": "ឃ. Fungal mycelium" } ], "ans": "D" },
-  { "id": 5, "q": "៥. តើអ្វីជាភាពខុសគ្នារវាង Biotic Disease និង Abiotic Disorder?",
-    "options": [
-      { "key": "A", "text": "ក. Biotic បង្កដោយកត្តាគ្មានជីវិត" },
-      { "key": "B", "text": "ខ. Abiotic អាចឆ្លងពីរុក្ខជាតិមួយទៅមួយ" },
-      { "key": "C", "text": "គ. Biotic បង្កដោយភ្នាក់ងារមានជីវិត ខណៈ Abiotic បង្កដោយកត្តាគ្មានជីវិត" },
-      { "key": "D", "text": "ឃ. ទាំងពីរមានមូលហេតុដូចគ្នា" } ], "ans": "C" },
-  { "id": 6, "q": "៦. តើភ្នាក់ងារបង្កជំងឺ Anthracnose គឺជាអ្វី?",
-    "options": [
-      { "key": "A", "text": "ក. Colletotrichum spp." },
-      { "key": "B", "text": "ខ. Ralstonia solanacearum" },
-      { "key": "C", "text": "គ. Xanthomonas oryzae" },
-      { "key": "D", "text": "ឃ. Meloidogyne spp." } ], "ans": "A" },
-  { "id": 7, "q": "៧. តើជំងឺ Rice Blast បង្កឡើងដោយផ្សិតប្រភេទណា?",
-    "options": [
-      { "key": "A", "text": "ក. Fusarium oxysporum" },
-      { "key": "B", "text": "ខ. Magnaporthe oryzae" },
-      { "key": "C", "text": "គ. Colletotrichum spp." },
-      { "key": "D", "text": "ឃ. Pythium spp." } ], "ans": "B" },
-  { "id": 8, "q": "៨. តើរោគសញ្ញាសំខាន់មួយរបស់ Powdery Mildew គឺអ្វី?",
-    "options": [
-      { "key": "A", "text": "ក. ឫសមានពក" },
-      { "key": "B", "text": "ខ. ស្លឹកមានស្រទាប់ម្សៅពណ៌ស" },
-      { "key": "C", "text": "គ. ដើមមានក្លិនស្អុយ" },
-      { "key": "D", "text": "ឃ. ផ្លែមានរង្វង់ពណ៌លឿង" } ], "ans": "B" },
-  { "id": 9, "q": "៩. តើ Fusarium Wilt បង្កឡើងដោយភ្នាក់ងារណា?",
-    "options": [
-      { "key": "A", "text": "ក. Fusarium oxysporum species complex" },
-      { "key": "B", "text": "ខ. Phytophthora infestans" },
-      { "key": "C", "text": "គ. Pectobacterium spp." },
-      { "key": "D", "text": "ឃ. Begomovirus" } ], "ans": "A" },
-  { "id": 10, "q": "១០. តើរោគសញ្ញាណាដែលអាចជួយសម្គាល់ Fusarium Wilt?",
-    "options": [
-      { "key": "A", "text": "ក. ស្លឹកមានស្នាម Mosaic" },
-      { "key": "B", "text": "ខ. រុក្ខជាតិស្វិត និងមានការប្រែពណ៌នៅក្នុងសរសៃនាំទឹក" },
-      { "key": "C", "text": "គ. ឫសមានពកតូចៗ" },
-      { "key": "D", "text": "ឃ. ផ្លែមានស្នាមរង្វង់" } ], "ans": "B" },
-  { "id": 11, "q": "១១. តើវិធីណាមួយអាចជួយកាត់បន្ថយការរីករាលដាលជំងឺផ្សិត?",
-    "options": [
-      { "key": "A", "text": "ក. ប្រើគ្រាប់ពូជមានជំងឺ" },
-      { "key": "B", "text": "ខ. ដាំដំណាំក្រាស់ពេក" },
-      { "key": "C", "text": "គ. ប្រមូល និងកម្ចាត់សំណល់រុក្ខជាតិដែលមានជំងឺ" },
-      { "key": "D", "text": "ឃ. បង្កើនសំណើមជុំវិញដំណាំ" } ], "ans": "C" },
-  { "id": 12, "q": "១២. តើភ្នាក់ងារបង្ក Bacterial Wilt គឺជាអ្វី?",
-    "options": [
-      { "key": "A", "text": "ក. Fusarium oxysporum" },
-      { "key": "B", "text": "ខ. Ralstonia solanacearum species complex" },
-      { "key": "C", "text": "គ. Magnaporthe oryzae" },
-      { "key": "D", "text": "ឃ. Colletotrichum spp." } ], "ans": "B" },
-  { "id": 13, "q": "១៣. តើ Bacterial Leaf Blight of Rice បង្កឡើងដោយបាក់តេរីប្រភេទណា?",
-    "options": [
-      { "key": "A", "text": "ក. Xanthomonas oryzae pv. oryzae" },
-      { "key": "B", "text": "ខ. Pectobacterium spp." },
-      { "key": "C", "text": "គ. Dickeya spp." },
-      { "key": "D", "text": "ឃ. Ralstonia solanacearum" } ], "ans": "A" },
-  { "id": 14, "q": "១៤. តើរោគសញ្ញាណាមួយជាលក្ខណៈទូទៅនៃជំងឺបាក់តេរី?",
-    "options": [
-      { "key": "A", "text": "ក. ស្លឹកមានស្រទាប់ម្សៅពណ៌សតែប៉ុណ្ណោះ" },
-      { "key": "B", "text": "ខ. ការរលួយទន់ និងមានសារធាតុរាវចេញពីជាលិការុក្ខជាតិ" },
-      { "key": "C", "text": "គ. ស្លឹកមានពណ៌ Mosaic តែប៉ុណ្ណោះ" },
-      { "key": "D", "text": "ឃ. ឫសមានពកជានិច្ច" } ], "ans": "B" },
-  { "id": 15, "q": "១៥. តើបាក់តេរីប្រភេទណាដែលបង្ក Bacterial Soft Rot?",
-    "options": [
-      { "key": "A", "text": "ក. Pectobacterium spp. និង Dickeya spp." },
-      { "key": "B", "text": "ខ. Fusarium spp. និង Colletotrichum spp." },
-      { "key": "C", "text": "គ. Phytophthora spp. និង Pythium spp." },
-      { "key": "D", "text": "ឃ. Begomovirus និង PRSV" } ], "ans": "A" },
-  { "id": 16, "q": "១៦. តើវិធីណាមួយមានប្រសិទ្ធភាពក្នុងការកាត់បន្ថយការរាលដាលជំងឺបាក់តេរី?",
-    "options": [
-      { "key": "A", "text": "ក. ប្រើឧបករណ៍កាត់ដើមដែលមិនបានសម្អាត" },
-      { "key": "B", "text": "ខ. ប្រើគ្រាប់ពូជ និងកូនដំណាំមានសុខភាពល្អ ព្រមទាំងសម្អាតឧបករណ៍កសិកម្ម" },
-      { "key": "C", "text": "គ. ដាំដំណាំដែលមានជំងឺជាមួយដំណាំសុខភាពល្អ" },
-      { "key": "D", "text": "ឃ. បង្កើនការប៉ះពាល់រវាងរុក្ខជាតិ" } ], "ans": "B" },
-  { "id": 17, "q": "១៧. តើរោគសញ្ញា Mosaic មានលក្ខណៈដូចម្តេច?",
-    "options": [
-      { "key": "A", "text": "ក. ស្លឹកមានពណ៌បៃតងស្មើគ្នាទាំងអស់" },
-      { "key": "B", "text": "ខ. ស្លឹកមានលំនាំពណ៌លឿង និងបៃតងចម្រុះគ្នា" },
-      { "key": "C", "text": "គ. ឫសមានពក" },
-      { "key": "D", "text": "ឃ. ដើមរលួយទន់" } ], "ans": "B" },
-  { "id": 18, "q": "១៨. តើជំងឺ Cassava Mosaic Disease ត្រូវបានចម្លងជាចម្បងតាមរយៈសត្វល្អិតណា?",
-    "options": [
-      { "key": "A", "text": "ក. Aphids" },
-      { "key": "B", "text": "ខ. Whitefly" },
-      { "key": "C", "text": "គ. Grasshopper" },
-      { "key": "D", "text": "ឃ. Beetle" } ], "ans": "B" },
-  { "id": 19, "q": "១៩. តើភ្នាក់ងារចម្លងជំងឺ Papaya Ringspot Disease គឺជាអ្វី?",
-    "options": [
-      { "key": "A", "text": "ក. Whitefly" },
-      { "key": "B", "text": "ខ. Aphids" },
-      { "key": "C", "text": "គ. Nematodes" },
-      { "key": "D", "text": "ឃ. Thrips" } ], "ans": "B" },
-  { "id": 20, "q": "២០. តើវិធីណាដែលសមស្របបំផុតសម្រាប់ការគ្រប់គ្រងជំងឺវីរុសរុក្ខជាតិ?",
-    "options": [
-      { "key": "A", "text": "ក. ប្រើថ្នាំសម្លាប់ផ្សិតតែមួយមុខ" },
-      { "key": "B", "text": "ខ. ប្រើពូជធន់ទ្រាំ កម្ចាត់រុក្ខជាតិមានជំងឺ និងគ្រប់គ្រងសត្វល្អិតចម្លងជំងឺ" },
-      { "key": "C", "text": "គ. បន្ថែមជីអាសូតច្រើន" },
-      { "key": "D", "text": "ឃ. បង្កើនសំណើមក្នុងស្រែ" } ], "ans": "B" },
-  { "id": 21, "q": "២១. តើហេតុអ្វីបានជាការគ្រប់គ្រងសត្វល្អិតចម្លងជំងឺមានសារៈសំខាន់ក្នុងការគ្រប់គ្រង Viral Diseases?",
-    "options": [
-      { "key": "A", "text": "ក. ព្រោះសត្វល្អិតអាចជួយបង្កើនការលូតលាស់របស់វីរុសក្នុងដី" },
-      { "key": "B", "text": "ខ. ព្រោះសត្វល្អិតអាចចម្លងវីរុសពីរុក្ខជាតិមានជំងឺទៅរុក្ខជាតិមានសុខភាពល្អ" },
-      { "key": "C", "text": "គ. ព្រោះសត្វល្អិតអាចបំផ្លាញផ្សិតទាំងអស់" },
-      { "key": "D", "text": "ឃ. ព្រោះសត្វល្អិតអាចបង្កើតសារធាតុចិញ្ចឹម" } ], "ans": "B" },
-  { "id": 22, "q": "២២. តើសេម៉ាតូត (Nematode) មានរូបរាងជាទូទៅដូចម្តេច?",
-    "options": [
-      { "key": "A", "text": "ក. សត្វល្អិតមានស្លាប" },
-      { "key": "B", "text": "ខ. ពពួកដង្កូវមូល មានរាងស្តើង និងវែង" },
-      { "key": "C", "text": "គ. ផ្សិតមានសរសៃ" },
-      { "key": "D", "text": "ឃ. បាក់តេរីមានរាងមូល" } ], "ans": "B" },
-  { "id": 23, "q": "២៣. តើ Meloidogyne spp. បង្កជំងឺអ្វី?",
-    "options": [
-      { "key": "A", "text": "ក. Rice Blast" },
-      { "key": "B", "text": "ខ. Root-knot Disease" },
-      { "key": "C", "text": "គ. Powdery Mildew" },
-      { "key": "D", "text": "ឃ. Citrus Canker" } ], "ans": "B" },
-  { "id": 24, "q": "២៤. តើរោគសញ្ញាដែលបង្ហាញថារុក្ខជាតិអាចត្រូវបានវាយប្រហារដោយ Root-knot Nematodes គឺអ្វី?",
-    "options": [
-      { "key": "A", "text": "ក. ឫសមានពក (Root Galls)" },
-      { "key": "B", "text": "ខ. ស្លឹកមានស្រទាប់ម្សៅពណ៌ស" },
-      { "key": "C", "text": "គ. ផ្លែមានស្នាមរង្វង់ពណ៌បៃតង" },
-      { "key": "D", "text": "ឃ. ដើមមានស្នាមប្រេះជ្រៅ" } ], "ans": "A" },
-  { "id": 25, "q": "២៥. តើវិធីសាស្ត្រណាមួយអាចប្រើសម្រាប់គ្រប់គ្រងជំងឺសេម៉ាតូត?",
-    "options": [
-      { "key": "A", "text": "ក. Crop Rotation និងប្រើពូជធន់ទ្រាំ" },
-      { "key": "B", "text": "ខ. ដាំដំណាំដដែលនៅទីតាំងដដែលជាបន្តបន្ទាប់" },
-      { "key": "C", "text": "គ. ប្រើគ្រាប់ពូជមានជំងឺ" },
-      { "key": "D", "text": "ឃ. បង្កើនសំណើមដីជានិច្ច" } ], "ans": "A" },
-  { "id": 26, "q": "២៦. តើ Oomycetes មានលក្ខណៈដូចម្តេច?",
-    "options": [
-      { "key": "A", "text": "ក. ជាបាក់តេរីប្រភេទមួយ" },
-      { "key": "B", "text": "ខ. ជាក្រុមមីក្រូសារពាង្គកាយដែលមានលក្ខណៈស្រដៀងផ្សិត ប៉ុន្តែខុសពី True Fungi" },
-      { "key": "C", "text": "គ. ជាវីរុសដែលមាន DNA" },
-      { "key": "D", "text": "ឃ. ជាពពួកសត្វល្អិត" } ], "ans": "B" },
-  { "id": 27, "q": "២៧. តើ Phytophthora infestans បង្កជំងឺអ្វី?",
-    "options": [
-      { "key": "A", "text": "ក. Fusarium Wilt" },
-      { "key": "B", "text": "ខ. Late Blight" },
-      { "key": "C", "text": "គ. Bacterial Wilt" },
-      { "key": "D", "text": "ឃ. Root-knot Disease" } ], "ans": "B" },
-  { "id": 28, "q": "២៨. តើ Pythium spp. អាចបង្កជំងឺអ្វីនៅក្នុងកូនដំណាំ?",
-    "options": [
-      { "key": "A", "text": "ក. Damping-off" },
-      { "key": "B", "text": "ខ. Citrus Canker" },
-      { "key": "C", "text": "គ. Cassava Mosaic" },
-      { "key": "D", "text": "ឃ. Powdery Mildew" } ], "ans": "A" },
-  { "id": 29, "q": "២៩. តើរោគសញ្ញាណាដែលជាលក្ខណៈរបស់ Downy Mildew?",
-    "options": [
-      { "key": "A", "text": "ក. មានស្រទាប់ Sporulation នៅផ្នែកខាងក្រោមស្លឹក" },
-      { "key": "B", "text": "ខ. ឫសមានពកធំៗ" },
-      { "key": "C", "text": "គ. ផ្លែមានស្នាមរង្វង់" },
-      { "key": "D", "text": "ឃ. ស្លឹកមានស្រទាប់ម្សៅពណ៌សនៅគ្រប់ផ្នែក" } ], "ans": "A" },
-  { "id": 30, "q": "៣០. តើមួយណាជាភាពខុសគ្នាសំខាន់រវាង Powdery Mildew និង Downy Mildew?",
-    "options": [
-      { "key": "A", "text": "ក. ទាំងពីរបង្កឡើងដោយបាក់តេរី" },
-      { "key": "B", "text": "ខ. Powdery Mildew បង្កដោយ True Fungi ខណៈ Downy Mildew បង្កដោយ Oomycetes" },
-      { "key": "C", "text": "គ. ទាំងពីរបង្កឡើងដោយវីរុស" },
-      { "key": "D", "text": "ឃ. ទាំងពីរបង្កឡើងដោយសេម៉ាតូត" } ], "ans": "B" }
   ];
 
-  /* ================= RANDOMIZE ANSWER POSITIONS ================= */
-  const KH_LETTERS = { A: 'ក', B: 'ខ', C: 'គ', D: 'ឃ' };
-  const OPTION_KEYS = ['A', 'B', 'C', 'D'];
-  const FIXED_ORDER_IDS = [2]; // numeric options (២, ៣, ៤, ៥) stay in order
+  // Each question is worth 2 points -> 15 * 2 = 30 points total
+  const POINTS_PER_QUESTION = 2;
 
-  function shuffleArray(arr) {
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
+  let timerInterval = null;
+  let remainingSeconds = TOTAL_SECONDS;
+  let isSubmitted = false;
+  let isAdminLoggedIn = false;
+  let scoreChartInstance = null;
+  let currentCertData = null;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const dateInput = document.getElementById('examDate');
+    if (dateInput && !dateInput.value) {
+      dateInput.value = new Date().toISOString().split('T')[0];
     }
-    return arr;
-  }
+    renderQuestions();
+    renderAdminControls();
+    renderScoreboard();
+    checkUrlCertParam();
+  });
 
-  function randomizeQuestions() {
-    const movable = questionsData.filter(q => !FIXED_ORDER_IDS.includes(q.id));
+  function renderQuestions() {
+    const container = document.getElementById('questionsContainer');
+    container.innerHTML = '';
+    QUESTIONS.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      const title = document.createElement('div');
+      title.className = 'q-title';
+      title.textContent = `${item.q} (${POINTS_PER_QUESTION} ពិន្ទុ)`;
+      card.appendChild(title);
 
-    // Balanced target positions: A, B, C, D appear about equally, in random order
-    const targets = shuffleArray(movable.map((_, i) => OPTION_KEYS[i % 4]));
-
-    movable.forEach((item, i) => {
-      // Strip the old "ក. / ខ. / គ. / ឃ." prefix
-      const stripped = item.options.map(o => ({
-        key: o.key,
-        text: o.text.replace(/^[ក-ឃ]\.\s*/, '')
-      }));
-
-      const correct = stripped.find(o => o.key === item.ans);
-      const others = shuffleArray(stripped.filter(o => o.key !== item.ans));
-
-      // Put the correct answer at its target position
-      const pos = OPTION_KEYS.indexOf(targets[i]);
-      const arranged = [...others];
-      arranged.splice(pos, 0, correct);
-
-      // Relabel A-D with ក-ឃ
-      item.options = arranged.map((o, idx) => ({
-        key: OPTION_KEYS[idx],
-        text: `${KH_LETTERS[OPTION_KEYS[idx]]}. ${o.text}`
-      }));
-      item.ans = targets[i];
+      const optsDiv = document.createElement('div');
+      optsDiv.className = 'options';
+      item.options.forEach((opt, oIdx) => {
+        const label = document.createElement('label');
+        label.className = 'option-label';
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = `q_${idx}`;
+        radio.value = String(oIdx);
+        const span = document.createElement('span');
+        span.textContent = opt;
+        label.appendChild(radio);
+        label.appendChild(span);
+        optsDiv.appendChild(label);
+      });
+      card.appendChild(optsDiv);
+      container.appendChild(card);
     });
   }
 
-  randomizeQuestions();
-
-  const qContainer = document.getElementById('questionsContainer');
-  questionsData.forEach(item => {
-    const card = document.createElement('div');
-    card.className = 'question-card';
-    card.innerHTML = `
-      <div class="q-title">${item.q}</div>
-      <div class="options">
-        ${item.options.map(opt => `
-          <label class="option-label">
-            <input type="radio" name="q${item.id}" value="${opt.key}">
-            ${opt.text}
-          </label>
-        `).join('')}
-      </div>
-    `;
-    qContainer.appendChild(card);
-  });
-
-  document.getElementById('examDate').valueAsDate = new Date();
-
   function handleTestTypeChange() {
-    const type = document.getElementById('testType').value;
-    document.getElementById('pageHeading').innerText = `ការវាយតម្លៃជំងឺរុក្ខជាតិ - Plant Pathology (${type})`;
+    const testType = document.getElementById('testType').value;
+    const heading = document.getElementById('pageHeading');
+    heading.textContent = `ការវាយតម្លៃជំងឺរុក្ខជាតិ (Plant Pathology) — ${testType}`;
   }
 
   function startTest() {
-    const nameInput = document.getElementById('studentName');
-    if (!nameInput.value.trim()) {
-      alert("សូមបញ្ចូលឈ្មោះនិស្សិតជាមុនសិន!");
-      nameInput.focus();
+    const name = document.getElementById('studentName').value.trim();
+    const examDate = document.getElementById('examDate').value;
+    if (!name) {
+      alert('សូមបញ្ចូលឈ្មោះនិស្សិតជាមុនសិន។');
+      document.getElementById('studentName').focus();
+      return;
+    }
+    if (!examDate) {
+      alert('សូមជ្រើសរើសកាលបរិច្ឆេទប្រឡង។');
+      document.getElementById('examDate').focus();
       return;
     }
 
-    nameInput.readOnly = true;
-    document.getElementById('testType').disabled = true;
-    document.getElementById('examDate').disabled = true;
-
+    isSubmitted = false;
+    remainingSeconds = TOTAL_SECONDS;
     document.getElementById('startArea').style.display = 'none';
     document.getElementById('examBody').style.display = 'block';
-    document.getElementById('timerContainer').style.display = 'flex';
+    document.getElementById('resultBox').style.display = 'none';
+    document.getElementById('certificateWrapper').style.display = 'none';
 
-    runTimer();
-  }
-
-  function runTimer() {
+    const timerContainer = document.getElementById('timerContainer');
+    timerContainer.style.display = 'flex';
     updateTimerDisplay();
+
+    clearInterval(timerInterval);
     timerInterval = setInterval(() => {
-      timeRemaining--;
+      remainingSeconds--;
       updateTimerDisplay();
-      if (timeRemaining <= 0) {
+      if (remainingSeconds <= 0) {
         clearInterval(timerInterval);
-        alert("⏰ អស់រយៈពេល ៣០ នាទីហើយ! ប្រព័ន្ធនឹងបញ្ជូនចម្លើយដោយស្វ័យប្រវត្តិ។");
-        submitExam();
+        if (!isSubmitted) {
+          alert('អស់ពេល ៣០ នាទីហើយ! ប្រព័ន្ធនឹងបញ្ជូនចម្លើយដោយស្វ័យប្រវត្តិ។');
+          submitExam();
+        }
       }
     }, 1000);
   }
 
   function updateTimerDisplay() {
-    const minutes = Math.floor(timeRemaining / 60);
-    const seconds = timeRemaining % 60;
+    const mins = Math.floor(remainingSeconds / 60);
+    const secs = remainingSeconds % 60;
     const display = document.getElementById('timerDisplay');
-    display.innerText = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-    if (timeRemaining <= 300) display.classList.add('timer-warning');
+    display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    if (remainingSeconds <= 120) {
+      display.classList.add('timer-warning');
+    } else {
+      display.classList.remove('timer-warning');
+    }
   }
 
-  document.getElementById('quizForm').addEventListener('submit', function (e) {
+  document.getElementById('quizForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    if (isTestSubmitted) return;
-    if (confirm("តើអ្នកពិតជាចង់បញ្ចប់ និងផ្ញើចម្លើយតេស្តនេះមែនទេ?")) {
+    if (!isSubmitted) {
       submitExam();
     }
   });
 
-  async function submitExam() {
-    if (isTestSubmitted) return;
-    isTestSubmitted = true;
-    clearInterval(timerInterval);
+  function calculateScore() {
+    let score = 0;
+    QUESTIONS.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
+      if (selected && Number(selected.value) === item.answer) {
+        score += POINTS_PER_QUESTION;
+      }
+    });
+    return score;
+  }
 
+  function getRecords() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveRecords(records) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  }
+
+  function generateCertId() {
+    const year = new Date().getFullYear();
+    const rand = Math.floor(1000 + Math.random() * 9000);
+    return `RF-PPT-${year}-${rand}`;
+  }
+
+  function submitExam() {
+    isSubmitted = true;
+    clearInterval(timerInterval);
     document.getElementById('timerContainer').style.display = 'none';
 
-    const rawName = document.getElementById('studentName').value;
-    const studentName = cleanStudentName(rawName);
+    const studentName = document.getElementById('studentName').value.trim();
     const testType = document.getElementById('testType').value;
     const examDate = document.getElementById('examDate').value;
+    const score = calculateScore();
+    const maxScore = QUESTIONS.length * POINTS_PER_QUESTION;
+    const pct = ((score / maxScore) * 100).toFixed(1);
 
-    let score = 0;
-    const totalQuestions = questionsData.length;
-
-    questionsData.forEach(item => {
-      const selected = document.querySelector(`input[name="q${item.id}"]:checked`);
-      if (selected && selected.value === item.ans) score++;
-    });
-
-    const formElements = document.getElementById('quizForm').elements;
-    for (let i = 0; i < formElements.length; i++) formElements[i].disabled = true;
-    const submitBtn = document.getElementById('submitBtn');
-    submitBtn.innerText = "បានផ្ញើរួចរាល់ (Submitted)";
-    submitBtn.disabled = true;
-
-    let levelText = '';
-    let levelBg = '#059669';
-    let levelColor = '#ffffff';
-
-    if (score >= 25) {
-      levelText = 'កម្រិត៖ ចំណេះដឹងល្អ (Good)';
-      levelBg = '#16a34a';
-    } else if (score >= 19) {
-      levelText = 'កម្រិត៖ ចំណេះដឹងមធ្យម (Moderate)';
-      levelBg = '#059669';
-    } else if (score >= 10) {
-      levelText = 'កម្រិត៖ ចំណេះដឹងមូលដ្ឋាន (Basic)';
-      levelBg = '#eab308';
-      levelColor = '#0f172a';
-    } else {
-      levelText = 'កម្រិត៖ ចំណេះដឹងនៅមានកម្រិត (Limited)';
-      levelBg = '#dc2626';
+    const records = getRecords();
+    let rec = records.find(r => r.name.toLowerCase() === studentName.toLowerCase());
+    if (!rec) {
+      rec = {
+        id: 'stu_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        name: studentName,
+        preTest: null,
+        postTest: null,
+        lastDate: examDate,
+        certId: null,
+        certDate: null,
+        certScore: null
+      };
+      records.push(rec);
     }
 
-    const updatedStudent = await updateStudentRecord(studentName, testType, score, examDate);
-
-    const resultBox = document.getElementById('resultBox');
-    resultBox.style.display = 'block';
-    document.getElementById('scoreDisplay').innerText = `ពិន្ទុ ${testType}៖ ${score} / ${totalQuestions}`;
-    const levelBadge = document.getElementById('levelDisplay');
-    levelBadge.innerText = levelText;
-    levelBadge.style.backgroundColor = levelBg;
-    levelBadge.style.color = levelColor;
-
-    const summaryElem = document.getElementById('comparisonSummary');
-    const hasPre = (updatedStudent.pre !== undefined && updatedStudent.pre !== null);
-    const hasPost = (updatedStudent.post !== undefined && updatedStudent.post !== null);
-
-    if (hasPre && hasPost) {
-      const diff = Number(updatedStudent.post) - Number(updatedStudent.pre);
-      const sign = diff >= 0 ? `+${diff}` : `${diff}`;
-      summaryElem.innerHTML = `និស្សិតបានបញ្ចប់តេស្តទាំងពីរ៖ <strong>Pre-test: ${updatedStudent.pre} ពិន្ទុ</strong> | <strong>Post-test: ${updatedStudent.post} ពិន្ទុ</strong> (ការប្រែប្រួល៖ <span class="${diff >= 0 ? 'gain-positive' : 'gain-negative'}">${sign} ពិន្ទុ</span>)`;
+    if (testType === 'Pre-test') {
+      rec.preTest = score;
     } else {
-      summaryElem.innerText = `ចម្លើយត្រូវបានកត់ត្រា និងរក្សាទុកដោយជោគជ័យ។`;
+      rec.postTest = score;
+      if (score > PASS_SCORE) {
+        if (!rec.certId) {
+          rec.certId = generateCertId();
+        }
+        rec.certDate = examDate;
+        rec.certScore = score;
+      }
     }
+    rec.lastDate = examDate;
+    saveRecords(records);
 
-    if (testType === 'Post-test' && score > 20) {
-      showCertificate(studentName, score, examDate, updatedStudent.certId);
-      document.getElementById('certificateWrapper').style.display = 'block';
+    const gain = (rec.preTest !== null && rec.postTest !== null) ? (rec.postTest - rec.preTest) : null;
+    renderResultBox(studentName, testType, score, maxScore, pct, rec, gain);
+    renderScoreboard();
+
+    if (testType === 'Post-test' && score > PASS_SCORE) {
+      showCertificate({
+        studentName: rec.name,
+        certId: rec.certId,
+        examDate: rec.certDate,
+        score: rec.certScore,
+        maxScore
+      });
     } else {
       document.getElementById('certificateWrapper').style.display = 'none';
     }
 
-    renderChart(updatedStudent);
-    renderTable();
-    resultBox.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function generateCertQRCode(verifyUrl) {
-    const qrContainer = document.getElementById('certQrContainer');
-    qrContainer.innerHTML = '';
+  function renderResultBox(name, testType, score, maxScore, pct, rec, gain) {
+    const resultBox = document.getElementById('resultBox');
+    resultBox.style.display = 'block';
 
-    new QRCode(qrContainer, {
-      text: verifyUrl,
-      width: 66,
-      height: 66,
-      colorDark : "#0f172a",
-      colorLight : "#ffffff",
-      correctLevel : QRCode.CorrectLevel.M
-    });
-  }
+    document.getElementById('scoreDisplay').textContent = `${name} — ${testType}: ${score} / ${maxScore} ពិន្ទុ (${pct}%)`;
 
-  function showCertificate(name, score, date, certId) {
-    const standardizedName = cleanStudentName(name);
-    const key = makeStudentKey(standardizedName);
-    const actualCertId = certId || generateCertId(key, date);
-    const percent = ((score / questionsData.length) * 100).toFixed(1);
-
-    currentActiveCertData = {
-      id: actualCertId,
-      name: standardizedName,
-      score: score,
-      date: date
-    };
-
-    document.getElementById('certStudentName').innerText = standardizedName;
-    document.getElementById('certScoreText').innerText = `${score}/${questionsData.length} (${percent}%)`;
-    document.getElementById('certDateText').innerText = `កាលបរិច្ឆេទ៖ ${date}`;
-    document.getElementById('certIdDisplay').innerText = `ID: ${actualCertId}`;
-
-    const verifyFullUrl = `${VERIFY_BASE_URL}?cert_id=${encodeURIComponent(actualCertId)}`;
-    document.getElementById('certVerifyUrlLink').href = verifyFullUrl;
-    document.getElementById('certVerifyUrlLink').innerText =
-      `🔗 verify at: ${VERIFY_BASE_URL.replace(/^https?:\/\//, '')}?cert_id=${actualCertId}`;
-
-    generateCertQRCode(verifyFullUrl);
-  }
-
-  function prepareLogo() {
-    const img = document.getElementById('certLogo');
-    if (img.src.startsWith('data:image')) return Promise.resolve();
-    return new Promise(resolve => {
-      const probe = new Image();
-      probe.crossOrigin = 'anonymous';
-      probe.onload = () => {
-        try {
-          const c = document.createElement('canvas');
-          c.width = probe.naturalWidth;
-          c.height = probe.naturalHeight;
-          const ctx = c.getContext('2d');
-          ctx.drawImage(probe, 0, 0);
-          img.src = c.toDataURL('image/png');
-        } catch (e) {
-          console.warn('Canvas conversion failed.', e);
-        }
-        resolve();
-      };
-      probe.onerror = () => {
-        probe.src = 'logo.png';
-        resolve();
-      };
-      probe.src = GITHUB_LOGO_URL;
-    });
-  }
-
-  function waitForImages(root) {
-    const imgs = Array.from(root.querySelectorAll('img'));
-    return Promise.all(imgs.map(im => (im.complete && im.naturalWidth !== 0)
-      ? Promise.resolve()
-      : new Promise(res => { im.onload = res; im.onerror = res; })));
-  }
-
-  /* ================= PDF DOWNLOAD ================= */
-  async function downloadCertificatePDF() {
-    const btn = document.getElementById('btnDownloadCert');
-    const card = document.getElementById('certificateCard');
-    const studentName = document.getElementById('certStudentName').innerText.trim() || 'Student';
-
-    btn.disabled = true;
-    const oldLabel = btn.innerText;
-    btn.innerText = '⏳ កំពុងបង្កើត PDF...';
-
-    try {
-      await document.fonts.ready;
-      await prepareLogo();
-      await waitForImages(card);
-
-      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-      const renderScale = isMobile ? 1.8 : 2.5;
-
-      const canvas = await html2canvas(card, {
-        scale: renderScale,
-        useCORS: true,
-        allowTaint: true,
-        backgroundColor: '#ffffff',
-        scrollX: 0,
-        scrollY: 0,
-        width: 960,
-        height: 650,
-        windowWidth: 1024
-      });
-
-      const imgData = canvas.toDataURL('image/jpeg', 0.95);
-      const { jsPDF } = window.jspdf;
-
-      const pdf = new jsPDF('landscape', 'mm', 'a4');
-      const pdfWidth = 297;
-      const pdfHeight = 210;
-
-      const margin = 8;
-      const printWidth = pdfWidth - (margin * 2);
-      const printHeight = (canvas.height * printWidth) / canvas.width;
-      const topOffset = (pdfHeight - printHeight) / 2;
-
-      pdf.addImage(imgData, 'JPEG', margin, topOffset, printWidth, printHeight);
-
-      const fileName = `Certificate_PlantPathology_${studentName.replace(/\s+/g, '_')}.pdf`;
-
-      if (isMobile) {
-        const blob = pdf.output('blob');
-        const blobUrl = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = blobUrl;
-        a.download = fileName;
-        a.target = '_blank';
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => {
-          document.body.removeChild(a);
-          URL.revokeObjectURL(blobUrl);
-        }, 2000);
-      } else {
-        pdf.save(fileName);
-      }
-
-    } catch (err) {
-      console.error('PDF Generation Error:', err);
-      alert('ទូរស័ព្ទមិនអនុញ្ញាតឱ្យទាញយកដោយស្វ័យប្រវត្តិ។ សូមចុចប៊ូតុង "🖨️ បោះពុម្ព (Print)" រួចជ្រើសរើស "Save as PDF"។');
-    } finally {
-      btn.disabled = false;
-      btn.innerText = oldLabel;
+    const levelEl = document.getElementById('levelDisplay');
+    if (score >= 25) {
+      levelEl.textContent = 'ល្អប្រសើរខ្លាំង (Distinction)';
+      levelEl.style.background = '#dcfce7';
+      levelEl.style.color = '#166534';
+    } else if (score > PASS_SCORE) {
+      levelEl.textContent = 'ជាប់ / ទទួលបានវិញ្ញាបនបត្រ (Passed)';
+      levelEl.style.background = '#fef3c7';
+      levelEl.style.color = '#92400e';
+    } else {
+      levelEl.textContent = 'ត្រូវព្យាយាមបន្ថែម (Needs Improvement)';
+      levelEl.style.background = '#fee2e2';
+      levelEl.style.color = '#991b1b';
     }
+
+    let summary = '';
+    if (gain !== null) {
+      const sign = gain > 0 ? `+${gain}` : `${gain}`;
+      summary = `Pre-test: ${rec.preTest}/${maxScore} | Post-test: ${rec.postTest}/${maxScore} | ការរីកចម្រើន (Gain): ${sign} ពិន្ទុ`;
+    } else {
+      summary = `បានកត់ត្រាពិន្ទុ ${testType} រួចរាល់។ សូមធ្វើតេស្តផ្ទុយគ្នាដើម្បីប្រៀបធៀបការរីកចម្រើន។`;
+    }
+    document.getElementById('comparisonSummary').textContent = summary;
+
+    renderScoreChart(name, rec.preTest, rec.postTest, maxScore);
   }
 
-  /* ================= CHART ================= */
-  let chartInstance = null;
-  function renderChart(student) {
+  function renderScoreChart(labelName, preVal, postVal, maxScore) {
     const ctx = document.getElementById('scoreChart').getContext('2d');
-    if (chartInstance) chartInstance.destroy();
-
-    const preVal = (student.pre !== undefined && student.pre !== null) ? Number(student.pre) : 0;
-    const postVal = (student.post !== undefined && student.post !== null) ? Number(student.post) : 0;
-
-    chartInstance = new Chart(ctx, {
+    if (scoreChartInstance) {
+      scoreChartInstance.destroy();
+    }
+    scoreChartInstance = new Chart(ctx, {
       type: 'bar',
       data: {
         labels: ['Pre-test (មុនរៀន)', 'Post-test (ក្រោយរៀន)'],
         datasets: [{
-          label: 'ពិន្ទុទទួលបាន (លើ ៣០)',
-          data: [preVal, postVal],
+          label: `${labelName} (ពិន្ទុ / ${maxScore})`,
+          data: [preVal ?? 0, postVal ?? 0],
           backgroundColor: ['#94a3b8', '#059669'],
           borderRadius: 8,
-          barThickness: 50
+          maxBarThickness: 90
         }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         scales: {
-          y: { beginAtZero: true, max: questionsData.length, ticks: { font: { family: "'Kantumruy Pro', sans-serif" } } },
-          x: { ticks: { font: { family: "'Kantumruy Pro', sans-serif" } } }
-        },
-        plugins: {
-          legend: { display: false },
-          tooltip: { callbacks: { label: (c) => ` ពិន្ទុ៖ ${c.raw} / ៣០` } }
+          y: {
+            beginAtZero: true,
+            max: maxScore,
+            ticks: { stepSize: 5 }
+          }
         }
       }
     });
   }
 
-  /* ================= FIREBASE STORAGE ENGINE ================= */
-  function getLocalRecords() {
-    try {
-      return JSON.parse(localStorage.getItem(LOCAL_KEY) || '{}');
-    } catch (e) {
-      return {};
-    }
-  }
+  function showCertificate(certData) {
+    currentCertData = certData;
+    const maxScore = certData.maxScore || 30;
+    const pct = ((certData.score / maxScore) * 100).toFixed(1);
+    const verifyUrl = `https://researchfoundation.top/?cert_id=${encodeURIComponent(certData.certId)}`;
 
-  function saveLocalRecords(data) {
-    try {
-      localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
-    } catch (e) {
-      console.warn("localStorage unavailable:", e);
-    }
-  }
+    document.getElementById('certStudentName').textContent = certData.studentName;
+    document.getElementById('certScoreText').textContent = `${certData.score}/${maxScore} (${pct}%)`;
+    document.getElementById('certDateText').textContent = `កាលបរិច្ឆេទ៖ ${certData.examDate}`;
+    document.getElementById('certIdDisplay').textContent = `ID: ${certData.certId}`;
 
-  async function pullFromCloud() {
-    try {
-      const res = await fetch(`${FIREBASE_DB_URL}/${DB_PATH}.json?_cb=${Date.now()}`);
-      if (res.ok) {
-        const cloudData = await res.json();
-        if (!cloudData) {
-          saveLocalRecords({});
-          return {};
-        }
-        saveLocalRecords(cloudData);
-        return cloudData;
-      }
-      console.warn("Firebase read failed:", res.status, await res.text());
-    } catch (err) {
-      console.warn("Could not pull from Firebase cloud, using local cache:", err);
-    }
-    return getLocalRecords();
-  }
+    const linkEl = document.getElementById('certVerifyUrlLink');
+    linkEl.href = verifyUrl;
+    linkEl.textContent = `🔗 verify at: researchfoundation.top/?cert_id=${certData.certId}`;
 
-  async function patchRecordToCloud(key, partialData) {
-    try {
-      const res = await fetch(`${FIREBASE_DB_URL}/${DB_PATH}/${encodeURIComponent(key)}.json`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(partialData)
+    const qrContainer = document.getElementById('certQrContainer');
+    qrContainer.innerHTML = '';
+    if (typeof QRCode !== 'undefined') {
+      new QRCode(qrContainer, {
+        text: verifyUrl,
+        width: 66,
+        height: 66,
+        colorDark: '#0f2744',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
       });
-      if (!res.ok) {
-        console.error("Firebase write failed:", res.status, await res.text());
+    }
+
+    document.getElementById('certificateWrapper').style.display = 'block';
+  }
+
+  function viewStudentCertificate(recordId) {
+    const records = getRecords();
+    const rec = records.find(r => r.id === recordId);
+    if (!rec || rec.postTest === null || rec.postTest <= PASS_SCORE) return;
+    showCertificate({
+      studentName: rec.name,
+      certId: rec.certId || generateCertId(),
+      examDate: rec.certDate || rec.lastDate,
+      score: rec.postTest,
+      maxScore: QUESTIONS.length * POINTS_PER_QUESTION
+    });
+    document.getElementById('certificateWrapper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  async function downloadCertificatePDF() {
+    const card = document.getElementById('certificateCard');
+    const btn = document.getElementById('btnDownloadCert');
+    if (!card || typeof html2canvas === 'undefined' || !window.jspdf) {
+      alert('បណ្ណាល័យ PDF មិនទាន់រួចរាល់ទេ។ សូមប្រើប៊ូតុងបោះពុម្ព (Print) ជំនួស។');
+      return;
+    }
+
+    btn.disabled = true;
+    const origText = btn.textContent;
+    btn.textContent = '⏳ កំពុងបង្កើត PDF...';
+
+    try {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
       }
-      return res.ok;
-    } catch (e) {
-      console.error("Failed to patch record to cloud:", e);
-      return false;
+      const canvas = await html2canvas(card, {
+        scale: 2,
+        useCORS: true,
+        allowTaint: false,
+        backgroundColor: '#ffffff'
+      });
+      const imgData = canvas.toDataURL('image/png');
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
+      const pdfW = pdf.internal.pageSize.getWidth();
+      const pdfH = pdf.internal.pageSize.getHeight();
+      const ratio = Math.min(pdfW / canvas.width, pdfH / canvas.height);
+      const drawW = canvas.width * ratio;
+      const drawH = canvas.height * ratio;
+      const offsetX = (pdfW - drawW) / 2;
+      const offsetY = (pdfH - drawH) / 2;
+
+      pdf.addImage(imgData, 'PNG', offsetX, offsetY, drawW, drawH);
+      const safeName = (currentCertData?.studentName || 'Certificate').replace(/[^\w\u1780-\u17FF-]+/g, '_');
+      pdf.save(`Certificate_${safeName}.pdf`);
+    } catch (err) {
+      console.error(err);
+      alert('មានបញ្ហាក្នុងការបង្កើត PDF (អាចដោយសាររូបភាព Logo ក្រៅប្រព័ន្ធ CORS)។ សូមចុចប៊ូតុង បោះពុម្ព (Print) រួចជ្រើសរើស Save as PDF។');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = origText;
     }
   }
 
-  async function updateStudentRecord(name, type, score, date) {
-    const standardizedName = cleanStudentName(name);
-    const key = makeStudentKey(standardizedName);
-
-    let records = await pullFromCloud();
-
-    let existingKey = key;
-    if (!records[existingKey]) {
-      for (const k in records) {
-        if (cleanStudentName(records[k].name).toLowerCase() === standardizedName.toLowerCase()) {
-          existingKey = k;
-          break;
-        }
-      }
-    }
-
-    if (!records[existingKey]) {
-      records[existingKey] = { name: standardizedName, lastDate: date };
-    }
-
-    const payload = {
-      name: standardizedName,
-      lastDate: date
+  function testVerifyModal() {
+    const data = currentCertData || {
+      studentName: 'ឈ្មោះនិស្សិតគំរូ',
+      certId: 'RF-PPT-2026-1001',
+      examDate: new Date().toISOString().split('T')[0],
+      score: 24,
+      maxScore: 30
     };
-
-    if (type === 'Pre-test') {
-      records[existingKey].pre = score;
-      payload.pre = score;
-    } else {
-      records[existingKey].post = score;
-      payload.post = score;
-    }
-
-    if ((records[existingKey].post || 0) > 20) {
-      const cId = records[existingKey].certId || generateCertId(existingKey, date);
-      records[existingKey].certId = cId;
-      payload.certId = cId;
-    }
-
-    records[existingKey].lastDate = date;
-
-    saveLocalRecords(records);
-    const ok = await patchRecordToCloud(existingKey, payload);
-    if (!ok) {
-      alert("⚠️ ទិន្នន័យមិនបានរក្សាទុកលើ Cloud ទេ! សូមពិនិត្យអ៊ីនធឺណិត ឬ Firebase Rules។ (ឧបករណ៍ផ្សេងនឹងមិនឃើញលទ្ធផលនេះទេ)");
-    }
-
-    return records[existingKey];
+    openVerifyModal(data);
   }
 
-  async function manualSyncFromCloud() {
-    const btn = document.querySelector('.btn-refresh-cloud');
-    if (btn) btn.innerText = "⏳ Syncing...";
-    await pullFromCloud();
-    renderTable();
-    if (btn) btn.innerText = "🔄 Sync Now";
-  }
-
-  /* ================= ADMIN ================= */
-  function isAdminLoggedIn() {
-    return sessionStorage.getItem('admin_logged_in') === 'true' || localStorage.getItem('RF_ADMIN_LOGGED_IN') === 'true';
-  }
-
-  function adminLogin() {
-    const inputPass = prompt("សូមបញ្ចូលលេខសម្ងាត់ Admin ដើម្បីគ្រប់គ្រងទិន្នន័យ៖");
-    if (inputPass === null) return;
-
-    if (inputPass === ADMIN_PASSWORD || inputPass === "Sokra@2026") {
-      sessionStorage.setItem('admin_logged_in', 'true');
-      renderAdminUI();
-      renderTable();
-      alert("ចូលគ្រប់គ្រងជា Admin បានជោគជ័យ!");
-    } else {
-      alert("លេខសម្ងាត់មិនត្រឹមត្រូវ!");
-    }
-  }
-
-  function adminLogout() {
-    sessionStorage.removeItem('admin_logged_in');
-    localStorage.removeItem('RF_ADMIN_LOGGED_IN');
-    renderAdminUI();
-    renderTable();
-    alert("បានចាកចេញពី Admin Mode។");
-  }
-
-  function renderAdminUI() {
-    const ctrl = document.getElementById('adminControls');
-    const headerRow = document.getElementById('tableHeaderRow');
-
-    const existingActionHeader = document.getElementById('colActionHeader');
-    if (existingActionHeader) existingActionHeader.remove();
-
-    if (isAdminLoggedIn()) {
-      ctrl.innerHTML = `
-        <span class="admin-indicator">✓ Admin Login</span>
-        <button type="button" class="btn-action btn-clear-all" onclick="adminClearAll()">លុបទាំងអស់ (Clear All)</button>
-        <button type="button" class="btn-action btn-logout" onclick="adminLogout()">ចាកចេញ (Logout)</button>
-      `;
-      const th = document.createElement('th');
-      th.id = 'colActionHeader';
-      th.innerText = 'លុបជួរ';
-      headerRow.appendChild(th);
-    } else {
-      ctrl.innerHTML = `<button type="button" class="btn-action btn-admin-auth" onclick="adminLogin()">🔒 Admin Login</button>`;
-    }
-  }
-
-  async function deleteStudentRow(key) {
-    if (!isAdminLoggedIn()) return;
-    let records = getLocalRecords();
-    const student = records[key];
-    if (!student) return;
-    if (confirm(`តើលោកគ្រូពិតជាចង់លុបទិន្នន័យរបស់និស្សិត "${student.name}" មែនទេ?`)) {
-      // លុបគ្រប់ key ដែលមានឈ្មោះដូចគ្នា (ករណី record ស្ទួន)
-      const target = cleanStudentName(student.name).toLowerCase();
-      const keysToDelete = Object.keys(records).filter(k =>
-        k === key || (records[k] && records[k].name && cleanStudentName(records[k].name).toLowerCase() === target)
-      );
-      await Promise.all(keysToDelete.map(k =>
-        fetch(`${FIREBASE_DB_URL}/${DB_PATH}/${encodeURIComponent(k)}.json`, { method: 'DELETE' })
-      ));
-      await pullFromCloud();
-      renderTable();
-    }
-  }
-
-  async function adminClearAll() {
-    if (!isAdminLoggedIn()) return;
-    if (confirm("តើលោកគ្រូពិតជាចង់លុបទិន្នន័យតេស្តរបស់និស្សិតទាំងអស់មែនទេ? (ទិន្នន័យនឹងបាត់បង់ទាំងស្រុង)")) {
-      const records = await pullFromCloud();
-      // Rules អនុញ្ញាតតែ write នៅកម្រិត $recordId ដូច្នេះលុបម្តងមួយ record
-      await Promise.all(Object.keys(records).map(k =>
-        fetch(`${FIREBASE_DB_URL}/${DB_PATH}/${encodeURIComponent(k)}.json`, { method: 'DELETE' })
-      ));
-      saveLocalRecords({});
-      await pullFromCloud();
-      renderTable();
-      alert("ទិន្នន័យទាំងអស់ត្រូវបានលុបជោគជ័យ!");
-    }
-  }
-
-  function viewStudentCertificate(key) {
-    const r = getLocalRecords()[key];
-    if (!r) return;
-    showCertificate(r.name, r.post, r.lastDate, r.certId);
-    const certWrapper = document.getElementById('certificateWrapper');
-    certWrapper.style.display = 'block';
-    certWrapper.scrollIntoView({ behavior: 'smooth' });
-  }
-
-  /* ================= SCOREBOARD ================= */
-  function renderTable() {
-    const tbody = document.getElementById('studentTableBody');
-    const records = getLocalRecords();
-    const rawKeys = Object.keys(records);
-    const loggedIn = isAdminLoggedIn();
-
-    if (rawKeys.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="${loggedIn ? 8 : 7}" class="empty-msg">មិនទាន់មានទិន្នន័យនិស្សិតនៅឡើយទេ។</td></tr>`;
-      return;
-    }
-
-    const mergedMap = {};
-    rawKeys.forEach(k => {
-      const item = records[k];
-      if (!item || !item.name) return;
-      const normalized = cleanStudentName(item.name).toLowerCase();
-
-      if (!mergedMap[normalized]) {
-        mergedMap[normalized] = {
-          primaryKey: k,
-          allKeys: [k],
-          name: cleanStudentName(item.name),
-          pre: (item.pre !== undefined && item.pre !== null && item.pre !== "") ? item.pre : null,
-          post: (item.post !== undefined && item.post !== null && item.post !== "") ? item.post : null,
-          lastDate: item.lastDate || '',
-          certId: item.certId || ''
-        };
-      } else {
-        mergedMap[normalized].allKeys.push(k);
-        if (item.pre !== undefined && item.pre !== null && item.pre !== "") {
-          mergedMap[normalized].pre = item.pre;
-        }
-        if (item.post !== undefined && item.post !== null && item.post !== "") {
-          mergedMap[normalized].post = item.post;
-        }
-        if (item.lastDate) {
-          mergedMap[normalized].lastDate = item.lastDate;
-        }
-        if (item.certId) {
-          mergedMap[normalized].certId = item.certId;
-        }
-      }
-    });
-
-    const students = Object.values(mergedMap);
-
-    tbody.innerHTML = students.map((r, idx) => {
-      const hasPre = (r.pre !== null && r.pre !== undefined);
-      const hasPost = (r.post !== null && r.post !== undefined);
-
-      const preTxt = hasPre ? `${r.pre}` : '<span style="color:#94a3b8;">មិនទាន់ធ្វើ</span>';
-      const postTxt = hasPost ? `${r.post}` : '<span style="color:#94a3b8;">មិនទាន់ធ្វើ</span>';
-
-      let gainTxt = '<span class="gain-neutral">-</span>';
-      if (hasPre && hasPost) {
-        const diff = Number(r.post) - Number(r.pre);
-        const sign = diff > 0 ? `+${diff}` : `${diff}`;
-        const cls = diff > 0 ? 'gain-positive' : (diff < 0 ? 'gain-negative' : 'gain-neutral');
-        gainTxt = `<span class="${cls}">${sign} ពិន្ទុ</span>`;
-      }
-
-      let certBtn = '<span style="color:#94a3b8;">-</span>';
-      if (hasPost && Number(r.post) > 20) {
-        certBtn = `<button type="button" class="btn-action btn-view-cert" data-action="cert" data-key="${esc(r.primaryKey)}">🎓 មើលសញ្ញាបត្រ & QR</button>`;
-      }
-
-      let actionCell = '';
-      if (loggedIn) {
-        actionCell = `<td><button type="button" class="btn-delete-row" data-action="delete" data-key="${esc(r.primaryKey)}">លុប</button></td>`;
-      }
-
-      return `
-        <tr>
-          <td>${idx + 1}</td>
-          <td><strong>${esc(r.name)}</strong></td>
-          <td>${preTxt}</td>
-          <td>${postTxt}</td>
-          <td>${gainTxt}</td>
-          <td>${esc(r.lastDate)}</td>
-          <td>${certBtn}</td>
-          ${actionCell}
-        </tr>
-      `;
-    }).join('');
-  }
-
-  document.getElementById('studentTableBody').addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-action]');
-    if (!btn) return;
-    const key = btn.dataset.key;
-    if (btn.dataset.action === 'cert') viewStudentCertificate(key);
-    if (btn.dataset.action === 'delete') deleteStudentRow(key);
-  });
-
-  /* ================= CSV EXPORT ================= */
-  function csvCell(v) {
-    return `"${String(v).replace(/"/g, '""')}"`;
-  }
-
-  function exportToCSV() {
-    const records = getLocalRecords();
-    const rawKeys = Object.keys(records);
-
-    if (rawKeys.length === 0) {
-      alert("មិនទាន់មានទិន្នន័យសម្រាប់ទាញយកឡើយ!");
-      return;
-    }
-
-    const mergedMap = {};
-    rawKeys.forEach(k => {
-      const item = records[k];
-      if (!item || !item.name) return;
-      const normalized = cleanStudentName(item.name).toLowerCase();
-      if (!mergedMap[normalized]) {
-        mergedMap[normalized] = {
-          name: cleanStudentName(item.name),
-          pre: (item.pre !== undefined && item.pre !== null) ? item.pre : null,
-          post: (item.post !== undefined && item.post !== null) ? item.post : null,
-          lastDate: item.lastDate || '',
-          certId: item.certId || ''
-        };
-      } else {
-        if (item.pre !== undefined && item.pre !== null) mergedMap[normalized].pre = item.pre;
-        if (item.post !== undefined && item.post !== null) mergedMap[normalized].post = item.post;
-        if (item.lastDate) mergedMap[normalized].lastDate = item.lastDate;
-        if (item.certId) mergedMap[normalized].certId = item.certId;
-      }
-    });
-
-    const students = Object.values(mergedMap);
-    let csvContent = "\uFEFFល.រ,ឈ្មោះនិស្សិត,Pre-test (30),Post-test (30),ការរីកចម្រើន (Gain),កាលបរិច្ឆេទចុងក្រោយ,ស្ថានភាពជាប់,Certificate ID\n";
-
-    students.forEach((r, i) => {
-      const hasPre = (r.pre !== null && r.pre !== undefined);
-      const hasPost = (r.post !== null && r.post !== undefined);
-
-      const pre = hasPre ? r.pre : "";
-      const post = hasPost ? r.post : "";
-      const gain = (hasPre && hasPost) ? (Number(r.post) - Number(r.pre)) : "";
-      const passed = (hasPost && Number(r.post) > 20) ? "ជាប់ (ទទួលវិញ្ញាបនបត្រ)" : "មិនទាន់ជាប់";
-      csvContent += [i + 1, r.name, pre, post, gain, r.lastDate, passed, r.certId || ""].map(csvCell).join(',') + "\n";
-    });
-
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.setAttribute("href", url);
-    link.setAttribute("download", `plant_pathology_assessment_results_${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  }
-
-  /* ================= VERIFICATION MODAL ================= */
   function openVerifyModal(data) {
-    document.getElementById('vStudentName').innerText = data.name;
-    document.getElementById('vCertId').innerText = data.id;
-    document.getElementById('vDate').innerText = data.date;
-    document.getElementById('vScore').innerText = `${data.score} / ${questionsData.length} ពិន្ទុ`;
-    const modal = document.getElementById('verifyModal');
-    modal.style.display = 'flex';
+    document.getElementById('vStudentName').textContent = data.studentName;
+    document.getElementById('vCertId').textContent = data.certId;
+    document.getElementById('vExamDate').textContent = data.examDate;
+    document.getElementById('vScore').textContent = `${data.score} / ${data.maxScore || 30}`;
+    document.getElementById('verifyModal').style.display = 'flex';
   }
 
   function closeVerifyModal() {
     document.getElementById('verifyModal').style.display = 'none';
   }
 
-  function testVerifyModal() {
-    if (currentActiveCertData) {
-      openVerifyModal(currentActiveCertData);
-    } else {
-      alert("សូមជ្រើសរើសវិញ្ញាបនបត្រណាមួយជាមុនសិន!");
-    }
-  }
-
-  // ពិនិត្យ Query Parameter ?cert_id=... នៅពេលស្កេន QR Code
-  async function checkUrlVerification() {
+  function checkUrlCertParam() {
     const params = new URLSearchParams(window.location.search);
     const certId = params.get('cert_id');
     if (!certId) return;
+    const records = getRecords();
+    const match = records.find(r => r.certId === certId);
+    if (match) {
+      openVerifyModal({
+        studentName: match.name,
+        certId: match.certId,
+        examDate: match.certDate || match.lastDate,
+        score: match.certScore ?? match.postTest ?? 0,
+        maxScore: QUESTIONS.length * POINTS_PER_QUESTION
+      });
+    }
+  }
 
-    const records = await pullFromCloud();
-    for (const k in records) {
-      const item = records[k];
-      const testId = item.certId || generateCertId(k, item.lastDate);
-      if (testId.trim().toUpperCase() === certId.trim().toUpperCase()) {
-        openVerifyModal({
-          id: testId,
-          name: item.name,
-          score: item.post || 0,
-          date: item.lastDate || ''
-        });
-        return;
+  function renderAdminControls() {
+    const wrap = document.getElementById('adminControls');
+    const headerRow = document.getElementById('tableHeaderRow');
+    const existingActionTh = document.getElementById('adminActionTh');
+
+    if (isAdminLoggedIn) {
+      wrap.innerHTML = `
+        <span class="admin-indicator">🔓 Admin Active</span>
+        <button type="button" class="btn-action btn-clear-all" onclick="clearAllRecords()">លុបទាំងអស់</button>
+        <button type="button" class="btn-action btn-logout" onclick="logoutAdmin()">ចាកចេញ</button>
+      `;
+      if (!existingActionTh) {
+        const th = document.createElement('th');
+        th.id = 'adminActionTh';
+        th.textContent = 'គ្រប់គ្រង';
+        headerRow.appendChild(th);
+      }
+    } else {
+      wrap.innerHTML = `<button type="button" class="btn-action btn-admin-auth" onclick="loginAdmin()">🔐 Admin Login</button>`;
+      if (existingActionTh) {
+        existingActionTh.remove();
       }
     }
   }
 
-  // ដំណើរការពេលបើកទំព័រដំបូង
-  prepareLogo();
-  renderAdminUI();
-  pullFromCloud().then(() => {
-    renderTable();
-    checkUrlVerification();
-  });
+  function loginAdmin() {
+    const code = prompt('បញ្ចូលលេខកូដ Admin:');
+    if (code === null) return;
+    if (code === ADMIN_PASSCODE) {
+      isAdminLoggedIn = true;
+      renderAdminControls();
+      renderScoreboard();
+    } else {
+      alert('លេខកូដ Admin មិនត្រឹមត្រូវ។');
+    }
+  }
 
-  // Auto-Sync ពី Firebase Cloud រៀងរាល់ 8 វិនាទីម្តង
-  setInterval(() => {
-    pullFromCloud().then(() => renderTable());
-  }, 8000);
+  function logoutAdmin() {
+    isAdminLoggedIn = false;
+    renderAdminControls();
+    renderScoreboard();
+  }
+
+  function deleteRecord(id) {
+    if (!isAdminLoggedIn) return;
+    if (!confirm('តើអ្នកពិតជាចង់លុបទិន្នន័យនិស្សិតនេះមែនទេ?')) return;
+    const updated = getRecords().filter(r => r.id !== id);
+    saveRecords(updated);
+    renderScoreboard();
+  }
+
+  function clearAllRecords() {
+    if (!isAdminLoggedIn) return;
+    if (!confirm('តើអ្នកពិតជាចង់លុបទិន្នន័យទាំងអស់ចេញពីប្រព័ន្ធមែនទេ?')) return;
+    saveRecords([]);
+    renderScoreboard();
+  }
+
+  function manualSyncFromCloud() {
+    renderScoreboard();
+    alert('បានធ្វើបច្ចុប្បន្នភាពបញ្ជីលទ្ធផលរួចរាល់។');
+  }
+
+  function renderScoreboard() {
+    const tbody = document.getElementById('studentTableBody');
+    const records = getRecords();
+    const colSpan = isAdminLoggedIn ? 8 : 7;
+
+    if (!records.length) {
+      tbody.innerHTML = `<tr><td colspan="${colSpan}" class="empty-msg">មិនទាន់មានទិន្នន័យនិស្សិតនៅឡើយទេ។</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = '';
+    records.forEach((r, i) => {
+      const preText = r.preTest !== null && r.preTest !== undefined ? `${r.preTest}` : '-';
+      const postText = r.postTest !== null && r.postTest !== undefined ? `${r.postTest}` : '-';
+
+      let gainHtml = `<span class="gain-neutral">-</span>`;
+      if (r.preTest !== null && r.preTest !== undefined && r.postTest !== null && r.postTest !== undefined) {
+        const diff = r.postTest - r.preTest;
+        if (diff > 0) {
+          gainHtml = `<span class="gain-positive">+${diff}</span>`;
+        } else if (diff < 0) {
+          gainHtml = `<span class="gain-negative">${diff}</span>`;
+        } else {
+          gainHtml = `<span class="gain-neutral">0</span>`;
+        }
+      }
+
+      const eligibleCert = r.postTest !== null && r.postTest !== undefined && r.postTest > PASS_SCORE;
+      const certCellHtml = eligibleCert
+        ? `<button type="button" class="btn-action btn-view-cert" onclick="viewStudentCertificate('${r.id}')">🎓 មើលវិញ្ញាបនបត្រ</button>`
+        : `<span style="color:var(--text-muted); font-size:0.85rem;">មិនទាន់គ្រប់លក្ខខណ្ឌ</span>`;
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${i + 1}</td>
+        <td><strong>${escapeHtml(r.name)}</strong></td>
+        <td>${preText}</td>
+        <td>${postText}</td>
+        <td>${gainHtml}</td>
+        <td>${escapeHtml(r.lastDate || '-')}</td>
+        <td>${certCellHtml}</td>
+      `;
+
+      if (isAdminLoggedIn) {
+        const tdDel = document.createElement('td');
+        tdDel.innerHTML = `<button type="button" class="btn-delete-row" onclick="deleteRecord('${r.id}')">លុប</button>`;
+        tr.appendChild(tdDel);
+      }
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  function exportToCSV() {
+    const records = getRecords();
+    if (!records.length) {
+      alert('គ្មានទិន្នន័យសម្រាប់ទាញយកទេ។');
+      return;
+    }
+    const headers = ['No', 'Student Name', 'Pre-test (30)', 'Post-test (30)', 'Gain', 'Last Date', 'Certificate ID'];
+    const rows = records.map((r, idx) => {
+      const gain = (r.preTest != null && r.postTest != null) ? (r.postTest - r.preTest) : '';
+      return [
+        idx + 1,
+        `"${(r.name || '').replace(/"/g, '""')}"`,
+        r.preTest ?? '',
+        r.postTest ?? '',
+        gain,
+        r.lastDate || '',
+        r.certId || ''
+      ].join(',');
+    });
+    const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'plant_pathology_scoreboard.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
 </script>
-
 </body>
 </html>
