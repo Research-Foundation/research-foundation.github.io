@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797957942639,
+  "updatedAt": 1797958004608,
   "hero": {
     "badge": "Open Access • Zero-APC • CC BY 4.0",
     "meta": "Publisher: Research Foundation Cambodia • Frequency: Biannual",
@@ -12,6 +12,16 @@
     "statLangs": "English"
   },
   "issues": [
+    {
+      "id": "v1-i2-2026",
+      "volume": "1",
+      "issue": "2",
+      "year": "2026",
+      "isCurrent": true,
+      "shortLabel": "Vol. 1, No. 2 (2026)",
+      "title": "Volume 1, Issue 2 (2026)",
+      "meta": "Published: 2026 • Open Access"
+    },
     {
       "id": "v1-i1",
       "isCurrent": false,
