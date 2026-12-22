@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797958115179,
+  "updatedAt": 1797958135716,
   "hero": {
     "badge": "Open Access • Zero-APC • CC BY 4.0",
     "meta": "Publisher: Research Foundation Cambodia • Frequency: Biannual",
@@ -8,16 +8,19 @@
     "subtitleEn": "A free, open-access scientific journal publishing peer-reviewed research in agriculture, food science, biotechnology, microbiology, environmental science, and biostatistics.",
     "statFee": "$0 (Free Open Access)",
     "statReview": "Peer-Reviewed",
-    "statVolume": "Vol. 2, No. 1 (2027)",
+    "statVolume": "Vol. 1, No. 1 (2026)",
     "statLangs": "English"
   },
   "issues": [
     {
       "id": "v1-i1",
-      "isCurrent": false,
+      "isCurrent": true,
       "shortLabel": "Vol. 1, No. 1 (2026)",
       "title": "Volume 1, Issue 1 (2026)",
-      "meta": "Published: December 2026 • Open Access"
+      "meta": "Published: December 2026 • Open Access",
+      "volume": "1",
+      "issue": "1",
+      "year": "2026"
     }
   ],
   "articles": [
