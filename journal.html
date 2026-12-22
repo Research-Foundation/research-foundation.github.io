@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>Journal of Research Foundation | ទស្សនាវដ្ដីមូលដ្ឋានស្រាវជ្រាវ</title>
 
     <!-- SEO & OpenGraph Meta Tags (Do NOT put citation_title/citation_pdf_url on this TOC page) -->
@@ -85,6 +88,10 @@
         details > summary { list-style: none; }
         details > summary::-webkit-details-marker { display: none; }
         details[open] .chevron-icon { transform: rotate(180deg); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
     </style>
 </head>
 
@@ -95,29 +102,69 @@
 <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[850px] h-[500px] bg-purple-600/10 rounded-full blur-[160px] pointer-events-none -z-10"></div>
 <div class="fixed bottom-1/4 right-0 w-[500px] h-[500px] bg-emerald-500/5 rounded-full blur-[180px] pointer-events-none -z-10"></div>
 
+<!-- SECRET ADMIN TOP BAR -->
+<div id="adminTopBar" class="hidden bg-slate-900 border-b border-amber-500/40 text-slate-300 px-4 py-2 text-xs flex-wrap items-center justify-between gap-3 sticky top-0 z-50 backdrop-blur-md transition-all">
+    <div class="flex items-center gap-2 flex-wrap">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 font-semibold">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span>Journal Admin Mode (អិន សុខរ៉ា)</span>
+        </div>
+        <span id="ghSyncBadge" onclick="openGitHubModal()" class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 font-medium text-[11px]" title="ចុចដើម្បីភ្ជាប់ GitHub Auto-Sync">
+            <i data-lucide="cloud-off" class="w-3 h-3"></i> មិនទាន់ភ្ជាប់ GitHub Sync
+        </span>
+        <span id="adminStatusText" class="hidden xl:inline text-slate-400">របៀបកែសម្រួលកំពុងបើក។</span>
+    </div>
+
+    <div class="flex items-center gap-2 flex-wrap">
+        <button id="toggleEditBtn" onclick="toggleEditMode()" class="px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500 hover:text-navy-950 border border-amber-500/40 text-amber-300 font-medium text-xs transition-all flex items-center gap-1.5 active:scale-95">
+            <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+            <span id="toggleEditText">បិទរបៀបកែសម្រួល</span>
+        </button>
+        <button onclick="forcePullFromCloud()" class="px-2.5 py-1 rounded-lg bg-emerald-950/60 hover:bg-emerald-600 hover:text-white border border-emerald-500/30 text-emerald-300 text-xs transition-all flex items-center gap-1" title="ទាញទិន្នន័យថ្មីបំផុតពី GitHub">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span class="hidden md:inline">Sync Now</span>
+        </button>
+        <button onclick="openGitHubModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-sky-600 hover:text-white text-slate-300 text-xs transition-all flex items-center gap-1" title="កំណត់ GitHub Auto-Sync">
+            <i data-lucide="github" class="w-3.5 h-3.5"></i>
+            <span class="hidden md:inline">GitHub Sync</span>
+        </button>
+        <button onclick="exportJournalJson()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition-all flex items-center gap-1" title="ទាញយក journal-data.json">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export JSON
+        </button>
+        <button onclick="resetJournalData()" class="px-2.5 py-1 rounded-lg bg-rose-950/40 hover:bg-rose-900 border border-rose-500/30 text-rose-300 text-xs transition-all flex items-center gap-1" title="កំណត់ទិន្នន័យដើមឡើងវិញ">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+        </button>
+        <button onclick="adminLogout()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-600 hover:text-white text-slate-300 text-xs transition-all flex items-center gap-1" title="ចាកចេញ">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i> ចាកចេញ
+        </button>
+    </div>
+</div>
+
 <!-- Toast Notification -->
 <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 border border-emerald-500/40 text-emerald-300 px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium">
     <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i>
-    <span id="toast-message">Copied to clipboard!</span>
+    <span id="toast-message">បានរក្សាទុកដោយជោគជ័យ!</span>
 </div>
 
 <!-- HEADER -->
 <header class="sticky top-0 z-40 glassmorphism">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-20 gap-3">
-            <!-- Brand -->
-            <a href="index.html" class="flex items-center gap-3 group shrink-0">
-                <img src="logo.png" alt="Journal of Research Foundation Logo" class="w-11 h-11 object-contain rounded-xl shadow-md shadow-purple-500/10" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0f172a/a855f7?text=JRF';">
-                <div class="leading-tight">
-                    <span class="text-base sm:text-lg font-bold text-white tracking-tight flex items-center gap-1.5 whitespace-nowrap">
-                        <span data-i18n="jrnBrand">ទស្សនាវដ្ដីមូលដ្ឋានស្រាវជ្រាវ</span>
-                        <span class="text-[10px] uppercase font-en tracking-wider bg-purple-500/15 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded-full font-semibold">JRF</span>
-                    </span>
-                    <span class="block text-[11px] uppercase tracking-wider text-amber-400 font-semibold font-en whitespace-nowrap">
-                        Journal of Research Foundation • Open Access
-                    </span>
-                </div>
-            </a>
+            <!-- Brand (Double-click opens Admin Login) -->
+            <div class="flex items-center gap-3 group shrink-0 select-none">
+                <a href="index.html" ondblclick="event.preventDefault(); openLoginModal();" title="Double-click for Admin Login" class="flex items-center gap-3">
+                    <img src="logo.png" alt="Journal of Research Foundation Logo" class="w-11 h-11 object-contain rounded-xl shadow-md shadow-purple-500/10" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0f172a/a855f7?text=JRF';">
+                    <div class="leading-tight">
+                        <span class="text-base sm:text-lg font-bold text-white tracking-tight flex items-center gap-1.5 whitespace-nowrap">
+                            <span data-i18n="jrnBrand">ទស្សនាវដ្ដីមូលដ្ឋានស្រាវជ្រាវ</span>
+                            <span class="text-[10px] uppercase font-en tracking-wider bg-purple-500/15 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded-full font-semibold">JRF</span>
+                        </span>
+                        <span id="headerSubtitleText" class="block text-[11px] uppercase tracking-wider text-amber-400 font-semibold font-en whitespace-nowrap">
+                            Journal of Research Foundation • Open Access
+                        </span>
+                    </div>
+                </a>
+            </div>
 
             <!-- Desktop Nav -->
             <nav class="hidden lg:flex items-center gap-1 p-1.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm font-medium text-slate-300">
@@ -169,22 +216,26 @@
 <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
 
     <!-- JOURNAL HERO BANNER -->
-    <section class="p-8 sm:p-10 rounded-3xl border border-purple-500/30 bg-gradient-to-br from-slate-900 via-navy-900 to-purple-950/35 card-glass space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-xs font-mono font-semibold">
+    <section class="p-8 sm:p-10 rounded-3xl border border-purple-500/30 bg-gradient-to-br from-slate-900 via-navy-900 to-purple-950/35 card-glass space-y-6 relative">
+        <button onclick="openEditHeroModal()" class="edit-only hidden absolute top-5 right-5 px-3 py-1.5 rounded-xl bg-purple-500/20 border border-purple-500/40 text-purple-300 hover:bg-purple-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1.5 shadow transition-all">
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i> កែសម្រួលព័ត៌មានទស្សនាវដ្ដី
+        </button>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pr-0 sm:pr-44">
+            <span id="heroBadge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-xs font-mono font-semibold">
                 <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                Open Access • Zero-APC • CC BY 4.0
+                <span>Open Access • Zero-APC • CC BY 4.0</span>
             </span>
-            <span class="text-xs font-mono text-slate-400">
+            <span id="heroMeta" class="text-xs font-mono text-slate-400">
                 Publisher: Research Foundation Cambodia • Frequency: Biannual
             </span>
         </div>
 
         <div class="space-y-3 max-w-4xl">
-            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight font-en leading-tight">
+            <h1 id="heroTitle" class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight font-en leading-tight">
                 Journal of Research Foundation
             </h1>
-            <p data-i18n="heroSubtitle" class="text-slate-300 text-sm sm:text-base leading-relaxed font-light">
+            <p id="heroSubtitle" class="text-slate-300 text-sm sm:text-base leading-relaxed font-light">
                 ទស្សនាវដ្ដីវិទ្យាសាស្ត្របើកចំហឥតគិតថ្លៃ ផ្សព្វផ្សាយលទ្ធផលស្រាវជ្រាវផ្នែក កសិកម្ម វិទ្យាសាស្ត្រចំណីអាហារ ជីវបច្ចេកវិទ្យា មីក្រូជីវសាស្ត្រ បរិស្ថាន និងជីវស្ថិតិ។
             </p>
         </div>
@@ -192,19 +243,19 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs">
             <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800">
                 <div class="text-slate-400 font-mono">Publication Fee</div>
-                <div class="text-emerald-400 font-bold text-sm mt-0.5">$0 (Free Open Access)</div>
+                <div id="statFee" class="text-emerald-400 font-bold text-sm mt-0.5">$0 (Free Open Access)</div>
             </div>
             <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800">
                 <div class="text-slate-400 font-mono">Review Process</div>
-                <div class="text-white font-bold text-sm mt-0.5">Peer-Reviewed</div>
+                <div id="statReview" class="text-white font-bold text-sm mt-0.5">Peer-Reviewed</div>
             </div>
             <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800">
                 <div class="text-slate-400 font-mono">Current Volume</div>
-                <div class="text-purple-300 font-bold text-sm mt-0.5">Vol. 1, No. 1 (2026)</div>
+                <div id="statVolume" class="text-purple-300 font-bold text-sm mt-0.5">Vol. 1, No. 1 (2026)</div>
             </div>
             <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800">
                 <div class="text-slate-400 font-mono">Languages</div>
-                <div class="text-amber-300 font-bold text-sm mt-0.5">English &amp; Khmer</div>
+                <div id="statLangs" class="text-amber-300 font-bold text-sm mt-0.5">English &amp; Khmer</div>
             </div>
         </div>
     </section>
@@ -222,14 +273,23 @@
                 </h2>
             </div>
 
-            <!-- Live Search -->
-            <div class="relative w-full md:w-80">
-                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                <input id="articleSearchInput" type="text" oninput="filterArticles()" placeholder="Search title, author, DOI..." class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-purple-500">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <button onclick="openNewIssueModal()" class="edit-only hidden px-3.5 py-2.5 rounded-xl bg-amber-500/20 border border-amber-500/50 text-amber-300 hover:bg-amber-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1.5 transition-all shadow">
+                    <i data-lucide="folder-plus" class="w-4 h-4"></i> បង្កើត Volume / Issue ថ្មី
+                </button>
+                <button onclick="openNewArticleModal()" class="edit-only hidden px-3.5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-lg shadow-purple-950/50">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i> បន្ថែមអត្ថបទថ្មី (Add Article)
+                </button>
+
+                <!-- Live Search -->
+                <div class="relative w-full sm:w-72">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="articleSearchInput" type="text" oninput="filterArticles()" placeholder="Search title, author, DOI..." class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-purple-500">
+                </div>
             </div>
         </div>
 
-        <!-- Volume / Issue Filter Buttons (Add a new button whenever you launch a new Issue) -->
+        <!-- Volume / Issue Filter Buttons -->
         <div class="flex flex-wrap items-center gap-2" id="archiveFilterBar">
             <button type="button" onclick="selectIssue('all', this)" class="archive-btn active px-4 py-2 rounded-xl border border-slate-700 bg-slate-900/80 text-xs font-semibold text-slate-300 transition-all">
                 All Issues
@@ -237,117 +297,99 @@
             <button type="button" onclick="selectIssue('v1-i1', this)" class="archive-btn px-4 py-2 rounded-xl border border-slate-700 bg-slate-900/80 text-xs font-semibold text-slate-300 transition-all">
                 Vol. 1, No. 1 (2026) — Current Issue
             </button>
-            <!-- Example for future issues:
-            <button type="button" onclick="selectIssue('v1-i2', this)" class="archive-btn px-4 py-2 rounded-xl border border-slate-700 bg-slate-900/80 text-xs font-semibold text-slate-300 transition-all">
-                Vol. 1, No. 2 (2026)
-            </button>
-            -->
         </div>
     </section>
 
-    <!-- CURRENT ISSUE & ARCHIVE ARTICLES LIST -->
-    <!-- Every article is written as static HTML so Google Scholar crawls all links directly -->
+    <!-- CURRENT ISSUE & ARCHIVE ARTICLES LIST (Static HTML preserved for SEO crawlers; dynamically updated via JS) -->
     <section id="current-issue" class="space-y-10 scroll-mt-24">
-
-        <!-- ==================== ISSUE BLOCK: VOL. 1, NO. 1 (2026) ==================== -->
-        <div class="issue-block space-y-5" data-issue-id="v1-i1">
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-purple-500/30">
-                <div>
-                    <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300 text-[11px] font-mono font-semibold">
-                        Current Issue
-                    </span>
-                    <h3 class="text-xl sm:text-2xl font-bold text-white font-en mt-1.5">
-                        Volume 1, Issue 1 (2026)
-                    </h3>
-                </div>
-                <span class="text-xs font-mono text-slate-400">Published: December 2026 • Open Access</span>
-            </div>
-
-            <!-- ARTICLE 1 CARD -->
-            <article class="article-card p-6 sm:p-7 rounded-3xl card-glass space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">
-                            Research Article
+        <div id="issuesContainer" class="space-y-10">
+            <!-- ==================== ISSUE BLOCK: VOL. 1, NO. 1 (2026) ==================== -->
+            <div class="issue-block space-y-5" data-issue-id="v1-i1">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-purple-500/30">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300 text-[11px] font-mono font-semibold">
+                            Current Issue
                         </span>
-                        <span class="text-slate-400">Vol. 1, No. 1, pp. 1–12</span>
-                        <span class="text-slate-500">•</span>
-                        <span class="text-slate-400">Published: 2026-12-22</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white font-en mt-1.5">
+                            Volume 1, Issue 1 (2026)
+                        </h3>
                     </div>
-                    <span class="text-purple-300 font-semibold">Article ID: jrf-2026-001</span>
+                    <span class="text-xs font-mono text-slate-400">Published: December 2026 • Open Access</span>
                 </div>
 
-                <!-- Title (Direct static link to full article HTML page) -->
-                <h4 class="text-lg sm:text-xl font-bold text-white hover:text-purple-300 transition-colors font-en leading-snug">
-                    <a href="articles/jrf-2026-001.html">
-                        Example Title: Physicochemical and Microbiological Quality Assessment of Regional Water Resources in Kratie Province, Cambodia
-                    </a>
-                </h4>
+                <!-- ARTICLE 1 CARD -->
+                <article class="article-card p-6 sm:p-7 rounded-3xl card-glass space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">
+                                Research Article
+                            </span>
+                            <span class="text-slate-400">Vol. 1, No. 1, pp. 1–12</span>
+                            <span class="text-slate-500">•</span>
+                            <span class="text-slate-400">Published: 2026-12-22</span>
+                        </div>
+                        <span class="text-purple-300 font-semibold">Article ID: jrf-2026-001</span>
+                    </div>
 
-                <!-- Authors with Green ORCID Badges -->
-                <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-300 font-en">
-                    <span class="inline-flex items-center gap-1.5">
-                        <strong class="text-white font-medium">In Sokra</strong>
-                        <a href="https://orcid.org/0009-0002-8842-8070" target="_blank" rel="noopener" title="ORCID: 0009-0002-8842-8070" class="inline-flex items-center hover:scale-110 transition-transform">
-                            <svg class="w-4 h-4" viewBox="0 0 256 256" aria-label="ORCID iD"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#FFF" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM78.6 56.8c-5.7 0-10.3 4.6-10.3 10.3s4.6 10.3 10.3 10.3 10.3-4.6 10.3-10.3-4.6-10.3-10.3-10.3z"/></svg>
+                    <h4 class="text-lg sm:text-xl font-bold text-white hover:text-purple-300 transition-colors font-en leading-snug">
+                        <a href="articles/jrf-2026-001.html">
+                            Example Title: Physicochemical and Microbiological Quality Assessment of Regional Water Resources in Kratie Province, Cambodia
                         </a>
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <span>Srun Somaly</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <span>Horn Sarun</span>
-                    </span>
-                </div>
+                    </h4>
 
-                <!-- DOI Badge -->
-                <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
-                    <span class="text-slate-400">DOI:</span>
-                    <a href="https://doi.org/10.21203/rs.3.rs-12143318/v1" target="_blank" rel="noopener" class="text-emerald-400 hover:underline break-all">
-                        https://doi.org/10.21203/rs.3.rs-12143318/v1
-                    </a>
-                </div>
-
-                <!-- Expandable Abstract (HTML native <details>, fully readable by crawlers) -->
-                <details class="rounded-2xl bg-slate-950/70 border border-slate-800 px-4 py-3 text-xs sm:text-sm">
-                    <summary class="cursor-pointer font-semibold text-purple-300 flex items-center justify-between select-none">
-                        <span class="flex items-center gap-2">
-                            <i data-lucide="align-left" class="w-4 h-4"></i>
-                            <span>Abstract</span>
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-300 font-en">
+                        <span class="inline-flex items-center gap-1.5">
+                            <strong class="text-white font-medium">In Sokra</strong>
+                            <a href="https://orcid.org/0009-0002-8842-8070" target="_blank" rel="noopener" title="ORCID: 0009-0002-8842-8070" class="inline-flex items-center hover:scale-110 transition-transform">
+                                <svg class="w-4 h-4" viewBox="0 0 256 256" aria-label="ORCID iD"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#FFF" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM78.6 56.8c-5.7 0-10.3 4.6-10.3 10.3s4.6 10.3 10.3 10.3 10.3-4.6 10.3-10.3-4.6-10.3-10.3-10.3z"/></svg>
+                            </a>
                         </span>
-                        <i data-lucide="chevron-down" class="w-4 h-4 chevron-icon transition-transform"></i>
-                    </summary>
-                    <p class="mt-3 pt-3 border-t border-slate-800 text-slate-300 leading-relaxed font-en font-light">
-                        Replace this sample text with your article's actual abstract. Provide a concise summary of the background, experimental methodology, principal quantitative findings, and practical conclusions of the study (typically 150–250 words).
-                    </p>
-                </details>
-
-                <!-- Citation Box -->
-                <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="text-xs text-slate-400 font-en leading-relaxed">
-                        <span class="text-slate-300 font-semibold font-mono uppercase text-[11px] mr-1">Cite (APA 7th):</span>
-                        <span id="cite-jrf-2026-001">In, S., Srun, S., &amp; Horn, S. (2026). Example Title: Physicochemical and Microbiological Quality Assessment of Regional Water Resources in Kratie Province, Cambodia. Journal of Research Foundation, 1(1), 1–12. https://doi.org/10.21203/rs.3.rs-12143318/v1</span>
+                        <span class="inline-flex items-center gap-1.5"><span>Srun Somaly</span></span>
+                        <span class="inline-flex items-center gap-1.5"><span>Horn Sarun</span></span>
                     </div>
-                    <button type="button" onclick="copyCitation('cite-jrf-2026-001')" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-purple-600 text-slate-200 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-all">
-                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
-                    </button>
-                </div>
 
-                <!-- Action Buttons (Static <a> links for Google Scholar) -->
-                <div class="pt-2 flex flex-wrap items-center gap-3">
-                    <a href="articles/jrf-2026-001.html" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center gap-2 transition-all shadow-md shadow-purple-950/50">
-                        <i data-lucide="book-open" class="w-4 h-4"></i>
-                        <span>Full Article (HTML)</span>
-                    </a>
-                    <a href="articles/jrf-2026-001.pdf" target="_blank" class="px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 border border-emerald-500/40 text-emerald-300 hover:text-white text-xs font-semibold flex items-center gap-2 transition-all">
-                        <i data-lucide="file-down" class="w-4 h-4"></i>
-                        <span>Download PDF</span>
-                    </a>
-                </div>
-            </article>
+                    <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                        <span class="text-slate-400">DOI:</span>
+                        <a href="https://doi.org/10.21203/rs.3.rs-12143318/v1" target="_blank" rel="noopener" class="text-emerald-400 hover:underline break-all">
+                            https://doi.org/10.21203/rs.3.rs-12143318/v1
+                        </a>
+                    </div>
 
-            <!-- DUPLICATE THE <article class="article-card ..."> BLOCK ABOVE FOR ARTICLE 2 (jrf-2026-002) -->
+                    <details class="rounded-2xl bg-slate-950/70 border border-slate-800 px-4 py-3 text-xs sm:text-sm">
+                        <summary class="cursor-pointer font-semibold text-purple-300 flex items-center justify-between select-none">
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="align-left" class="w-4 h-4"></i>
+                                <span>Abstract</span>
+                            </span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 chevron-icon transition-transform"></i>
+                        </summary>
+                        <p class="mt-3 pt-3 border-t border-slate-800 text-slate-300 leading-relaxed font-en font-light">
+                            Replace this sample text with your article's actual abstract. Provide a concise summary of the background, experimental methodology, principal quantitative findings, and practical conclusions of the study (typically 150–250 words).
+                        </p>
+                    </details>
 
+                    <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="text-xs text-slate-400 font-en leading-relaxed">
+                            <span class="text-slate-300 font-semibold font-mono uppercase text-[11px] mr-1">Cite (APA 7th):</span>
+                            <span id="cite-jrf-2026-001">In, S., Srun, S., &amp; Horn, S. (2026). Example Title: Physicochemical and Microbiological Quality Assessment of Regional Water Resources in Kratie Province, Cambodia. Journal of Research Foundation, 1(1), 1–12. https://doi.org/10.21203/rs.3.rs-12143318/v1</span>
+                        </div>
+                        <button type="button" onclick="copyCitation('cite-jrf-2026-001')" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-purple-600 text-slate-200 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-all">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+                        </button>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap items-center gap-3">
+                        <a href="articles/jrf-2026-001.html" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center gap-2 transition-all shadow-md shadow-purple-950/50">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                            <span>Full Article (HTML)</span>
+                        </a>
+                        <a href="articles/jrf-2026-001.pdf" target="_blank" class="px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 border border-emerald-500/40 text-emerald-300 hover:text-white text-xs font-semibold flex items-center gap-2 transition-all">
+                            <i data-lucide="file-down" class="w-4 h-4"></i>
+                            <span>Download PDF</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
         </div>
 
         <!-- Empty search notice -->
@@ -358,75 +400,70 @@
 
     <!-- EDITORIAL BOARD & AIMS/SCOPE -->
     <section id="editorial" class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 border-t border-slate-800/80 scroll-mt-24">
-        <div class="lg:col-span-6 p-7 rounded-3xl card-glass space-y-4">
+        <div class="lg:col-span-6 p-7 rounded-3xl card-glass space-y-4 relative">
+            <button onclick="openEditScopeModal()" class="edit-only hidden absolute top-5 right-5 px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1 transition-all">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i> កែសម្រួល
+            </button>
+
             <div class="text-cyan-400 text-xs uppercase font-bold tracking-widest flex items-center gap-2">
                 <i data-lucide="compass" class="w-4 h-4"></i>
                 <span>Aims &amp; Scope</span>
             </div>
-            <h3 class="text-xl font-bold text-white font-en">Journal Scope &amp; Open Access Policy</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
+            <h3 id="scopeTitle" class="text-xl font-bold text-white font-en">Journal Scope &amp; Open Access Policy</h3>
+            <p id="scopeIntro" class="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
                 The <strong class="text-white">Journal of Research Foundation (JRF)</strong> publishes original research articles, short communications, and systematic reviews covering:
             </p>
-            <ul class="space-y-2 text-xs sm:text-sm text-slate-300 pl-4 border-l-2 border-cyan-500/40">
+            <ul id="scopeList" class="space-y-2 text-xs sm:text-sm text-slate-300 pl-4 border-l-2 border-cyan-500/40">
                 <li>• Agricultural Sciences, Plant Pathology &amp; Postharvest Technology</li>
                 <li>• Food Engineering, Fermentation &amp; Food Safety</li>
                 <li>• Biotechnology, Applied Microbiology &amp; Environmental Water Quality</li>
                 <li>• Biostatistics, Experimental Design &amp; Scientific Computing</li>
             </ul>
-            <p class="text-xs text-slate-400 pt-2">
+            <p id="scopeLicense" class="text-xs text-slate-400 pt-2">
                 All published articles are distributed under the <strong class="text-emerald-400">Creative Commons Attribution 4.0 International License (CC BY 4.0)</strong> with zero Article Processing Charges ($0 APC).
             </p>
         </div>
 
-        <div class="lg:col-span-6 p-7 rounded-3xl card-glass space-y-4">
+        <div class="lg:col-span-6 p-7 rounded-3xl card-glass space-y-4 relative">
+            <button onclick="openNewEditorModal()" class="edit-only hidden absolute top-5 right-5 px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-500/40 text-purple-300 hover:bg-purple-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1 transition-all">
+                <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> បន្ថែមសមាជិក
+            </button>
+
             <div class="text-purple-400 text-xs uppercase font-bold tracking-widest flex items-center gap-2">
                 <i data-lucide="users" class="w-4 h-4"></i>
                 <span>Editorial Board</span>
             </div>
             <h3 class="text-xl font-bold text-white font-en">Editorial Leadership</h3>
-            <div class="space-y-3 text-xs sm:text-sm">
-                <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 flex items-start justify-between gap-3">
-                    <div>
-                        <div class="text-purple-300 text-[11px] font-mono uppercase">Editor-in-Chief</div>
-                        <div class="font-bold text-white mt-0.5 flex items-center gap-1.5">
-                            <span>In Sokra, M.Sc.</span>
-                            <a href="https://orcid.org/0009-0002-8842-8070" target="_blank" rel="noopener" title="ORCID">
-                                <svg class="w-4 h-4" viewBox="0 0 256 256"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#FFF" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM78.6 56.8c-5.7 0-10.3 4.6-10.3 10.3s4.6 10.3 10.3 10.3 10.3-4.6 10.3-10.3-4.6-10.3-10.3-10.3z"/></svg>
-                            </a>
-                        </div>
-                        <div class="text-slate-400 text-xs mt-0.5">Department of Food Engineering, Faculty of Agro-Industry, University of Kratie, Cambodia</div>
-                    </div>
-                </div>
-                <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800">
-                    <div class="text-emerald-300 text-[11px] font-mono uppercase">Associate Editors &amp; Reviewers</div>
-                    <div class="text-slate-300 text-xs mt-1 leading-relaxed">
-                        Open call for academic reviewers in Plant Pathology, Food Science, Microbiology, and Biostatistics. Contact the editorial office to join.
-                    </div>
-                </div>
+            <div id="editorialList" class="space-y-3 text-xs sm:text-sm">
+                <!-- Populated dynamically -->
             </div>
         </div>
     </section>
 
     <!-- SUBMIT MANUSCRIPT SECTION -->
-    <section id="submit" class="p-8 sm:p-10 rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-navy-900 to-emerald-950/30 card-glass flex flex-col md:flex-row items-center justify-between gap-6 scroll-mt-24">
+    <section id="submit" class="p-8 sm:p-10 rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-navy-900 to-emerald-950/30 card-glass flex flex-col md:flex-row items-center justify-between gap-6 scroll-mt-24 relative">
+        <button onclick="openEditSubmitModal()" class="edit-only hidden absolute top-5 right-5 px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1 transition-all">
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i> កែសម្រួល
+        </button>
+
         <div class="space-y-2 max-w-2xl">
             <div class="text-emerald-400 text-xs uppercase font-bold tracking-widest flex items-center gap-2">
                 <i data-lucide="send" class="w-4 h-4"></i>
                 <span data-i18n="submitEyebrow">AUTHOR GUIDELINES &amp; SUBMISSION</span>
             </div>
-            <h3 data-i18n="submitHeading" class="text-2xl font-bold text-white">ដាក់ស្នើអត្ថបទស្រាវជ្រាវសម្រាប់បោះពុម្ព (Submit Manuscript)</h3>
-            <p data-i18n="submitDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
+            <h3 id="submitHeading" class="text-2xl font-bold text-white">ដាក់ស្នើអត្ថបទស្រាវជ្រាវសម្រាប់បោះពុម្ព (Submit Manuscript)</h3>
+            <p id="submitDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
                 ផ្ញើអត្ថបទស្រាវជ្រាវជាឯកសារ Word (.docx) តាមទម្រង់ IMRAD រួមជាមួយឈ្មោះអ្នកនិពន្ធ និងលេខ ORCID មកកាន់អ៊ីមែលផ្លូវការរបស់គណៈនិពន្ធ ដោយឥតគិតថ្លៃសេវាបោះពុម្ព ($0 APC)។
             </p>
         </div>
         <div class="flex flex-wrap items-center gap-3 shrink-0">
-            <a href="mailto:contact@researchfoundation.top?subject=Manuscript%20Submission%20-%20Journal%20of%20Research%20Foundation" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all shadow-lg shadow-emerald-950/50">
+            <a id="submitEmailBtn" href="mailto:contact@researchfoundation.top?subject=Manuscript%20Submission%20-%20Journal%20of%20Research%20Foundation" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all shadow-lg shadow-emerald-950/50">
                 <i data-lucide="mail" class="w-4 h-4"></i>
-                <span>contact@researchfoundation.top</span>
+                <span id="submitEmailText">contact@researchfoundation.top</span>
             </a>
-            <a href="https://t.me/Sokra25" target="_blank" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-sky-500/40 text-sky-300 font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all">
+            <a id="submitTgBtn" href="https://t.me/Sokra25" target="_blank" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-sky-500/40 text-sky-300 font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all">
                 <i data-lucide="send" class="w-4 h-4"></i>
-                <span>Editorial Desk (@Sokra25)</span>
+                <span id="submitTgText">Editorial Desk (@Sokra25)</span>
             </a>
         </div>
     </section>
@@ -453,9 +490,118 @@
     </div>
 </footer>
 
+<!-- SECRET ADMIN LOGIN MODAL -->
+<div id="loginModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-navy-900 border border-slate-700 w-full max-w-sm rounded-3xl p-6 space-y-4 card-glass shadow-2xl">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="lock" class="w-5 h-5 text-emerald-400"></i> ផ្ទាំងចូលគ្រប់គ្រង (Admin Login)
+            </h3>
+            <button onclick="closeLoginModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <div class="space-y-3">
+            <p class="text-xs text-slate-300">សូមបញ្ចូលលេខកូដសម្ងាត់ Admin ឬ GitHub Token (PAT) របស់អ្នក៖</p>
+            <div>
+                <input id="adminPasswordInput" type="password" placeholder="បញ្ចូលលេខកូដសម្ងាត់ ឬ ghp_..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500" onkeydown="if(event.key === 'Enter') checkAdminLogin()">
+            </div>
+            <p id="loginErrorMsg" class="text-xs text-rose-400 hidden flex items-center gap-1">
+                <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> លេខកូដមិនត្រឹមត្រូវទេ!
+            </p>
+            <div class="pt-1 flex items-center justify-between text-[11px] text-slate-400">
+                <span>ភ្លេចលេខកូដ?</span>
+                <button type="button" onclick="hardResetAdminCredentials()" class="text-amber-400 hover:underline">
+                    Reset Password
+                </button>
+            </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+            <button onclick="closeLoginModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium">បោះបង់</button>
+            <button onclick="checkAdminLogin()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md">
+                <i data-lucide="log-in" class="w-4 h-4"></i> ផ្ទៀងផ្ទាត់
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- GITHUB AUTO-SYNC SETTINGS MODAL -->
+<div id="githubModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-navy-900 border border-slate-700 w-full max-w-sm rounded-3xl p-6 space-y-4 card-glass shadow-2xl">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="github" class="w-5 h-5 text-sky-400"></i> កំណត់ GitHub Cloud Sync
+            </h3>
+            <button onclick="closeGitHubModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <div class="space-y-3 text-xs">
+            <div class="p-3 rounded-xl bg-sky-950/40 border border-sky-500/30 text-sky-200 leading-relaxed">
+                រាល់ការកែសម្រួលលើទំព័រ Journal នឹងត្រូវរក្សាទុកទៅឯកសារ <code>journal-data.json</code> ក្នុង GitHub ដោយស្វ័យប្រវត្តិ។
+            </div>
+            <div>
+                <label class="block text-slate-400 mb-1">GitHub Owner</label>
+                <input id="ghOwnerInput" type="text" value="Research-Foundation" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+            </div>
+            <div>
+                <label class="block text-slate-400 mb-1">Repository Name</label>
+                <input id="ghRepoInput" type="text" value="research-foundation.github.io" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+            </div>
+            <div>
+                <label class="block text-slate-400 mb-1">Branch</label>
+                <input id="ghBranchInput" type="text" value="main" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+            </div>
+            <div>
+                <label class="block text-slate-400 mb-1">Personal Access Token (PAT)</label>
+                <input id="ghTokenInput" type="password" placeholder="ghp_... ឬ github_pat_..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+            </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+            <button onclick="closeGitHubModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs">បោះបង់</button>
+            <button onclick="saveGitHubConfig()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold flex items-center gap-1">
+                <i data-lucide="save" class="w-4 h-4"></i> រក្សាទុក &amp; Sync ឥឡូវនេះ
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- UNIVERSAL EDIT MODAL -->
+<div id="editModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-navy-900 border border-slate-700 w-full max-w-2xl rounded-3xl p-6 sm:p-8 space-y-5 max-h-[90vh] overflow-y-auto card-glass shadow-2xl">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 id="modalTitle" class="text-lg font-bold text-white flex items-center gap-2">
+                <i data-lucide="edit" class="w-5 h-5 text-amber-400"></i> កែសម្រួលទិន្នន័យ
+            </h3>
+            <button onclick="closeModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="modalBody" class="space-y-4 text-xs sm:text-sm"></div>
+
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">
+                បោះបង់
+            </button>
+            <button id="modalSaveBtn" onclick="saveModalChanges()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg shadow-emerald-950/60">
+                <i data-lucide="save" class="w-4 h-4"></i> រក្សាទុក &amp; Sync គ្រប់ឧបករណ៍
+            </button>
+        </div>
+    </div>
+</div>
+
 <script>
+    const PRIMARY_PASS_HASH = "8295b9a8cfd6f85ff53a3fc263cebe0ea238e8cb4fa99723ec0832442cf82dbf"; // Sokra@2026
+    const BACKUP_PASS_HASH = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9"; // admin123
+
     let currentLang = localStorage.getItem('RF_LANG') || 'km';
     let selectedIssueId = 'all';
+    let isAdminLoggedIn = false;
+    let isEditMode = false;
+    let currentModalAction = null;
+
+    const ORCID_SVG = `<svg class="w-4 h-4" viewBox="0 0 256 256" aria-label="ORCID iD"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#FFF" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM78.6 56.8c-5.7 0-10.3 4.6-10.3 10.3s4.6 10.3 10.3 10.3 10.3-4.6 10.3-10.3-4.6-10.3-10.3-10.3z"/></svg>`;
 
     const I18N = {
         km: {
@@ -465,12 +611,9 @@
             navArchives: "បណ្ណសារ",
             navEditorial: "គណៈនិពន្ធ",
             navSubmit: "ដាក់ស្នើអត្ថបទ",
-            heroSubtitle: "ទស្សនាវដ្ដីវិទ្យាសាស្ត្របើកចំហឥតគិតថ្លៃ ផ្សព្វផ្សាយលទ្ធផលស្រាវជ្រាវផ្នែក កសិកម្ម វិទ្យាសាស្ត្រចំណីអាហារ ជីវបច្ចេកវិទ្យា មីក្រូជីវសាស្ត្រ បរិស្ថាន និងជីវស្ថិតិ។",
             archivesEyebrow: "បណ្ណសារទស្សនាវដ្ដី (VOLUMES & ISSUES ARCHIVES)",
             archivesHeading: "ជ្រើសរើសលេខក្បាល និងលេខចេញផ្សាយ (Browse Archives)",
-            submitEyebrow: "គោលការណ៍អ្នកនិពន្ធ & ការដាក់ស្នើ",
-            submitHeading: "ដាក់ស្នើអត្ថបទស្រាវជ្រាវសម្រាប់បោះពុម្ព (Submit Manuscript)",
-            submitDesc: "ផ្ញើអត្ថបទស្រាវជ្រាវជាឯកសារ Word (.docx) តាមទម្រង់ IMRAD រួមជាមួយឈ្មោះអ្នកនិពន្ធ និងលេខ ORCID មកកាន់អ៊ីមែលផ្លូវការរបស់គណៈនិពន្ធ ដោយឥតគិតថ្លៃសេវាបោះពុម្ព ($0 APC)។"
+            submitEyebrow: "គោលការណ៍អ្នកនិពន្ធ & ការដាក់ស្នើ"
         },
         en: {
             jrnBrand: "Journal of Research Foundation",
@@ -479,15 +622,1211 @@
             navArchives: "Archives",
             navEditorial: "Editorial Board",
             navSubmit: "Submit Paper",
-            heroSubtitle: "A free, open-access scientific journal publishing peer-reviewed research in agriculture, food science, biotechnology, microbiology, environmental science, and biostatistics.",
             archivesEyebrow: "JOURNAL ARCHIVES (VOLUMES & ISSUES)",
             archivesHeading: "Browse Published Volumes & Issues",
-            submitEyebrow: "AUTHOR GUIDELINES & SUBMISSION",
-            submitHeading: "Submit a Manuscript for Publication",
-            submitDesc: "Submit your IMRAD-formatted manuscript (.docx) with author affiliations and ORCID iDs to the editorial office email. Publication is 100% free ($0 APC)."
+            submitEyebrow: "AUTHOR GUIDELINES & SUBMISSION"
         }
     };
 
+    const DEFAULT_JOURNAL_DATA = {
+        updatedAt: 1,
+        hero: {
+            badge: "Open Access • Zero-APC • CC BY 4.0",
+            meta: "Publisher: Research Foundation Cambodia • Frequency: Biannual",
+            title: "Journal of Research Foundation",
+            subtitleKm: "ទស្សនាវដ្ដីវិទ្យាសាស្ត្របើកចំហឥតគិតថ្លៃ ផ្សព្វផ្សាយលទ្ធផលស្រាវជ្រាវផ្នែក កសិកម្ម វិទ្យាសាស្ត្រចំណីអាហារ ជីវបច្ចេកវិទ្យា មីក្រូជីវសាស្ត្រ បរិស្ថាន និងជីវស្ថិតិ។",
+            subtitleEn: "A free, open-access scientific journal publishing peer-reviewed research in agriculture, food science, biotechnology, microbiology, environmental science, and biostatistics.",
+            statFee: "$0 (Free Open Access)",
+            statReview: "Peer-Reviewed",
+            statVolume: "Vol. 1, No. 1 (2026)",
+            statLangs: "English & Khmer"
+        },
+        issues: [
+            {
+                id: "v1-i1",
+                isCurrent: true,
+                shortLabel: "Vol. 1, No. 1 (2026)",
+                title: "Volume 1, Issue 1 (2026)",
+                meta: "Published: December 2026 • Open Access"
+            }
+        ],
+        articles: [
+            {
+                id: "jrf-2026-001",
+                issueId: "v1-i1",
+                type: "Research Article",
+                volPages: "Vol. 1, No. 1, pp. 1–12",
+                pubDate: "2026-12-22",
+                title: "Example Title: Physicochemical and Microbiological Quality Assessment of Regional Water Resources in Kratie Province, Cambodia",
+                authors: [
+                    { name: "In Sokra", orcid: "0009-0002-8842-8070" },
+                    { name: "Srun Somaly", orcid: "" },
+                    { name: "Horn Sarun", orcid: "" }
+                ],
+                doi: "https://doi.org/10.21203/rs.3.rs-12143318/v1",
+                abstract: "Replace this sample text with your article's actual abstract. Provide a concise summary of the background, experimental methodology, principal quantitative findings, and practical conclusions of the study (typically 150–250 words).",
+                citation: "In, S., Srun, S., & Horn, S. (2026). Example Title: Physicochemical and Microbiological Quality Assessment of Regional Water Resources in Kratie Province, Cambodia. Journal of Research Foundation, 1(1), 1–12. https://doi.org/10.21203/rs.3.rs-12143318/v1",
+                htmlUrl: "articles/jrf-2026-001.html",
+                pdfUrl: "articles/jrf-2026-001.pdf",
+                pdfName: "jrf-2026-001.pdf"
+            }
+        ],
+        scope: {
+            title: "Journal Scope & Open Access Policy",
+            intro: "The Journal of Research Foundation (JRF) publishes original research articles, short communications, and systematic reviews covering:",
+            items: [
+                "Agricultural Sciences, Plant Pathology & Postharvest Technology",
+                "Food Engineering, Fermentation & Food Safety",
+                "Biotechnology, Applied Microbiology & Environmental Water Quality",
+                "Biostatistics, Experimental Design & Scientific Computing"
+            ],
+            license: "All published articles are distributed under the Creative Commons Attribution 4.0 International License (CC BY 4.0) with zero Article Processing Charges ($0 APC)."
+        },
+        editorial: [
+            {
+                id: "ed1",
+                role: "Editor-in-Chief",
+                name: "In Sokra, M.Sc.",
+                orcid: "0009-0002-8842-8070",
+                affiliation: "Department of Food Engineering, Faculty of Agro-Industry, University of Kratie, Cambodia"
+            },
+            {
+                id: "ed2",
+                role: "Associate Editors & Reviewers",
+                name: "Editorial & Peer-Review Panel",
+                orcid: "",
+                affiliation: "Open call for academic reviewers in Plant Pathology, Food Science, Microbiology, and Biostatistics. Contact the editorial office to join."
+            }
+        ],
+        submit: {
+            headingKm: "ដាក់ស្នើអត្ថបទស្រាវជ្រាវសម្រាប់បោះពុម្ព (Submit Manuscript)",
+            headingEn: "Submit a Manuscript for Publication",
+            descKm: "ផ្ញើអត្ថបទស្រាវជ្រាវជាឯកសារ Word (.docx) តាមទម្រង់ IMRAD រួមជាមួយឈ្មោះអ្នកនិពន្ធ និងលេខ ORCID មកកាន់អ៊ីមែលផ្លូវការរបស់គណៈនិពន្ធ ដោយឥតគិតថ្លៃសេវាបោះពុម្ព ($0 APC)។",
+            descEn: "Submit your IMRAD-formatted manuscript (.docx) with author affiliations and ORCID iDs to the editorial office email. Publication is 100% free ($0 APC).",
+            email: "contact@researchfoundation.top",
+            telegramHandle: "@Sokra25",
+            telegramUrl: "https://t.me/Sokra25"
+        }
+    };
+
+    let journalData = {};
+
+    // UTF-8 Base64 helpers
+    function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        const chunkSize = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+            binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+        }
+        return btoa(binary);
+    }
+
+    function base64ToUtf8(base64) {
+        const binary = atob(base64.replace(/\s/g, ''));
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+    }
+
+    async function sha256(message) {
+        const msgBuffer = new TextEncoder().encode(message);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+        return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function getAdminPasswordHash() {
+        return localStorage.getItem('RF_ADMIN_HASH') || PRIMARY_PASS_HASH;
+    }
+
+    function getGitHubConfig() {
+        return {
+            owner: (localStorage.getItem('GH_OWNER') || 'Research-Foundation').trim(),
+            repo: (localStorage.getItem('GH_REPO') || 'research-foundation.github.io').trim(),
+            branch: (localStorage.getItem('GH_BRANCH') || 'main').trim(),
+            token: (localStorage.getItem('GH_TOKEN') || '').trim(),
+            path: 'journal-data.json'
+        };
+    }
+
+    // CLOUD + LOCAL DATA LOADER
+    async function loadJournalData() {
+        const config = getGitHubConfig();
+        let apiData = null;
+        let staticData = null;
+        let cachedData = null;
+
+        const cached = localStorage.getItem('RF_JOURNAL_DATA');
+        if (cached) {
+            try { cachedData = JSON.parse(cached); } catch (e) {}
+        }
+
+        journalData = cachedData || JSON.parse(JSON.stringify(DEFAULT_JOURNAL_DATA));
+        if (sessionStorage.getItem('RF_ADMIN_LOGGED_IN') === 'true' || localStorage.getItem('RF_ADMIN_LOGGED_IN') === 'true') {
+            isAdminLoggedIn = true;
+            isEditMode = (localStorage.getItem('RF_ADMIN_EDIT_MODE') !== 'false');
+        }
+        applyTranslations();
+        renderAll();
+
+        const fetchPromises = [];
+
+        if (config.owner && config.repo) {
+            const apiUrl = `https://api.github.com/repos/${config.owner}/${config.repo}/contents/${config.path}?ref=${config.branch}&_cb=${Date.now()}`;
+            const apiHeaders = { 'Accept': 'application/vnd.github.v3+json' };
+            if (config.token) apiHeaders['Authorization'] = `Bearer ${config.token}`;
+
+            fetchPromises.push(
+                fetch(apiUrl, { cache: 'no-store', headers: apiHeaders })
+                    .then(async (res) => {
+                        if (res.ok) {
+                            const fileObj = await res.json();
+                            if (fileObj && fileObj.content) {
+                                const parsed = JSON.parse(base64ToUtf8(fileObj.content));
+                                if (parsed && parsed.issues) apiData = parsed;
+                            } else if (fileObj && fileObj.download_url) {
+                                const rawRes = await fetch(`${fileObj.download_url}?_cb=${Date.now()}`, { cache: 'no-store' });
+                                if (rawRes.ok) {
+                                    const parsed = await rawRes.json();
+                                    if (parsed && parsed.issues) apiData = parsed;
+                                }
+                            }
+                        }
+                    })
+                    .catch(() => {})
+            );
+        }
+
+        fetchPromises.push(
+            fetch(`./journal-data.json?_cb=${Date.now()}`, { cache: 'no-store' })
+                .then(async (res) => {
+                    if (res.ok) {
+                        const json = await res.json();
+                        if (json && json.issues) staticData = json;
+                    }
+                })
+                .catch(() => {})
+        );
+
+        await Promise.allSettled(fetchPromises);
+
+        let bestRemote = null;
+        if (apiData && staticData) {
+            bestRemote = ((apiData.updatedAt || 0) >= (staticData.updatedAt || 0)) ? apiData : staticData;
+        } else {
+            bestRemote = apiData || staticData;
+        }
+
+        if (bestRemote) {
+            const localDirty = localStorage.getItem('RF_JOURNAL_DIRTY') === 'true';
+            if (!isAdminLoggedIn || !localDirty || (bestRemote.updatedAt || 0) >= (cachedData?.updatedAt || 0)) {
+                journalData = bestRemote;
+                localStorage.setItem('RF_JOURNAL_DIRTY', 'false');
+                try {
+                    localStorage.setItem('RF_JOURNAL_DATA', JSON.stringify(journalData));
+                } catch (e) {}
+            }
+        }
+
+        applyTranslations();
+        renderAll();
+    }
+
+    async function forcePullFromCloud() {
+        showToast('កំពុងទាញទិន្នន័យ Journal ថ្មីបំផុតពី GitHub...');
+        localStorage.setItem('RF_JOURNAL_DIRTY', 'false');
+        await loadJournalData();
+        showToast('✓ ទិន្នន័យត្រូវបានធ្វើបច្ចុប្បន្នភាព!');
+    }
+
+    async function saveJournalState() {
+        journalData.updatedAt = Date.now();
+        localStorage.setItem('RF_JOURNAL_DIRTY', 'true');
+        try {
+            localStorage.setItem('RF_JOURNAL_DATA', JSON.stringify(journalData));
+        } catch (err) {
+            console.warn('LocalStorage quota exceeded; syncing directly to GitHub.');
+        }
+
+        const config = getGitHubConfig();
+        if (config.token && config.owner && config.repo) {
+            await commitJournalToGitHub();
+        } else {
+            showToast('⚠️ បានរក្សាទុកក្នុង Browser! សូមភ្ជាប់ GitHub Token ដើម្បី Sync ទៅគ្រប់ឧបករណ៍។');
+            setTimeout(() => openGitHubModal(), 500);
+        }
+    }
+
+    async function commitJournalToGitHub() {
+        const config = getGitHubConfig();
+        if (!config.token) return false;
+        showToast('កំពុងបញ្ជូនទិន្នន័យទៅ GitHub (journal-data.json)...');
+
+        try {
+            const apiUrl = `https://api.github.com/repos/${config.owner}/${config.repo}/contents/${config.path}`;
+            let fileSha = null;
+            const getFile = await fetch(`${apiUrl}?ref=${config.branch}&_cb=${Date.now()}`, {
+                cache: 'no-store',
+                headers: { 'Authorization': `Bearer ${config.token}`, 'Accept': 'application/vnd.github.v3+json' }
+            });
+            if (getFile.ok) {
+                const fileInfo = await getFile.json();
+                fileSha = fileInfo.sha;
+            }
+
+            const bodyPayload = {
+                message: `Update journal-data.json [${new Date().toISOString()}]`,
+                content: utf8ToBase64(JSON.stringify(journalData, null, 2)),
+                branch: config.branch
+            };
+            if (fileSha) bodyPayload.sha = fileSha;
+
+            const commitResponse = await fetch(apiUrl, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `Bearer ${config.token}`,
+                    'Accept': 'application/vnd.github.v3+json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(bodyPayload)
+            });
+
+            if (commitResponse.ok) {
+                localStorage.setItem('RF_JOURNAL_DIRTY', 'false');
+                showToast('✓ បានរក្សាទុកទៅ GitHub! គ្រប់ឧបករណ៍ទាំងអស់នឹងឃើញទិន្នន័យថ្មីនេះ។');
+                renderAll();
+                return true;
+            } else {
+                const errData = await commitResponse.json();
+                alert('បរាជ័យក្នុងការ Commit ទៅ GitHub៖ ' + (errData.message || 'សូមពិនិត្យ GitHub Token ឡើងវិញ'));
+                return false;
+            }
+        } catch (err) {
+            showToast('❌ មានបញ្ហាក្នុងការភ្ជាប់ទៅ GitHub API');
+            return false;
+        }
+    }
+
+    function exportJournalJson() {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(journalData, null, 2));
+        const a = document.createElement('a');
+        a.setAttribute("href", dataStr);
+        a.setAttribute("download", "journal-data.json");
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('បានទាញយកឯកសារ journal-data.json រួចរាល់!');
+    }
+
+    async function resetJournalData() {
+        if (!isAdminLoggedIn) return;
+        if (confirm("តើអ្នកពិតជាចង់កំណត់ទិន្នន័យ Journal ដើមឡើងវិញទាំងអស់មែនទេ?")) {
+            journalData = JSON.parse(JSON.stringify(DEFAULT_JOURNAL_DATA));
+            await saveJournalState();
+            renderAll();
+        }
+    }
+
+    // ADMIN AUTH
+    function openLoginModal() {
+        document.getElementById('adminPasswordInput').value = '';
+        document.getElementById('loginErrorMsg').classList.add('hidden');
+        document.getElementById('loginModal').classList.remove('hidden');
+        document.getElementById('adminPasswordInput').focus();
+    }
+
+    function closeLoginModal() {
+        document.getElementById('loginModal').classList.add('hidden');
+    }
+
+    function hardResetAdminCredentials() {
+        localStorage.removeItem('RF_ADMIN_HASH');
+        document.getElementById('loginErrorMsg').classList.add('hidden');
+        showToast('បានកំណត់ពាក្យសម្ងាត់ដើមឡើងវិញ៖ Sokra@2026');
+    }
+
+    async function checkAdminLogin() {
+        const input = document.getElementById('adminPasswordInput').value.trim();
+        if (!input) return;
+
+        const inputHash = await sha256(input);
+        const savedHash = getAdminPasswordHash();
+        const savedToken = (getGitHubConfig().token || '').trim();
+        const isGitHubPat = input.startsWith('ghp_') || input.startsWith('github_pat_');
+
+        if (inputHash === savedHash || inputHash === PRIMARY_PASS_HASH || inputHash === BACKUP_PASS_HASH || (savedToken && input === savedToken) || isGitHubPat) {
+            if (isGitHubPat) localStorage.setItem('GH_TOKEN', input);
+            isAdminLoggedIn = true;
+            isEditMode = true;
+            localStorage.setItem('RF_ADMIN_LOGGED_IN', 'true');
+            localStorage.setItem('RF_ADMIN_EDIT_MODE', 'true');
+            closeLoginModal();
+            updateAdminUI();
+            renderAll();
+            showToast('ស្វាគមន៍លោក អិន សុខរ៉ា (Journal Admin Mode)');
+            if (!getGitHubConfig().token) setTimeout(() => openGitHubModal(), 500);
+        } else {
+            document.getElementById('loginErrorMsg').classList.remove('hidden');
+        }
+    }
+
+    function adminLogout() {
+        isAdminLoggedIn = false;
+        isEditMode = false;
+        localStorage.removeItem('RF_ADMIN_LOGGED_IN');
+        localStorage.removeItem('RF_ADMIN_EDIT_MODE');
+        updateAdminUI();
+        renderAll();
+        showToast('បានចាកចេញពីគណនី Admin!');
+    }
+
+    function toggleEditMode() {
+        if (!isAdminLoggedIn) return;
+        isEditMode = !isEditMode;
+        localStorage.setItem('RF_ADMIN_EDIT_MODE', isEditMode ? 'true' : 'false');
+        updateAdminUI();
+        renderAll();
+        showToast(isEditMode ? 'បានបើករបៀបកែសម្រួល!' : 'បានបិទរបៀបកែសម្រួល!');
+    }
+
+    function updateAdminUI() {
+        const adminBar = document.getElementById('adminTopBar');
+        const statusText = document.getElementById('adminStatusText');
+        const toggleEditText = document.getElementById('toggleEditText');
+        const ghBadge = document.getElementById('ghSyncBadge');
+        const hasToken = Boolean(getGitHubConfig().token);
+
+        if (ghBadge) {
+            if (hasToken) {
+                ghBadge.className = "cursor-pointer inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-medium text-[11px]";
+                ghBadge.innerHTML = `<i data-lucide="cloud" class="w-3 h-3"></i> GitHub Auto-Sync ដំណើរការ`;
+            } else {
+                ghBadge.className = "cursor-pointer inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 font-medium text-[11px]";
+                ghBadge.innerHTML = `<i data-lucide="cloud-off" class="w-3 h-3"></i> សូមភ្ជាប់ GitHub Token`;
+            }
+        }
+
+        if (isAdminLoggedIn) {
+            adminBar.classList.remove('hidden');
+            adminBar.classList.add('flex');
+            statusText.textContent = isEditMode ? "របៀបកែសម្រួលកំពុងបើក៖ ចុចលើប៊ូតុងកែសម្រួលលើផ្នែកណាមួយ។" : "របៀបកែសម្រួលត្រូវបានបិទបណ្ដោះអាសន្ន។";
+            toggleEditText.textContent = isEditMode ? "បិទរបៀបកែសម្រួល" : "បើករបៀបកែសម្រួល";
+        } else {
+            adminBar.classList.add('hidden');
+            adminBar.classList.remove('flex');
+        }
+
+        document.querySelectorAll('.edit-only').forEach(el => {
+            if (isAdminLoggedIn && isEditMode) el.classList.remove('hidden');
+            else el.classList.add('hidden');
+        });
+        lucide.createIcons();
+    }
+
+    function openGitHubModal() {
+        const config = getGitHubConfig();
+        document.getElementById('ghOwnerInput').value = config.owner;
+        document.getElementById('ghRepoInput').value = config.repo;
+        document.getElementById('ghBranchInput').value = config.branch;
+        document.getElementById('ghTokenInput').value = config.token;
+        document.getElementById('githubModal').classList.remove('hidden');
+    }
+
+    function closeGitHubModal() {
+        document.getElementById('githubModal').classList.add('hidden');
+    }
+
+    async function saveGitHubConfig() {
+        localStorage.setItem('GH_OWNER', document.getElementById('ghOwnerInput').value.trim() || 'Research-Foundation');
+        localStorage.setItem('GH_REPO', document.getElementById('ghRepoInput').value.trim() || 'research-foundation.github.io');
+        localStorage.setItem('GH_BRANCH', document.getElementById('ghBranchInput').value.trim() || 'main');
+        localStorage.setItem('GH_TOKEN', document.getElementById('ghTokenInput').value.trim());
+        closeGitHubModal();
+        updateAdminUI();
+        await commitJournalToGitHub();
+    }
+
+    // RENDER FUNCTIONS
+    function renderHero() {
+        const h = journalData.hero || DEFAULT_JOURNAL_DATA.hero;
+        document.getElementById('heroBadge').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${h.badge}</span>`;
+        document.getElementById('heroMeta').textContent = h.meta;
+        document.getElementById('heroTitle').textContent = h.title;
+        document.getElementById('heroSubtitle').textContent = currentLang === 'en' ? (h.subtitleEn || h.subtitleKm) : (h.subtitleKm || h.subtitleEn);
+        document.getElementById('statFee').textContent = h.statFee;
+        document.getElementById('statReview').textContent = h.statReview;
+        document.getElementById('statVolume').textContent = h.statVolume;
+        document.getElementById('statLangs').textContent = h.statLangs;
+    }
+
+    function renderArchiveButtons() {
+        const bar = document.getElementById('archiveFilterBar');
+        const issues = journalData.issues || [];
+        let html = `<button type="button" onclick="selectIssue('all', this)" class="archive-btn ${selectedIssueId === 'all' ? 'active' : ''} px-4 py-2 rounded-xl border border-slate-700 bg-slate-900/80 text-xs font-semibold text-slate-300 transition-all">All Issues</button>`;
+        issues.forEach(iss => {
+            const isActive = selectedIssueId === iss.id ? 'active' : '';
+            const label = iss.isCurrent ? `${iss.shortLabel} — Current Issue` : iss.shortLabel;
+            html += `<button type="button" onclick="selectIssue('${iss.id}', this)" class="archive-btn ${isActive} px-4 py-2 rounded-xl border border-slate-700 bg-slate-900/80 text-xs font-semibold text-slate-300 transition-all">${label}</button>`;
+        });
+        bar.innerHTML = html;
+    }
+
+    function renderIssuesAndArticles() {
+        const container = document.getElementById('issuesContainer');
+        const issues = journalData.issues || [];
+        const articles = journalData.articles || [];
+        const showEdit = (isAdminLoggedIn && isEditMode) ? '' : 'hidden';
+
+        if (issues.length === 0) {
+            container.innerHTML = `<div class="p-10 rounded-3xl border border-slate-800 bg-slate-900/60 text-center text-sm text-slate-400">No volumes or issues created yet.</div>`;
+            return;
+        }
+
+        container.innerHTML = issues.map((iss, issIndex) => {
+            const issueArticles = articles
+                .map((art, globalIdx) => ({ ...art, globalIdx }))
+                .filter(art => art.issueId === iss.id);
+
+            const currentBadge = iss.isCurrent
+                ? `<span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300 text-[11px] font-mono font-semibold">Current Issue</span>`
+                : `<span class="px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-400 text-[11px] font-mono">Archive Issue</span>`;
+
+            const articlesHtml = issueArticles.length === 0
+                ? `<div class="p-6 rounded-2xl border border-dashed border-slate-800 text-center text-xs text-slate-400">No articles in this issue yet. Click "បន្ថែមអត្ថបទថ្មី (Add Article)" above to publish one.</div>`
+                : issueArticles.map(art => {
+                    const authorsHtml = (art.authors || []).map(au => {
+                        const orcidIcon = au.orcid
+                            ? `<a href="https://orcid.org/${au.orcid.replace(/^https?:\/\/orcid\.org\//i, '')}" target="_blank" rel="noopener" title="ORCID: ${au.orcid}" class="inline-flex items-center hover:scale-110 transition-transform">${ORCID_SVG}</a>`
+                            : '';
+                        return `<span class="inline-flex items-center gap-1.5"><strong class="text-white font-medium">${au.name}</strong>${orcidIcon}</span>`;
+                    }).join('');
+
+                    const doiHtml = art.doi
+                        ? `<div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                               <span class="text-slate-400">DOI:</span>
+                               <a href="${art.doi.startsWith('http') ? art.doi : 'https://doi.org/' + art.doi}" target="_blank" rel="noopener" class="text-emerald-400 hover:underline break-all">${art.doi}</a>
+                           </div>`
+                        : '';
+
+                    const htmlBtn = art.htmlUrl
+                        ? `<a href="${art.htmlUrl}" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center gap-2 transition-all shadow-md shadow-purple-950/50">
+                               <i data-lucide="book-open" class="w-4 h-4"></i>
+                               <span>Full Article (HTML)</span>
+                           </a>`
+                        : '';
+
+                    const pdfBtn = art.pdfUrl
+                        ? `<button type="button" onclick="openArticlePdf(${art.globalIdx})" class="px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 border border-emerald-500/40 text-emerald-300 hover:text-white text-xs font-semibold flex items-center gap-2 transition-all">
+                               <i data-lucide="file-down" class="w-4 h-4"></i>
+                               <span>Download PDF</span>
+                           </button>`
+                        : '';
+
+                    const titleHref = art.htmlUrl || art.pdfUrl || '#';
+                    const titleTarget = (!art.htmlUrl && art.pdfUrl && !art.pdfUrl.startsWith('data:')) ? 'target="_blank"' : '';
+
+                    return `
+                        <article class="article-card p-6 sm:p-7 rounded-3xl card-glass space-y-4 relative">
+                            <div class="edit-only ${showEdit} flex items-center justify-end gap-1.5 pb-2 border-b border-slate-800/80">
+                                <button type="button" onclick="openEditArticleModal(${art.globalIdx})" class="px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 hover:bg-purple-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1 transition-colors">
+                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i> កែសម្រួលអត្ថបទ
+                                </button>
+                                <button type="button" onclick="deleteArticle(${art.globalIdx})" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 hover:bg-rose-500 hover:text-white text-xs font-semibold flex items-center gap-1 transition-colors">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> លុប
+                                </button>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">${art.type || 'Research Article'}</span>
+                                    <span class="text-slate-400">${art.volPages || ''}</span>
+                                    <span class="text-slate-500">•</span>
+                                    <span class="text-slate-400">Published: ${art.pubDate || ''}</span>
+                                </div>
+                                <span class="text-purple-300 font-semibold">Article ID: ${art.id}</span>
+                            </div>
+
+                            <h4 class="text-lg sm:text-xl font-bold text-white hover:text-purple-300 transition-colors font-en leading-snug">
+                                <a href="${titleHref}" ${titleTarget}>${art.title}</a>
+                            </h4>
+
+                            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-300 font-en">
+                                ${authorsHtml}
+                            </div>
+
+                            ${doiHtml}
+
+                            <details class="rounded-2xl bg-slate-950/70 border border-slate-800 px-4 py-3 text-xs sm:text-sm">
+                                <summary class="cursor-pointer font-semibold text-purple-300 flex items-center justify-between select-none">
+                                    <span class="flex items-center gap-2">
+                                        <i data-lucide="align-left" class="w-4 h-4"></i>
+                                        <span>Abstract</span>
+                                    </span>
+                                    <i data-lucide="chevron-down" class="w-4 h-4 chevron-icon transition-transform"></i>
+                                </summary>
+                                <p class="mt-3 pt-3 border-t border-slate-800 text-slate-300 leading-relaxed font-en font-light">${art.abstract || ''}</p>
+                            </details>
+
+                            <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div class="text-xs text-slate-400 font-en leading-relaxed">
+                                    <span class="text-slate-300 font-semibold font-mono uppercase text-[11px] mr-1">Cite (APA 7th):</span>
+                                    <span id="cite-${art.id}">${art.citation || ''}</span>
+                                </div>
+                                <button type="button" onclick="copyCitation('cite-${art.id}')" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-purple-600 text-slate-200 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-all">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+                                </button>
+                            </div>
+
+                            <div class="pt-2 flex flex-wrap items-center gap-3">
+                                ${htmlBtn}
+                                ${pdfBtn}
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+            return `
+                <div class="issue-block space-y-5" data-issue-id="${iss.id}">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-purple-500/30">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                ${currentBadge}
+                                <button type="button" onclick="openEditIssueModal(${issIndex})" class="edit-only ${showEdit} px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 hover:bg-amber-500 hover:text-navy-950 text-[11px] font-semibold flex items-center gap-1">
+                                    <i data-lucide="pencil" class="w-3 h-3"></i> កែសម្រួល Issue
+                                </button>
+                                <button type="button" onclick="deleteIssue(${issIndex})" class="edit-only ${showEdit} px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 hover:bg-rose-500 hover:text-white text-[11px] font-semibold flex items-center gap-1">
+                                    <i data-lucide="trash-2" class="w-3 h-3"></i> លុប Issue
+                                </button>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white font-en mt-1.5">${iss.title}</h3>
+                        </div>
+                        <span class="text-xs font-mono text-slate-400">${iss.meta}</span>
+                    </div>
+                    ${articlesHtml}
+                </div>
+            `;
+        }).join('');
+
+        filterArticles();
+        lucide.createIcons();
+    }
+
+    function renderScopeAndEditorial() {
+        const sc = journalData.scope || DEFAULT_JOURNAL_DATA.scope;
+        document.getElementById('scopeTitle').textContent = sc.title;
+        document.getElementById('scopeIntro').textContent = sc.intro;
+        document.getElementById('scopeList').innerHTML = (sc.items || []).map(item => `<li>• ${item}</li>`).join('');
+        document.getElementById('scopeLicense').textContent = sc.license;
+
+        const edList = document.getElementById('editorialList');
+        const showEdit = (isAdminLoggedIn && isEditMode) ? '' : 'hidden';
+        edList.innerHTML = (journalData.editorial || []).map((ed, idx) => {
+            const orcidIcon = ed.orcid
+                ? `<a href="https://orcid.org/${ed.orcid.replace(/^https?:\/\/orcid\.org\//i, '')}" target="_blank" rel="noopener" title="ORCID">${ORCID_SVG}</a>`
+                : '';
+            return `
+                <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 flex items-start justify-between gap-3 relative">
+                    <div>
+                        <div class="text-purple-300 text-[11px] font-mono uppercase">${ed.role}</div>
+                        <div class="font-bold text-white mt-0.5 flex items-center gap-1.5">
+                            <span>${ed.name}</span>
+                            ${orcidIcon}
+                        </div>
+                        <div class="text-slate-400 text-xs mt-0.5 leading-relaxed">${ed.affiliation}</div>
+                    </div>
+                    <div class="edit-only ${showEdit} flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="openEditEditorModal(${idx})" class="p-1.5 rounded-lg bg-purple-500/20 text-purple-300 hover:bg-purple-500 hover:text-navy-950" title="កែសម្រួល">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button type="button" onclick="deleteEditor(${idx})" class="p-1.5 rounded-lg bg-rose-500/20 text-rose-300 hover:bg-rose-500 hover:text-white" title="លុប">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+        lucide.createIcons();
+    }
+
+    function renderSubmit() {
+        const sub = journalData.submit || DEFAULT_JOURNAL_DATA.submit;
+        document.getElementById('submitHeading').textContent = currentLang === 'en' ? (sub.headingEn || sub.headingKm) : (sub.headingKm || sub.headingEn);
+        document.getElementById('submitDesc').textContent = currentLang === 'en' ? (sub.descEn || sub.descKm) : (sub.descKm || sub.descEn);
+        document.getElementById('submitEmailText').textContent = sub.email;
+        document.getElementById('submitEmailBtn').href = `mailto:${sub.email}?subject=Manuscript%20Submission%20-%20Journal%20of%20Research%20Foundation`;
+        document.getElementById('submitTgText').textContent = `Editorial Desk (${sub.telegramHandle})`;
+        document.getElementById('submitTgBtn').href = sub.telegramUrl || 'https://t.me/Sokra25';
+    }
+
+    function renderAll() {
+        renderHero();
+        renderArchiveButtons();
+        renderIssuesAndArticles();
+        renderScopeAndEditorial();
+        renderSubmit();
+        updateAdminUI();
+    }
+
+    // PDF DOWNLOAD / VIEW HELPER
+    function openArticlePdf(index) {
+        const art = journalData.articles[index];
+        if (!art || !art.pdfUrl) return;
+        if (art.pdfUrl.startsWith('data:')) {
+            try {
+                const parts = art.pdfUrl.split(',');
+                const byteChars = atob(parts[1]);
+                const byteNumbers = new Array(byteChars.length);
+                for (let i = 0; i < byteChars.length; i++) byteNumbers[i] = byteChars.charCodeAt(i);
+                const blob = new Blob([new Uint8Array(byteNumbers)], { type: 'application/pdf' });
+                const blobUrl = URL.createObjectURL(blob);
+                window.open(blobUrl, '_blank');
+            } catch (e) {
+                window.open(art.pdfUrl, '_blank');
+            }
+        } else {
+            window.open(art.pdfUrl, '_blank');
+        }
+    }
+
+    function handleArticlePdfUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const sizeMB = file.size / (1024 * 1024);
+        if (sizeMB > 25) {
+            alert(`ឯកសារ PDF មានទំហំធំពេក (${sizeMB.toFixed(1)} MB)។ សូមដាក់ឯកសារចូលក្នុងថត articles/ លើ GitHub រួចវាយឈ្មោះផ្លូវ (ឧ. articles/jrf-2026-002.pdf) ក្នុងប្រអប់ PDF Path ជំនួសវិញ!`);
+            return;
+        }
+        const statusEl = document.getElementById('artPdfStatus');
+        statusEl.textContent = `កំពុងអាន ${file.name} (${sizeMB.toFixed(2)} MB)...`;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('artPdfUrl').value = e.target.result;
+            document.getElementById('artPdfName').value = file.name;
+            statusEl.innerHTML = `✓ បានភ្ជាប់ PDF៖ <strong>${file.name}</strong> (${sizeMB.toFixed(2)} MB)`;
+            statusEl.className = 'text-[11px] text-emerald-400 mt-1 font-mono';
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // CROSSREF AUTO-FILL FOR JOURNAL ARTICLES
+    async function fetchJournalDoi() {
+        const doiInput = document.getElementById('artDoi');
+        const statusEl = document.getElementById('artDoiStatus');
+        let rawDoi = doiInput.value.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').trim();
+        if (!rawDoi) {
+            showToast('សូមបញ្ចូល DOI ជាមុនសិន!');
+            return;
+        }
+        statusEl.textContent = 'កំពុងទាញយកទិន្នន័យពី Crossref...';
+        statusEl.classList.remove('hidden');
+
+        try {
+            const res = await fetch(`https://api.crossref.org/works/${encodeURIComponent(rawDoi)}`);
+            if (!res.ok) throw new Error('DOI not found');
+            const data = await res.json();
+            const item = data.message;
+
+            if (item.title && item.title[0]) document.getElementById('artTitle').value = item.title[0];
+            if (item.abstract) {
+                document.getElementById('artAbstract').value = item.abstract.replace(/<[^>]*>?/gm, '').trim();
+            }
+            if (item.author && Array.isArray(item.author)) {
+                const authorsList = item.author.map(a => {
+                    const fullName = [a.given, a.family].filter(Boolean).join(' ');
+                    const orcidClean = a.ORCID ? a.ORCID.replace(/^https?:\/\/orcid\.org\//i, '') : '';
+                    return orcidClean ? `${fullName} | ${orcidClean}` : fullName;
+                });
+                document.getElementById('artAuthors').value = authorsList.join('\n');
+            }
+            doiInput.value = `https://doi.org/${rawDoi}`;
+            statusEl.textContent = '✓ បានទាញយកទិន្នន័យ DOI ដោយជោគជ័យ!';
+            statusEl.className = 'text-xs text-emerald-400 mt-1';
+        } catch (err) {
+            statusEl.textContent = 'រកមិនឃើញទិន្នន័យ DOI នេះទេ សូមបំពេញដោយដៃ។';
+            statusEl.className = 'text-xs text-rose-400 mt-1';
+        }
+    }
+
+    // UNIVERSAL MODAL HELPERS
+    const modal = document.getElementById('editModal');
+    function openModal(titleHtml, bodyHtml, onSave) {
+        if (!isAdminLoggedIn) { openLoginModal(); return; }
+        document.getElementById('modalTitle').innerHTML = titleHtml;
+        document.getElementById('modalBody').innerHTML = bodyHtml;
+        currentModalAction = onSave;
+        modal.classList.remove('hidden');
+        lucide.createIcons();
+    }
+
+    function closeModal() {
+        modal.classList.add('hidden');
+        currentModalAction = null;
+    }
+
+    async function saveModalChanges() {
+        if (typeof currentModalAction === 'function') await currentModalAction();
+        closeModal();
+    }
+
+    // 1. EDIT HERO BANNER
+    function openEditHeroModal() {
+        const h = journalData.hero;
+        openModal('<i data-lucide="layout" class="w-5 h-5 text-purple-400"></i> កែសម្រួលក្បាលទំព័រ Journal', `
+            <div class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-400 mb-1">Top Badge</label>
+                        <input id="editHeroBadge" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${h.badge}">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Publisher &amp; Frequency</label>
+                        <input id="editHeroMeta" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${h.meta}">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">Journal Title</label>
+                    <input id="editHeroTitle" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${h.title}">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">ការពិពណ៌នា (ភាសាខ្មែរ)</label>
+                    <textarea id="editHeroSubKm" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${h.subtitleKm}</textarea>
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">Description (English)</label>
+                    <textarea id="editHeroSubEn" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${h.subtitleEn}</textarea>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div>
+                        <label class="block text-slate-400 mb-1">Publication Fee</label>
+                        <input id="editStatFee" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" value="${h.statFee}">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Review Process</label>
+                        <input id="editStatReview" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" value="${h.statReview}">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Current Volume</label>
+                        <input id="editStatVolume" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" value="${h.statVolume}">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Languages</label>
+                        <input id="editStatLangs" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" value="${h.statLangs}">
+                    </div>
+                </div>
+            </div>
+        `, async () => {
+            journalData.hero.badge = document.getElementById('editHeroBadge').value;
+            journalData.hero.meta = document.getElementById('editHeroMeta').value;
+            journalData.hero.title = document.getElementById('editHeroTitle').value;
+            journalData.hero.subtitleKm = document.getElementById('editHeroSubKm').value;
+            journalData.hero.subtitleEn = document.getElementById('editHeroSubEn').value;
+            journalData.hero.statFee = document.getElementById('editStatFee').value;
+            journalData.hero.statReview = document.getElementById('editStatReview').value;
+            journalData.hero.statVolume = document.getElementById('editStatVolume').value;
+            journalData.hero.statLangs = document.getElementById('editStatLangs').value;
+            renderHero();
+            await saveJournalState();
+        });
+    }
+
+    // 2. ADD / EDIT / DELETE ISSUES
+    function openNewIssueModal() {
+        openModal('<i data-lucide="folder-plus" class="w-5 h-5 text-amber-400"></i> បង្កើត Volume / Issue ថ្មី', `
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-slate-400 mb-1">Issue ID (គ្មានដកឃ្លា ឧ. v1-i2)</label>
+                    <input id="issId" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" placeholder="v1-i2">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">Short Filter Label (ឧ. Vol. 1, No. 2 (2027))</label>
+                    <input id="issShort" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" placeholder="Vol. 1, No. 2 (2027)">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">Full Heading Title (ឧ. Volume 1, Issue 2 (2027))</label>
+                    <input id="issTitle" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" placeholder="Volume 1, Issue 2 (2027)">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">Publication Meta</label>
+                    <input id="issMeta" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="Published: 2027 • Open Access">
+                </div>
+                <label class="flex items-center gap-2 text-xs text-slate-300 pt-1 cursor-pointer">
+                    <input id="issIsCurrent" type="checkbox" checked class="w-4 h-4 accent-purple-500">
+                    <span>កំណត់ជា Current Issue (លេខចេញផ្សាយថ្មីបំផុត)</span>
+                </label>
+            </div>
+        `, async () => {
+            const newId = document.getElementById('issId').value.trim() || ('v_' + Date.now());
+            const isCur = document.getElementById('issIsCurrent').checked;
+            if (isCur) journalData.issues.forEach(i => i.isCurrent = false);
+            journalData.issues.unshift({
+                id: newId,
+                isCurrent: isCur,
+                shortLabel: document.getElementById('issShort').value.trim() || newId,
+                title: document.getElementById('issTitle').value.trim() || newId,
+                meta: document.getElementById('issMeta').value.trim()
+            });
+            renderAll();
+            await saveJournalState();
+        });
+    }
+
+    function openEditIssueModal(idx) {
+        const iss = journalData.issues[idx];
+        openModal('<i data-lucide="edit-3" class="w-5 h-5 text-amber-400"></i> កែសម្រួល Volume / Issue', `
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-slate-400 mb-1">Short Filter Label</label>
+                    <input id="issShort" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${iss.shortLabel}">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">Full Heading Title</label>
+                    <input id="issTitle" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${iss.title}">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">Publication Meta</label>
+                    <input id="issMeta" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${iss.meta}">
+                </div>
+                <label class="flex items-center gap-2 text-xs text-slate-300 pt-1 cursor-pointer">
+                    <input id="issIsCurrent" type="checkbox" ${iss.isCurrent ? 'checked' : ''} class="w-4 h-4 accent-purple-500">
+                    <span>កំណត់ជា Current Issue</span>
+                </label>
+            </div>
+        `, async () => {
+            const isCur = document.getElementById('issIsCurrent').checked;
+            if (isCur) journalData.issues.forEach(i => i.isCurrent = false);
+            journalData.issues[idx].shortLabel = document.getElementById('issShort').value.trim();
+            journalData.issues[idx].title = document.getElementById('issTitle').value.trim();
+            journalData.issues[idx].meta = document.getElementById('issMeta').value.trim();
+            journalData.issues[idx].isCurrent = isCur;
+            renderAll();
+            await saveJournalState();
+        });
+    }
+
+    async function deleteIssue(idx) {
+        if (!isAdminLoggedIn) return;
+        if (confirm("តើអ្នកពិតជាចង់លុប Issue នេះមែនទេ?")) {
+            journalData.issues.splice(idx, 1);
+            renderAll();
+            await saveJournalState();
+        }
+    }
+
+    // 3. ADD / EDIT / DELETE ARTICLES
+    function buildArticleFormHtml(art = null) {
+        const isEdit = Boolean(art);
+        const a = art || {
+            id: `jrf-${new Date().getFullYear()}-00${(journalData.articles?.length || 0) + 1}`,
+            issueId: (journalData.issues && journalData.issues[0]?.id) || 'v1-i1',
+            type: 'Research Article',
+            volPages: 'Vol. 1, No. 1, pp. 1–12',
+            pubDate: new Date().toISOString().slice(0, 10),
+            title: '',
+            authors: [{ name: 'In Sokra', orcid: '0009-0002-8842-8070' }],
+            doi: '',
+            abstract: '',
+            citation: '',
+            htmlUrl: '',
+            pdfUrl: '',
+            pdfName: ''
+        };
+
+        const issueOptions = (journalData.issues || []).map(iss =>
+            `<option value="${iss.id}" ${iss.id === a.issueId ? 'selected' : ''}>${iss.shortLabel}</option>`
+        ).join('');
+
+        const authorsLines = (a.authors || []).map(au => au.orcid ? `${au.name} | ${au.orcid}` : au.name).join('\n');
+
+        return `
+            <div class="space-y-3.5">
+                <div class="p-3 rounded-2xl bg-purple-950/30 border border-purple-500/40">
+                    <label class="block text-purple-300 font-semibold text-xs mb-1">តំណភ្ជាប់ DOI (Auto-Fill Metadata)</label>
+                    <div class="flex items-center gap-2">
+                        <input id="artDoi" type="text" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs" value="${a.doi || ''}" placeholder="10.xxxx/yyyy ឬ https://doi.org/...">
+                        <button type="button" onclick="fetchJournalDoi()" class="px-3 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs flex items-center gap-1 shrink-0">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Fetch
+                        </button>
+                    </div>
+                    <p id="artDoiStatus" class="hidden text-xs mt-1"></p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-slate-400 mb-1">Volume / Issue</label>
+                        <select id="artIssueId" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${issueOptions}</select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Article ID</label>
+                        <input id="artId" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" value="${a.id}">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Article Type</label>
+                        <input id="artType" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${a.type}">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-400 mb-1">Volume &amp; Pages</label>
+                        <input id="artVolPages" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${a.volPages}">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Published Date (YYYY-MM-DD)</label>
+                        <input id="artPubDate" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" value="${a.pubDate}">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-slate-400 mb-1">Article Title *</label>
+                    <textarea id="artTitle" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-en">${a.title}</textarea>
+                </div>
+
+                <div>
+                    <label class="block text-slate-400 mb-1">Authors (មួយជួរម្នាក់; ដាក់ <code class="text-emerald-400">| ORCID</code> បើមាន)</label>
+                    <textarea id="artAuthors" rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-en text-xs" placeholder="In Sokra | 0009-0002-8842-8070&#10;Srun Somaly">${authorsLines}</textarea>
+                </div>
+
+                <div>
+                    <label class="block text-slate-400 mb-1">Abstract</label>
+                    <textarea id="artAbstract" rows="4" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-en text-xs">${a.abstract || ''}</textarea>
+                </div>
+
+                <div>
+                    <label class="block text-slate-400 mb-1">APA 7th Citation</label>
+                    <textarea id="artCitation" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-en text-xs">${a.citation || ''}</textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-400 mb-1">HTML Page Path (ឧ. articles/jrf-2026-001.html)</label>
+                        <input id="artHtmlUrl" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs" value="${a.htmlUrl || ''}">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">PDF Path ឬ Upload PDF ផ្ទាល់</label>
+                        <div class="flex items-center gap-1.5">
+                            <input id="artPdfUrl" type="text" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs" value="${a.pdfUrl || ''}" placeholder="articles/jrf-2026-001.pdf">
+                            <button type="button" onclick="document.getElementById('artPdfFileInput').click()" class="px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shrink-0" title="Upload PDF">
+                                <i data-lucide="file-up" class="w-4 h-4"></i>
+                            </button>
+                            <input type="file" id="artPdfFileInput" class="hidden" accept="application/pdf,.pdf" onchange="handleArticlePdfUpload(event)">
+                        </div>
+                        <input id="artPdfName" type="hidden" value="${a.pdfName || ''}">
+                        <p id="artPdfStatus" class="text-[11px] text-slate-400 mt-1 font-mono">${a.pdfName ? '✓ ' + a.pdfName : ''}</p>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function parseArticleForm() {
+        const authorsRaw = document.getElementById('artAuthors').value.split('\n').map(l => l.trim()).filter(Boolean);
+        const authors = authorsRaw.map(line => {
+            const parts = line.split('|');
+            return {
+                name: (parts[0] || '').trim(),
+                orcid: (parts[1] || '').trim().replace(/^https?:\/\/orcid\.org\//i, '')
+            };
+        });
+
+        const idVal = document.getElementById('artId').value.trim() || ('jrf-' + Date.now());
+        return {
+            id: idVal,
+            issueId: document.getElementById('artIssueId').value,
+            type: document.getElementById('artType').value.trim() || 'Research Article',
+            volPages: document.getElementById('artVolPages').value.trim(),
+            pubDate: document.getElementById('artPubDate').value.trim(),
+            title: document.getElementById('artTitle').value.trim() || 'Untitled Article',
+            authors,
+            doi: document.getElementById('artDoi').value.trim(),
+            abstract: document.getElementById('artAbstract').value.trim(),
+            citation: document.getElementById('artCitation').value.trim(),
+            htmlUrl: document.getElementById('artHtmlUrl').value.trim(),
+            pdfUrl: document.getElementById('artPdfUrl').value.trim(),
+            pdfName: document.getElementById('artPdfName').value.trim() || `${idVal}.pdf`
+        };
+    }
+
+    function openNewArticleModal() {
+        openModal('<i data-lucide="plus-circle" class="w-5 h-5 text-purple-400"></i> បន្ថែមអត្ថបទស្រាវជ្រាវថ្មី', buildArticleFormHtml(null), async () => {
+            journalData.articles.unshift(parseArticleForm());
+            renderIssuesAndArticles();
+            await saveJournalState();
+        });
+    }
+
+    function openEditArticleModal(idx) {
+        openModal('<i data-lucide="pencil" class="w-5 h-5 text-purple-400"></i> កែសម្រួលអត្ថបទស្រាវជ្រាវ', buildArticleFormHtml(journalData.articles[idx]), async () => {
+            journalData.articles[idx] = parseArticleForm();
+            renderIssuesAndArticles();
+            await saveJournalState();
+        });
+    }
+
+    async function deleteArticle(idx) {
+        if (!isAdminLoggedIn) return;
+        if (confirm("តើអ្នកពិតជាចង់លុបអត្ថបទនេះមែនទេ?")) {
+            journalData.articles.splice(idx, 1);
+            renderIssuesAndArticles();
+            await saveJournalState();
+        }
+    }
+
+    // 4. EDIT SCOPE, EDITORIAL BOARD & SUBMISSION
+    function openEditScopeModal() {
+        const sc = journalData.scope;
+        openModal('<i data-lucide="compass" class="w-5 h-5 text-cyan-400"></i> កែសម្រួល Aims &amp; Scope', `
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-slate-400 mb-1">Heading</label>
+                    <input id="scTitle" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${sc.title}">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">Introduction</label>
+                    <textarea id="scIntro" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${sc.intro}</textarea>
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">Scope Bullet Points (មួយជួរមួយចំណុច)</label>
+                    <textarea id="scItems" rows="4" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${(sc.items || []).join('\n')}</textarea>
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">License &amp; APC Statement</label>
+                    <textarea id="scLicense" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${sc.license}</textarea>
+                </div>
+            </div>
+        `, async () => {
+            journalData.scope.title = document.getElementById('scTitle').value;
+            journalData.scope.intro = document.getElementById('scIntro').value;
+            journalData.scope.items = document.getElementById('scItems').value.split('\n').map(s => s.trim()).filter(Boolean);
+            journalData.scope.license = document.getElementById('scLicense').value;
+            renderScopeAndEditorial();
+            await saveJournalState();
+        });
+    }
+
+    function openNewEditorModal() {
+        openModal('<i data-lucide="user-plus" class="w-5 h-5 text-purple-400"></i> បន្ថែមសមាជិកគណៈនិពន្ធ', `
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-slate-400 mb-1">តួនាទី (ឧ. Associate Editor / Reviewer)</label>
+                    <input id="edRole" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" placeholder="Associate Editor">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">ឈ្មោះ និងសញ្ញាបត្រ</label>
+                    <input id="edName" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" placeholder="Dr. ...">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">ORCID iD (ស្រេចចិត្ត)</label>
+                    <input id="edOrcid" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" placeholder="0000-0000-0000-0000">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">ស្ថាប័ន / Affiliation</label>
+                    <textarea id="edAff" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"></textarea>
+                </div>
+            </div>
+        `, async () => {
+            journalData.editorial.push({
+                id: 'ed_' + Date.now(),
+                role: document.getElementById('edRole').value.trim() || 'Editorial Member',
+                name: document.getElementById('edName').value.trim() || 'Member Name',
+                orcid: document.getElementById('edOrcid').value.trim().replace(/^https?:\/\/orcid\.org\//i, ''),
+                affiliation: document.getElementById('edAff').value.trim()
+            });
+            renderScopeAndEditorial();
+            await saveJournalState();
+        });
+    }
+
+    function openEditEditorModal(idx) {
+        const ed = journalData.editorial[idx];
+        openModal('<i data-lucide="pencil" class="w-5 h-5 text-purple-400"></i> កែសម្រួលសមាជិកគណៈនិពន្ធ', `
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-slate-400 mb-1">តួនាទី</label>
+                    <input id="edRole" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${ed.role}">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">ឈ្មោះ</label>
+                    <input id="edName" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${ed.name}">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">ORCID iD</label>
+                    <input id="edOrcid" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" value="${ed.orcid || ''}">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">ស្ថាប័ន / Affiliation</label>
+                    <textarea id="edAff" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${ed.affiliation}</textarea>
+                </div>
+            </div>
+        `, async () => {
+            journalData.editorial[idx].role = document.getElementById('edRole').value.trim();
+            journalData.editorial[idx].name = document.getElementById('edName').value.trim();
+            journalData.editorial[idx].orcid = document.getElementById('edOrcid').value.trim().replace(/^https?:\/\/orcid\.org\//i, '');
+            journalData.editorial[idx].affiliation = document.getElementById('edAff').value.trim();
+            renderScopeAndEditorial();
+            await saveJournalState();
+        });
+    }
+
+    async function deleteEditor(idx) {
+        if (!isAdminLoggedIn) return;
+        if (confirm("តើអ្នកពិតជាចង់លុបសមាជិកនេះមែនទេ?")) {
+            journalData.editorial.splice(idx, 1);
+            renderScopeAndEditorial();
+            await saveJournalState();
+        }
+    }
+
+    function openEditSubmitModal() {
+        const sub = journalData.submit;
+        openModal('<i data-lucide="send" class="w-5 h-5 text-emerald-400"></i> កែសម្រួលផ្នែកដាក់ស្នើអត្ថបទ', `
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-slate-400 mb-1">ចំណងជើង (ភាសាខ្មែរ)</label>
+                    <input id="subHeadKm" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${sub.headingKm}">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">Heading (English)</label>
+                    <input id="subHeadEn" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${sub.headingEn}">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">សេចក្តីណែនាំ (ភាសាខ្មែរ)</label>
+                    <textarea id="subDescKm" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${sub.descKm}</textarea>
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">Guidelines (English)</label>
+                    <textarea id="subDescEn" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${sub.descEn}</textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-slate-400 mb-1">Editorial Email</label>
+                        <input id="subEmail" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs" value="${sub.email}">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Telegram Handle</label>
+                        <input id="subTgHandle" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs" value="${sub.telegramHandle}">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Telegram URL</label>
+                        <input id="subTgUrl" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs" value="${sub.telegramUrl}">
+                    </div>
+                </div>
+            </div>
+        `, async () => {
+            journalData.submit.headingKm = document.getElementById('subHeadKm').value;
+            journalData.submit.headingEn = document.getElementById('subHeadEn').value;
+            journalData.submit.descKm = document.getElementById('subDescKm').value;
+            journalData.submit.descEn = document.getElementById('subDescEn').value;
+            journalData.submit.email = document.getElementById('subEmail').value;
+            journalData.submit.telegramHandle = document.getElementById('subTgHandle').value;
+            journalData.submit.telegramUrl = document.getElementById('subTgUrl').value;
+            renderSubmit();
+            await saveJournalState();
+        });
+    }
+
+    // LANGUAGE, FILTERING & UI UTILITIES
     function applyTranslations() {
         document.documentElement.lang = currentLang;
         document.getElementById('langToggleText').textContent = currentLang === 'km' ? 'EN' : 'ខ្មែរ';
@@ -503,6 +1842,7 @@
         currentLang = currentLang === 'km' ? 'en' : 'km';
         localStorage.setItem('RF_LANG', currentLang);
         applyTranslations();
+        renderAll();
         showToast(currentLang === 'en' ? 'Switched to English' : 'បានប្តូរទៅជាភាសាខ្មែរ');
     }
 
@@ -526,8 +1866,15 @@
                 return;
             }
 
+            const cards = block.querySelectorAll('.article-card');
+            if (cards.length === 0 && !query) {
+                block.classList.remove('hidden');
+                totalVisible++;
+                return;
+            }
+
             let visibleInBlock = 0;
-            block.querySelectorAll('.article-card').forEach(card => {
+            cards.forEach(card => {
                 const text = card.textContent.toLowerCase();
                 if (!query || text.includes(query)) {
                     card.classList.remove('hidden');
@@ -560,12 +1907,19 @@
         setTimeout(() => {
             toast.classList.add('translate-y-20', 'opacity-0');
             toast.classList.remove('translate-y-0', 'opacity-100');
-        }, 3200);
+        }, 3500);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
         applyTranslations();
-        lucide.createIcons();
+        loadJournalData();
+
+        window.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+                e.preventDefault();
+                openLoginModal();
+            }
+        });
 
         const mobileBtn = document.getElementById('mobileMenuBtn');
         const mobileMenu = document.getElementById('mobileMenu');
