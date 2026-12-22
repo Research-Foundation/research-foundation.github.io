@@ -1,0 +1,89 @@
+{
+  "updatedAt": 1797956697188,
+  "hero": {
+    "badge": "Open Access • Zero-APC • CC BY 4.0",
+    "meta": "Publisher: Research Foundation Cambodia • Frequency: Biannual",
+    "title": "Journal of Research Foundation",
+    "subtitleKm": "ទស្សនាវដ្ដីវិទ្យាសាស្ត្របើកចំហឥតគិតថ្លៃ ផ្សព្វផ្សាយលទ្ធផលស្រាវជ្រាវផ្នែក កសិកម្ម វិទ្យាសាស្ត្រចំណីអាហារ ជីវបច្ចេកវិទ្យា មីក្រូជីវសាស្ត្រ បរិស្ថាន និងជីវស្ថិតិ។",
+    "subtitleEn": "A free, open-access scientific journal publishing peer-reviewed research in agriculture, food science, biotechnology, microbiology, environmental science, and biostatistics.",
+    "statFee": "$0 (Free Open Access)",
+    "statReview": "Peer-Reviewed",
+    "statVolume": "Vol. 1, No. 1 (2026)",
+    "statLangs": "English"
+  },
+  "issues": [
+    {
+      "id": "v1-i1",
+      "isCurrent": true,
+      "shortLabel": "Vol. 1, No. 1 (2026)",
+      "title": "Volume 1, Issue 1 (2026)",
+      "meta": "Published: December 2026 • Open Access"
+    }
+  ],
+  "articles": [
+    {
+      "id": "jrf-2026-001",
+      "issueId": "v1-i1",
+      "type": "Research Article",
+      "volPages": "Vol. 1, No. 1, pp. 1–12",
+      "pubDate": "2026-12-22",
+      "title": "Example Title: Physicochemical and Microbiological Quality Assessment of Regional Water Resources in Kratie Province, Cambodia",
+      "authors": [
+        {
+          "name": "In Sokra",
+          "orcid": "0009-0002-8842-8070"
+        },
+        {
+          "name": "Srun Somaly",
+          "orcid": ""
+        },
+        {
+          "name": "Horn Sarun",
+          "orcid": ""
+        }
+      ],
+      "doi": "https://doi.org/10.21203/rs.3.rs-12143318/v1",
+      "abstract": "Replace this sample text with your article's actual abstract. Provide a concise summary of the background, experimental methodology, principal quantitative findings, and practical conclusions of the study (typically 150–250 words).",
+      "citation": "In, S., Srun, S., & Horn, S. (2026). Example Title: Physicochemical and Microbiological Quality Assessment of Regional Water Resources in Kratie Province, Cambodia. Journal of Research Foundation, 1(1), 1–12. https://doi.org/10.21203/rs.3.rs-12143318/v1",
+      "htmlUrl": "articles/jrf-2026-001.html",
+      "pdfUrl": "articles/jrf-2026-001.pdf",
+      "pdfName": "jrf-2026-001.pdf"
+    }
+  ],
+  "scope": {
+    "title": "Journal Scope & Open Access Policy",
+    "intro": "The Journal of Research Foundation (JRF) publishes original research articles, short communications, and systematic reviews covering:",
+    "items": [
+      "Agricultural Sciences, Plant Pathology & Postharvest Technology",
+      "Food Engineering, Fermentation & Food Safety",
+      "Biotechnology, Applied Microbiology & Environmental Water Quality",
+      "Biostatistics, Experimental Design & Scientific Computing"
+    ],
+    "license": "All published articles are distributed under the Creative Commons Attribution 4.0 International License (CC BY 4.0) with zero Article Processing Charges ($0 APC)."
+  },
+  "editorial": [
+    {
+      "id": "ed1",
+      "role": "Editor-in-Chief",
+      "name": "In Sokra, M.Sc.",
+      "orcid": "0009-0002-8842-8070",
+      "affiliation": "Department of Food Engineering, Faculty of Agro-Industry, University of Kratie, Cambodia"
+    },
+    {
+      "id": "ed2",
+      "role": "Associate Editors & Reviewers",
+      "name": "Editorial & Peer-Review Panel",
+      "orcid": "",
+      "affiliation": "Open call for academic reviewers in Plant Pathology, Food Science, Microbiology, and Biostatistics. Contact the editorial office to join."
+    }
+  ],
+  "submit": {
+    "headingKm": "ដាក់ស្នើអត្ថបទស្រាវជ្រាវសម្រាប់បោះពុម្ព (Submit Manuscript)",
+    "headingEn": "Submit a Manuscript for Publication",
+    "descKm": "ផ្ញើអត្ថបទស្រាវជ្រាវជាឯកសារ Word (.docx) តាមទម្រង់ IMRAD រួមជាមួយឈ្មោះអ្នកនិពន្ធ និងលេខ ORCID មកកាន់អ៊ីមែលផ្លូវការរបស់គណៈនិពន្ធ ដោយឥតគិតថ្លៃសេវាបោះពុម្ព ($0 APC)។",
+    "descEn": "Submit your IMRAD-formatted manuscript (.docx) with author affiliations and ORCID iDs to the editorial office email. Publication is 100% free ($0 APC).",
+    "email": "contact@researchfoundation.top",
+    "telegramHandle": "@Sokra25",
+    "telegramUrl": "https://t.me/Sokra25"
+  }
+}
