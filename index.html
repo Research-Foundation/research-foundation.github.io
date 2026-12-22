@@ -152,14 +152,14 @@
         }
         .nav-item[data-menu="software"].active::after { width: 65%; opacity: 1; }
 
-        .nav-item[data-menu="publications"]::after { background-color: #c084fc; }
-        .nav-item[data-menu="publications"].active {
+        .nav-item[data-menu="journal"]::after { background-color: #c084fc; }
+        .nav-item[data-menu="journal"].active {
             color: #ffffff !important;
             background: linear-gradient(135deg, rgba(139, 92, 246, 0.35) 0%, rgba(109, 40, 217, 0.45) 100%) !important;
             border-color: rgba(167, 139, 250, 0.8) !important;
             box-shadow: 0 0 18px -2px rgba(139, 92, 246, 0.6) !important;
         }
-        .nav-item[data-menu="publications"].active::after { width: 65%; opacity: 1; }
+        .nav-item[data-menu="journal"].active::after { width: 65%; opacity: 1; }
 
         /* EXAMS TAB */
         .nav-item[data-menu="exams"]::after { background-color: #fb923c; }
@@ -329,9 +329,9 @@
                     <i data-lucide="laptop" class="w-4 h-4 text-cyan-400"></i>
                     <span data-i18n="navSoftware">កម្មវិធី</span>
                 </a>
-                <a href="#publications" data-menu="publications" class="nav-item px-3 py-2 rounded-xl border border-transparent hover:border-purple-500/30 hover:text-purple-300 transition-all flex items-center gap-1.5 whitespace-nowrap">
-                    <i data-lucide="newspaper" class="w-4 h-4 text-purple-400"></i>
-                    <span data-i18n="navPublications">អត្ថបទបោះពុម្ព</span>
+                <a href="journal.html" data-menu="journal" class="nav-item px-3 py-2 rounded-xl border border-transparent hover:border-purple-500/30 hover:text-purple-300 transition-all flex items-center gap-1.5 whitespace-nowrap">
+                    <i data-lucide="book-marked" class="w-4 h-4 text-purple-400"></i>
+                    <span data-i18n="navJournal">Journal</span>
                 </a>
                 <a href="#exams" data-menu="exams" class="nav-item px-3 py-2 rounded-xl border border-orange-500/30 hover:border-orange-400/60 hover:text-orange-300 transition-all flex items-center gap-1.5 whitespace-nowrap">
                     <i data-lucide="clipboard-check" class="w-4 h-4 text-orange-400"></i>
@@ -366,7 +366,7 @@
         <a href="#about" data-menu="about" data-i18n="mobAbout" class="mobile-link nav-item block px-4 py-2.5 rounded-xl text-slate-300 border border-transparent font-medium text-base transition-all">១. អំពីយើង (About)</a>
         <a href="#books" data-menu="books" data-i18n="mobBooks" class="mobile-link nav-item block px-4 py-2.5 rounded-xl text-slate-300 border border-transparent font-medium text-base transition-all">២. សៀវភៅ (Books)</a>
         <a href="#software" data-menu="software" data-i18n="mobSoftware" class="mobile-link nav-item block px-4 py-2.5 rounded-xl text-slate-300 border border-transparent font-medium text-base transition-all">៣. កម្មវិធី (Software)</a>
-        <a href="#publications" data-menu="publications" data-i18n="mobPublications" class="mobile-link nav-item block px-4 py-2.5 rounded-xl text-slate-300 border border-transparent font-medium text-base transition-all">៤. អត្ថបទបោះពុម្ព (Publications)</a>
+        <a href="journal.html" data-menu="journal" data-i18n="mobJournal" class="mobile-link nav-item block px-4 py-2.5 rounded-xl text-purple-300 border border-purple-500/30 font-medium text-base transition-all">៤. ទស្សនាវដ្តី (Journal)</a>
         <a href="#exams" data-menu="exams" data-i18n="mobExams" class="mobile-link nav-item block px-4 py-2.5 rounded-xl text-orange-300 border border-orange-500/30 font-medium text-base transition-all">៥. 📋 ការប្រឡង (Exams)</a>
         <a href="#training" data-menu="training" data-i18n="mobTraining" class="mobile-link nav-item block px-4 py-2.5 rounded-xl text-sky-300 border border-sky-500/30 font-medium text-base transition-all">៦. 🎓 វគ្គបណ្តុះបណ្តាល (Training)</a>
         <a href="#leadership" data-menu="leadership" data-i18n="mobFounder" class="mobile-link nav-item block px-4 py-2.5 rounded-xl text-slate-300 border border-transparent font-medium text-base transition-all">៧. ស្ថាបនិក (Founder)</a>
@@ -416,6 +416,9 @@
             <button onclick="openSoftwareShowcaseModal()" class="px-6 py-3 rounded-xl border border-cyan-500/60 bg-cyan-950/40 hover:bg-cyan-900/40 active:scale-95 text-cyan-300 font-semibold text-xs sm:text-sm transition-all flex items-center gap-2 shadow-lg shadow-cyan-950/40">
                 <i data-lucide="cpu" class="w-4 h-4 text-cyan-400 animate-pulse"></i> <span data-i18n="heroBtnSoftware">កម្មវិធី RF Analyzer v6.0 (Showcase)</span>
             </button>
+            <a href="journal.html" class="px-6 py-3 rounded-xl border border-purple-500/50 bg-purple-950/30 hover:bg-purple-900/40 active:scale-95 text-purple-300 font-semibold text-xs sm:text-sm transition-all flex items-center gap-2 shadow-lg shadow-purple-950/40">
+                <i data-lucide="book-marked" class="w-4 h-4 text-purple-400"></i> <span data-i18n="heroBtnJournal">ទស្សនាវដ្តី Journal</span>
+            </a>
             <a href="#exams" class="px-6 py-3 rounded-xl border border-orange-500/50 bg-orange-950/30 hover:bg-orange-900/40 active:scale-95 text-orange-300 font-semibold text-xs sm:text-sm transition-all flex items-center gap-2 shadow-lg shadow-orange-950/40">
                 <i data-lucide="clipboard-check" class="w-4 h-4 text-orange-400"></i> <span data-i18n="heroBtnExams">មជ្ឈមណ្ឌលប្រឡងតេស្ត</span>
             </a>
@@ -644,17 +647,21 @@
         </div>
     </section>
 
-    <!-- ៤. អត្ថបទបោះពុម្ព (PUBLICATIONS) -->
+    <!-- ៤. ទស្សនាវដ្តី (JOURNAL & PUBLICATIONS) -->
     <section id="publications" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800/80">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6">
             <div>
                 <div class="text-purple-400 text-xs uppercase font-bold tracking-widest flex items-center gap-2">
-                    <i data-lucide="newspaper" class="w-4 h-4"></i> <span data-i18n="pubEyebrow">៤. អត្ថបទបោះពុម្ព (Publications & Scholar)</span>
+                    <i data-lucide="book-marked" class="w-4 h-4"></i> <span data-i18n="pubEyebrow">៤. ទស្សនាវដ្តី និងអត្ថបទស្រាវជ្រាវ (Journal & Publications)</span>
                 </div>
-                <h2 data-i18n="pubHeading" class="text-2xl sm:text-4xl font-bold text-white mt-1">ស្នាដៃសិក្សាស្រាវជ្រាវបោះពុម្ពផ្សាយ</h2>
+                <h2 data-i18n="pubHeading" class="text-2xl sm:text-4xl font-bold text-white mt-1">ទស្សនាវដ្តីវិទ្យាសាស្ត្រ & ស្នាដៃបោះពុម្ពផ្សាយ</h2>
                 <p data-i18n="pubSubheading" class="text-xs text-slate-400 mt-1">ការស្រាវជ្រាវបែប Peer-Reviewed លើទស្សនាវដ្តីវិទ្យាសាស្ត្រជាតិ និងអន្តរជាតិ</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+                <a href="journal.html" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 active:scale-95 text-white font-semibold text-xs flex items-center gap-2 transition-all shadow-lg shadow-purple-950/60">
+                    <i data-lucide="book-marked" class="w-4 h-4"></i>
+                    <span data-i18n="pubOpenJournalBtn">ចូលទៅកាន់ទំព័រ Journal (journal.html)</span>
+                </a>
                 <button class="edit-only hidden px-3.5 py-2 rounded-xl bg-purple-500/20 border border-purple-500/50 text-purple-300 hover:bg-purple-500 hover:text-navy-950 text-xs font-semibold transition-all flex items-center gap-1.5 active:scale-95 shadow-md" onclick="openNewPubModal()">
                     <i data-lucide="plus-circle" class="w-4 h-4"></i> បន្ថែមអត្ថបទថ្មី (Auto DOI)
                 </button>
@@ -800,7 +807,7 @@
                 <a href="#about" data-i18n="footNav1" class="hover:text-emerald-400 transition-colors">១. អំពីយើង</a>
                 <a href="#books" data-i18n="footNav2" class="hover:text-amber-400 transition-colors">២. សៀវភៅ</a>
                 <a href="#software" data-i18n="footNav3" class="hover:text-cyan-400 transition-colors">៣. កម្មវិធី</a>
-                <a href="#publications" data-i18n="footNav4" class="hover:text-purple-400 transition-colors">៤. អត្ថបទបោះពុម្ព</a>
+                <a href="journal.html" data-i18n="footNav4" class="hover:text-purple-400 transition-colors">៤. Journal</a>
                 <a href="#exams" data-i18n="footNav5" class="hover:text-orange-400 transition-colors">៥. ការប្រឡង</a>
                 <a href="#training" data-i18n="footNav6" class="hover:text-sky-400 transition-colors">៦. វគ្គបណ្តុះបណ្តាល</a>
                 <a href="#leadership" data-i18n="footNav7" class="hover:text-rose-400 transition-colors">៧. ស្ថាបនិក</a>
@@ -1151,14 +1158,14 @@
             navAbout: "អំពីយើង",
             navBooks: "សៀវភៅ",
             navSoftware: "កម្មវិធី",
-            navPublications: "អត្ថបទបោះពុម្ព",
+            navJournal: "Journal",
             navExams: "ការប្រឡង",
             navTraining: "វគ្គបណ្តុះបណ្តាល",
             navFounder: "ស្ថាបនិក",
             mobAbout: "១. អំពីយើង (About)",
             mobBooks: "២. សៀវភៅ (Books)",
             mobSoftware: "៣. កម្មវិធី (Software)",
-            mobPublications: "៤. អត្ថបទបោះពុម្ព (Publications)",
+            mobJournal: "៤. ទស្សនាវដ្តី (Journal)",
             mobExams: "៥. 📋 ការប្រឡង (Exams)",
             mobTraining: "៦. 🎓 វគ្គបណ្តុះបណ្តាល (Training)",
             mobFounder: "៧. ស្ថាបនិក (Founder)",
@@ -1168,6 +1175,7 @@
             personalLabel: "ផ្ទាល់ខ្លួន",
             heroBtnBooks: "មើលសៀវភៅសម្រាប់លក់",
             heroBtnSoftware: "កម្មវិធី RF Analyzer v6.0 (Showcase)",
+            heroBtnJournal: "ទស្សនាវដ្តី Journal",
             heroBtnExams: "មជ្ឈមណ្ឌលប្រឡងតេស្ត",
             heroBtnTraining: "វគ្គបណ្តុះបណ្តាល",
             aboutEyebrow: "១. អំពីយើង (About Research Foundation)",
@@ -1207,9 +1215,10 @@
             toolPriceLabel: "តម្លៃកម្មវិធី",
             toolInquireMore: "សាកសួរបន្ថែម",
             toolOrderTg: "បញ្ជាទិញ (@Sokra25)",
-            pubEyebrow: "៤. អត្ថបទបោះពុម្ព (Publications & Scholar)",
-            pubHeading: "ស្នាដៃសិក្សាស្រាវជ្រាវបោះពុម្ពផ្សាយ",
+            pubEyebrow: "៤. ទស្សនាវដ្តី និងអត្ថបទស្រាវជ្រាវ (Journal & Publications)",
+            pubHeading: "ទស្សនាវដ្តីវិទ្យាសាស្ត្រ & ស្នាដៃបោះពុម្ពផ្សាយ",
             pubSubheading: "ការស្រាវជ្រាវបែប Peer-Reviewed លើទស្សនាវដ្តីវិទ្យាសាស្ត្រជាតិ និងអន្តរជាតិ",
+            pubOpenJournalBtn: "ចូលទៅកាន់ទំព័រ Journal (journal.html)",
             pubAuthorsLabel: "អ្នកនិពន្ធ៖",
             examsEyebrow: "៥. មជ្ឈមណ្ឌលប្រឡង និងតេស្តសមត្ថភាព (Exams & Assessment)",
             examsHeading: "ប្រព័ន្ធប្រឡងវាស់ស្ទង់ចំណេះដឹងវិទ្យាសាស្ត្រ",
@@ -1229,7 +1238,7 @@
             footNav1: "១. អំពីយើង",
             footNav2: "២. សៀវភៅ",
             footNav3: "៣. កម្មវិធី",
-            footNav4: "៤. អត្ថបទបោះពុម្ព",
+            footNav4: "៤. Journal",
             footNav5: "៥. ការប្រឡង",
             footNav6: "៦. វគ្គបណ្តុះបណ្តាល",
             footNav7: "៧. ស្ថាបនិក",
@@ -1263,14 +1272,14 @@
             navAbout: "About Us",
             navBooks: "Books",
             navSoftware: "Software",
-            navPublications: "Publications",
+            navJournal: "Journal",
             navExams: "Exams",
             navTraining: "Training",
             navFounder: "Founder",
             mobAbout: "1. About Us",
             mobBooks: "2. Books",
             mobSoftware: "3. Software",
-            mobPublications: "4. Publications",
+            mobJournal: "4. Journal",
             mobExams: "5. 📋 Exams",
             mobTraining: "6. 🎓 Training",
             mobFounder: "7. Founder",
@@ -1280,6 +1289,7 @@
             personalLabel: "Personal",
             heroBtnBooks: "Browse Books for Sale",
             heroBtnSoftware: "RF Analyzer v6.0 (Showcase)",
+            heroBtnJournal: "Open Access Journal",
             heroBtnExams: "Assessment & Exam Center",
             heroBtnTraining: "Training Courses",
             aboutEyebrow: "1. ABOUT US (RESEARCH FOUNDATION)",
@@ -1319,9 +1329,10 @@
             toolPriceLabel: "Price",
             toolInquireMore: "Inquire",
             toolOrderTg: "Order (@Sokra25)",
-            pubEyebrow: "4. PEER-REVIEWED PUBLICATIONS & SCHOLAR",
-            pubHeading: "Published Scientific Research",
+            pubEyebrow: "4. JOURNAL & PEER-REVIEWED PUBLICATIONS",
+            pubHeading: "Scientific Journal & Published Research",
             pubSubheading: "Peer-reviewed research articles published in national and international scientific journals.",
+            pubOpenJournalBtn: "Open Journal Portal (journal.html)",
             pubAuthorsLabel: "Authors:",
             examsEyebrow: "5. EXAMS & ASSESSMENT CENTER",
             examsHeading: "Scientific Knowledge Assessment System",
@@ -1341,7 +1352,7 @@
             footNav1: "1. About Us",
             footNav2: "2. Books",
             footNav3: "3. Software",
-            footNav4: "4. Publications",
+            footNav4: "4. Journal",
             footNav5: "5. Exams",
             footNav6: "6. Training",
             footNav7: "7. Founder",
