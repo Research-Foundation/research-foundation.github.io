@@ -116,25 +116,25 @@
     </div>
 
     <div class="flex items-center gap-2 flex-wrap">
-        <button id="toggleEditBtn" onclick="toggleEditMode()" class="px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500 hover:text-navy-950 border border-amber-500/40 text-amber-300 font-medium text-xs transition-all flex items-center gap-1.5 active:scale-95">
+        <button id="toggleEditBtn" type="button" onclick="toggleEditMode()" class="px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500 hover:text-navy-950 border border-amber-500/40 text-amber-300 font-medium text-xs transition-all flex items-center gap-1.5 active:scale-95">
             <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
             <span id="toggleEditText">បិទរបៀបកែសម្រួល</span>
         </button>
-        <button onclick="forcePullFromCloud()" class="px-2.5 py-1 rounded-lg bg-emerald-950/60 hover:bg-emerald-600 hover:text-white border border-emerald-500/30 text-emerald-300 text-xs transition-all flex items-center gap-1" title="ទាញទិន្នន័យថ្មីបំផុតពី GitHub">
+        <button type="button" onclick="forcePullFromCloud()" class="px-2.5 py-1 rounded-lg bg-emerald-950/60 hover:bg-emerald-600 hover:text-white border border-emerald-500/30 text-emerald-300 text-xs transition-all flex items-center gap-1" title="ទាញទិន្នន័យថ្មីបំផុតពី GitHub">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
             <span class="hidden md:inline">Sync Now</span>
         </button>
-        <button onclick="openGitHubModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-sky-600 hover:text-white text-slate-300 text-xs transition-all flex items-center gap-1" title="កំណត់ GitHub Auto-Sync">
+        <button type="button" onclick="openGitHubModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-sky-600 hover:text-white text-slate-300 text-xs transition-all flex items-center gap-1" title="កំណត់ GitHub Auto-Sync">
             <i data-lucide="github" class="w-3.5 h-3.5"></i>
             <span class="hidden md:inline">GitHub Sync</span>
         </button>
-        <button onclick="exportJournalJson()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition-all flex items-center gap-1" title="ទាញយក journal-data.json">
+        <button type="button" onclick="exportJournalJson()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition-all flex items-center gap-1" title="ទាញយក journal-data.json">
             <i data-lucide="download" class="w-3.5 h-3.5"></i> Export JSON
         </button>
-        <button onclick="resetJournalData()" class="px-2.5 py-1 rounded-lg bg-rose-950/40 hover:bg-rose-900 border border-rose-500/30 text-rose-300 text-xs transition-all flex items-center gap-1" title="កំណត់ទិន្នន័យដើមឡើងវិញ">
+        <button type="button" onclick="resetJournalData()" class="px-2.5 py-1 rounded-lg bg-rose-950/40 hover:bg-rose-900 border border-rose-500/30 text-rose-300 text-xs transition-all flex items-center gap-1" title="កំណត់ទិន្នន័យដើមឡើងវិញ">
             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
         </button>
-        <button onclick="adminLogout()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-600 hover:text-white text-slate-300 text-xs transition-all flex items-center gap-1" title="ចាកចេញ">
+        <button type="button" onclick="adminLogout()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-600 hover:text-white text-slate-300 text-xs transition-all flex items-center gap-1" title="ចាកចេញ">
             <i data-lucide="log-out" class="w-3.5 h-3.5"></i> ចាកចេញ
         </button>
     </div>
@@ -150,20 +150,18 @@
 <header class="sticky top-0 z-40 glassmorphism">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-20 gap-3">
-            <!-- Brand (Double-click opens Admin Login) -->
-            <div class="flex items-center gap-3 group shrink-0 select-none">
-                <a href="index.html" ondblclick="event.preventDefault(); openLoginModal();" title="Double-click for Admin Login" class="flex items-center gap-3">
-                    <img src="logo.png" alt="Journal of Research Foundation Logo" class="w-11 h-11 object-contain rounded-xl shadow-md shadow-purple-500/10" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0f172a/a855f7?text=JRF';">
-                    <div class="leading-tight">
-                        <span class="text-base sm:text-lg font-bold text-white tracking-tight flex items-center gap-1.5 whitespace-nowrap">
-                            <span data-i18n="jrnBrand">ទស្សនាវដ្ដីមូលដ្ឋានស្រាវជ្រាវ</span>
-                            <span class="text-[10px] uppercase font-en tracking-wider bg-purple-500/15 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded-full font-semibold">JRF</span>
-                        </span>
-                        <span id="headerSubtitleText" class="block text-[11px] uppercase tracking-wider text-amber-400 font-semibold font-en whitespace-nowrap">
-                            Journal of Research Foundation • Open Access
-                        </span>
-                    </div>
-                </a>
+            <!-- Brand (Double-click on logo opens Admin Login; does NOT navigate away on single click) -->
+            <div ondblclick="openLoginModal()" title="Double-click for Admin Login" class="flex items-center gap-3 group shrink-0 select-none cursor-pointer">
+                <img src="logo.png" alt="Journal of Research Foundation Logo" class="w-11 h-11 object-contain rounded-xl shadow-md shadow-purple-500/10" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0f172a/a855f7?text=JRF';">
+                <div class="leading-tight">
+                    <span class="text-base sm:text-lg font-bold text-white tracking-tight flex items-center gap-1.5 whitespace-nowrap">
+                        <span data-i18n="jrnBrand">ទស្សនាវដ្ដីមូលដ្ឋានស្រាវជ្រាវ</span>
+                        <span class="text-[10px] uppercase font-en tracking-wider bg-purple-500/15 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded-full font-semibold">JRF</span>
+                    </span>
+                    <span id="headerSubtitleText" class="block text-[11px] uppercase tracking-wider text-amber-400 font-semibold font-en whitespace-nowrap">
+                        Journal of Research Foundation • Open Access
+                    </span>
+                </div>
             </div>
 
             <!-- Desktop Nav -->
@@ -192,11 +190,14 @@
 
             <!-- Controls -->
             <div class="flex items-center gap-2 shrink-0">
-                <button id="langToggleBtn" onclick="toggleLanguage()" class="px-3 py-2 rounded-xl bg-slate-900/95 hover:bg-slate-800 border border-amber-500/40 text-amber-300 font-semibold text-xs flex items-center gap-1.5 transition-all active:scale-95">
+                <button id="langToggleBtn" type="button" onclick="toggleLanguage()" class="px-3 py-2 rounded-xl bg-slate-900/95 hover:bg-slate-800 border border-amber-500/40 text-amber-300 font-semibold text-xs flex items-center gap-1.5 transition-all active:scale-95">
                     <i data-lucide="languages" class="w-4 h-4 text-amber-400"></i>
                     <span id="langToggleText" class="font-en tracking-wide">EN</span>
                 </button>
-                <button id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-xl border border-slate-800 bg-slate-900/80 text-slate-400 hover:text-white" aria-label="Menu">
+                <button type="button" onclick="openLoginModal()" class="p-2 rounded-xl bg-slate-900/95 hover:bg-slate-800 border border-slate-700 text-slate-400 hover:text-amber-300 transition-all" title="Admin Edit Mode">
+                    <i data-lucide="lock" class="w-4 h-4"></i>
+                </button>
+                <button id="mobileMenuBtn" type="button" class="lg:hidden p-2.5 rounded-xl border border-slate-800 bg-slate-900/80 text-slate-400 hover:text-white" aria-label="Menu">
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -217,7 +218,7 @@
 
     <!-- JOURNAL HERO BANNER -->
     <section class="p-8 sm:p-10 rounded-3xl border border-purple-500/30 bg-gradient-to-br from-slate-900 via-navy-900 to-purple-950/35 card-glass space-y-6 relative">
-        <button onclick="openEditHeroModal()" class="edit-only hidden absolute top-5 right-5 px-3 py-1.5 rounded-xl bg-purple-500/20 border border-purple-500/40 text-purple-300 hover:bg-purple-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1.5 shadow transition-all">
+        <button type="button" onclick="openEditHeroModal()" class="edit-only hidden absolute top-5 right-5 px-3 py-1.5 rounded-xl bg-purple-500/20 border border-purple-500/40 text-purple-300 hover:bg-purple-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1.5 shadow transition-all">
             <i data-lucide="pencil" class="w-3.5 h-3.5"></i> កែសម្រួលព័ត៌មានទស្សនាវដ្ដី
         </button>
 
@@ -274,10 +275,10 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2.5">
-                <button onclick="openNewIssueModal()" class="edit-only hidden px-3.5 py-2.5 rounded-xl bg-amber-500/20 border border-amber-500/50 text-amber-300 hover:bg-amber-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1.5 transition-all shadow">
+                <button type="button" onclick="openNewIssueModal()" class="edit-only hidden px-3.5 py-2.5 rounded-xl bg-amber-500/20 border border-amber-500/50 text-amber-300 hover:bg-amber-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1.5 transition-all shadow">
                     <i data-lucide="folder-plus" class="w-4 h-4"></i> បង្កើត Volume / Issue ថ្មី
                 </button>
-                <button onclick="openNewArticleModal()" class="edit-only hidden px-3.5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-lg shadow-purple-950/50">
+                <button type="button" onclick="openNewArticleModal()" class="edit-only hidden px-3.5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-lg shadow-purple-950/50">
                     <i data-lucide="plus-circle" class="w-4 h-4"></i> បន្ថែមអត្ថបទថ្មី (Add Article)
                 </button>
 
@@ -300,7 +301,7 @@
         </div>
     </section>
 
-    <!-- CURRENT ISSUE & ARCHIVE ARTICLES LIST (Static HTML preserved for SEO crawlers; dynamically updated via JS) -->
+    <!-- CURRENT ISSUE & ARCHIVE ARTICLES LIST -->
     <section id="current-issue" class="space-y-10 scroll-mt-24">
         <div id="issuesContainer" class="space-y-10">
             <!-- ==================== ISSUE BLOCK: VOL. 1, NO. 1 (2026) ==================== -->
@@ -401,7 +402,7 @@
     <!-- EDITORIAL BOARD & AIMS/SCOPE -->
     <section id="editorial" class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 border-t border-slate-800/80 scroll-mt-24">
         <div class="lg:col-span-6 p-7 rounded-3xl card-glass space-y-4 relative">
-            <button onclick="openEditScopeModal()" class="edit-only hidden absolute top-5 right-5 px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1 transition-all">
+            <button type="button" onclick="openEditScopeModal()" class="edit-only hidden absolute top-5 right-5 px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1 transition-all">
                 <i data-lucide="pencil" class="w-3.5 h-3.5"></i> កែសម្រួល
             </button>
 
@@ -425,7 +426,7 @@
         </div>
 
         <div class="lg:col-span-6 p-7 rounded-3xl card-glass space-y-4 relative">
-            <button onclick="openNewEditorModal()" class="edit-only hidden absolute top-5 right-5 px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-500/40 text-purple-300 hover:bg-purple-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1 transition-all">
+            <button type="button" onclick="openNewEditorModal()" class="edit-only hidden absolute top-5 right-5 px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-500/40 text-purple-300 hover:bg-purple-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1 transition-all">
                 <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> បន្ថែមសមាជិក
             </button>
 
@@ -442,7 +443,7 @@
 
     <!-- SUBMIT MANUSCRIPT SECTION -->
     <section id="submit" class="p-8 sm:p-10 rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-navy-900 to-emerald-950/30 card-glass flex flex-col md:flex-row items-center justify-between gap-6 scroll-mt-24 relative">
-        <button onclick="openEditSubmitModal()" class="edit-only hidden absolute top-5 right-5 px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1 transition-all">
+        <button type="button" onclick="openEditSubmitModal()" class="edit-only hidden absolute top-5 right-5 px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1 transition-all">
             <i data-lucide="pencil" class="w-3.5 h-3.5"></i> កែសម្រួល
         </button>
 
@@ -485,6 +486,7 @@
             <a href="#current-issue" class="hover:text-purple-400 transition-colors">Current Issue</a>
             <a href="#archives" class="hover:text-amber-400 transition-colors">Archives</a>
             <a href="#submit" class="hover:text-emerald-400 transition-colors">Submit</a>
+            <button type="button" onclick="openLoginModal()" class="hover:text-amber-300 transition-colors">Admin</button>
         </div>
         <p class="text-slate-500 font-en text-[11px]">&copy; 2026 Research Foundation Cambodia.</p>
     </div>
@@ -497,7 +499,7 @@
             <h3 class="text-base font-bold text-white flex items-center gap-2">
                 <i data-lucide="lock" class="w-5 h-5 text-emerald-400"></i> ផ្ទាំងចូលគ្រប់គ្រង (Admin Login)
             </h3>
-            <button onclick="closeLoginModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
+            <button type="button" onclick="closeLoginModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
@@ -517,8 +519,8 @@
             </div>
         </div>
         <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
-            <button onclick="closeLoginModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium">បោះបង់</button>
-            <button onclick="checkAdminLogin()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md">
+            <button type="button" onclick="closeLoginModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium">បោះបង់</button>
+            <button type="button" onclick="checkAdminLogin()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md">
                 <i data-lucide="log-in" class="w-4 h-4"></i> ផ្ទៀងផ្ទាត់
             </button>
         </div>
@@ -532,7 +534,7 @@
             <h3 class="text-base font-bold text-white flex items-center gap-2">
                 <i data-lucide="github" class="w-5 h-5 text-sky-400"></i> កំណត់ GitHub Cloud Sync
             </h3>
-            <button onclick="closeGitHubModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
+            <button type="button" onclick="closeGitHubModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
@@ -546,7 +548,7 @@
             </div>
             <div>
                 <label class="block text-slate-400 mb-1">Repository Name</label>
-                <input id="ghRepoInput" type="text" value="research-foundation.github.io" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                <input id="ghRepoInput" type="text" value="research-foundation" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
             </div>
             <div>
                 <label class="block text-slate-400 mb-1">Branch</label>
@@ -558,8 +560,8 @@
             </div>
         </div>
         <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
-            <button onclick="closeGitHubModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs">បោះបង់</button>
-            <button onclick="saveGitHubConfig()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold flex items-center gap-1">
+            <button type="button" onclick="closeGitHubModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs">បោះបង់</button>
+            <button type="button" onclick="saveGitHubConfig()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold flex items-center gap-1">
                 <i data-lucide="save" class="w-4 h-4"></i> រក្សាទុក &amp; Sync ឥឡូវនេះ
             </button>
         </div>
@@ -573,7 +575,7 @@
             <h3 id="modalTitle" class="text-lg font-bold text-white flex items-center gap-2">
                 <i data-lucide="edit" class="w-5 h-5 text-amber-400"></i> កែសម្រួលទិន្នន័យ
             </h3>
-            <button onclick="closeModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
+            <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
@@ -581,10 +583,10 @@
         <div id="modalBody" class="space-y-4 text-xs sm:text-sm"></div>
 
         <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
-            <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">
                 បោះបង់
             </button>
-            <button id="modalSaveBtn" onclick="saveModalChanges()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg shadow-emerald-950/60">
+            <button id="modalSaveBtn" type="button" onclick="saveModalChanges()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg shadow-emerald-950/60">
                 <i data-lucide="save" class="w-4 h-4"></i> រក្សាទុក &amp; Sync គ្រប់ឧបករណ៍
             </button>
         </div>
@@ -900,7 +902,7 @@
                 return true;
             } else {
                 const errData = await commitResponse.json();
-                alert('បរាជ័យក្នុងការ Commit ទៅ GitHub៖ ' + (errData.message || 'សូមពិនិត្យ GitHub Token ឡើងវិញ'));
+                alert('បរាជ័យក្នុងការ Commit ទៅ GitHub៖ ' + (errData.message || 'សូមពិនិត្យ GitHub Owner / Repo Name ឬ Token ឡើងវិញ'));
                 return false;
             }
         } catch (err) {
@@ -931,10 +933,18 @@
 
     // ADMIN AUTH
     function openLoginModal() {
+        if (isAdminLoggedIn) {
+            isEditMode = true;
+            localStorage.setItem('RF_ADMIN_EDIT_MODE', 'true');
+            updateAdminUI();
+            renderAll();
+            showToast('Admin Edit Mode កំពុងបើកដំណើរការ!');
+            return;
+        }
         document.getElementById('adminPasswordInput').value = '';
         document.getElementById('loginErrorMsg').classList.add('hidden');
         document.getElementById('loginModal').classList.remove('hidden');
-        document.getElementById('adminPasswordInput').focus();
+        setTimeout(() => document.getElementById('adminPasswordInput').focus(), 50);
     }
 
     function closeLoginModal() {
@@ -1516,7 +1526,6 @@
 
     // 3. ADD / EDIT / DELETE ARTICLES
     function buildArticleFormHtml(art = null) {
-        const isEdit = Boolean(art);
         const a = art || {
             id: `jrf-${new Date().getFullYear()}-00${(journalData.articles?.length || 0) + 1}`,
             issueId: (journalData.issues && journalData.issues[0]?.id) || 'v1-i1',
@@ -1913,6 +1922,10 @@
     window.addEventListener('DOMContentLoaded', () => {
         applyTranslations();
         loadJournalData();
+
+        if (new URLSearchParams(window.location.search).get('admin') === '1') {
+            openLoginModal();
+        }
 
         window.addEventListener('keydown', (e) => {
             if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
