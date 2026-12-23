@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797995194164,
+  "updatedAt": 1797996568299,
   "hero": {
     "badge": "Open Access • Zero-APC • CC BY 4.0",
     "meta": "Publisher: Research Foundation Cambodia • Frequency: Biannual",
@@ -11,6 +11,63 @@
     "statVolume": "Vol. 1, No. 1 (2026)",
     "statLangs": "English"
   },
+  "indexingNote": "Transparency Notice: JRF currently links Crossref DOIs via verified Research Square preprint archiving while preparing direct Crossref publisher membership. DOAJ evaluation is in progress, and Scopus application is scheduled upon completing the required publication history.",
+  "indexing": [
+    {
+      "id": "idx-scholar",
+      "name": "Google Scholar",
+      "statusType": "indexed",
+      "statusLabel": "Indexed / Active",
+      "icon": "graduation-cap",
+      "description": "Full Highwire Press citation_* metadata, searchable PDFs, and automated sitemap.xml indexing.",
+      "url": "https://scholar.google.com/"
+    },
+    {
+      "id": "idx-crossref",
+      "name": "Crossref DOI",
+      "statusType": "preprint",
+      "statusLabel": "Preprint DOI (Research Square)",
+      "icon": "link-2",
+      "description": "Articles link verified Crossref DOIs via Research Square preprint deposition while direct JRF Crossref prefix registration is in preparation.",
+      "url": "https://www.crossref.org/"
+    },
+    {
+      "id": "idx-orcid",
+      "name": "ORCID Registry",
+      "statusType": "indexed",
+      "statusLabel": "Integrated",
+      "icon": "badge-check",
+      "description": "Verified researcher ORCID iDs embedded in article pages, HTML citation metadata, and editorial profiles.",
+      "url": "https://orcid.org/"
+    },
+    {
+      "id": "idx-doaj",
+      "name": "DOAJ",
+      "statusType": "applying",
+      "statusLabel": "Application in Progress",
+      "icon": "clock",
+      "description": "Directory of Open Access Journals — compliant with CC BY 4.0, Zero-APC, and transparent peer-review standards.",
+      "url": "https://doaj.org/"
+    },
+    {
+      "id": "idx-scopus",
+      "name": "Scopus (Elsevier)",
+      "statusType": "planned",
+      "statusLabel": "Planned Evaluation",
+      "icon": "trending-up",
+      "description": "Scheduled for CSAB submission upon completing a consistent two-year publication track record and ISSN registration.",
+      "url": "https://www.scopus.com/"
+    },
+    {
+      "id": "idx-issn",
+      "name": "ISSN International",
+      "statusType": "applying",
+      "statusLabel": "Registration in Progress",
+      "icon": "hash",
+      "description": "Online e-ISSN assignment underway for formal bibliographic identification of Volume 1 (2026) onward.",
+      "url": "https://portal.issn.org/"
+    }
+  ],
   "issues": [
     {
       "id": "v1-i1",
@@ -33,7 +90,7 @@
       "firstPage": "1",
       "lastPage": "9",
       "volPages": "Vol. 1, No. 1, pp. 1–9",
-      "pubDate": "2026-12-22",
+      "pubDate": "2026-12-23",
       "title": "Isolation, Enumeration, Morphological Characterization, and Gram Staining of Culturable Gram-Positive Soil Bacilli from Agricultural Soil in Kratie, Cambodia",
       "authors": [
         {
@@ -57,9 +114,9 @@
           "orcid": "0009-0002-8842-8070"
         }
       ],
-      "doi": "https://doi.org/xxx",
-      "abstract": "A B S T R A C T\nSoil ecosystems harbor diverse microbial communities essential for nutrient cycling, agricultural productivity, environmental remediation, and food biotechnology. This study investigated the isolation, viable enumeration, macroscopic colony morphology, and Gram-staining cellular characteristics of culturable heterotrophic bacteria from nutrient-rich agricultural soil in Kratie, Cambodia. Two standard solid media—Nutrient Agar (NA; 6.0 g/200 mL) for bacterial cultivation and Potato Dextrose Agar (PDA; 8.0 g/200 mL) for fungal cultivation—were prepared and sterilized by autoclaving at 121 °C (15 psi) for 30 min. A 1.0 g soil sample was subjected to a 30-fold serial dilution series from 30⁻¹ to 30⁻⁴, and 100 µL aliquots from dilutions 30⁻² (DF = 900), 30⁻³ (DF = 27,000; duplicate plates), and 30⁻⁴ (DF = 810,000) were plated onto NA using the spread-plate method, complemented by four-quadrant streak plating for pure colony isolation. Following 24 h of inverted incubation, plate counts were 27 CFU at 30⁻², 10 and 11 CFU at 30⁻³ (mean: 10.5 ± 0.71 CFU; CV = 6.7%), and 8 CFU at 30⁻⁴. Only the 30⁻² plate fell within the statistically valid FDA Bacteriological Analytical Manual (BAM) countable range (25–250 CFU), yielding a reliable viable bacterial density of 2.43 × 10⁵ CFU/g soil (5.39 log₁₀ CFU/g; 95% Poisson CI: 1.60 × 10⁵–3.54 × 10⁵ CFU/g; Poisson RSE = 19.2%). Higher dilutions yielded sub-countable plates (<25 CFU) with elevated relative counting errors (30.2%–35.4%) and estimated aerobic plate counts (EAPC) of 2.84 × 10⁶ and 6.48 × 10⁷ CFU/g. Recovered colonies exhibited wide macroscopic diversity in pigmentation (white, cream, light yellow, orange), shape (circular, irregular), margin (entire, undulate, filamentous), elevation (flat, convex), and surface texture (smooth, glossy, dull, wrinkled). Subsequent Gram staining and light microscopy of purified cream-white colonies confirmed purple-stained, Gram-positive, rod-shaped bacilli arranged singly, in pairs, in short dividing chains, and in dense cellular aggregates. Together, the macroscopic and microscopic evidence strongly supports the presumptive recovery of indigenous Bacillus-like soil bacteria, while definitive species-level identification requires endospore staining, biochemical profiling, and 16S rRNA gene sequencing.",
-      "citation": "Chhinhfa, C., Phoeun, P., Sai, S., Thida, K., & Sokra, I. (2026). Isolation, Enumeration, Morphological Characterization, and Gram Staining of Culturable Gram-Positive Soil Bacilli from Agricultural Soil in Kratie, Cambodia. Journal of Research Foundation, 1(1), 1–9. https://doi.org/xxx",
+      "doi": "https://doi.org/10.21203/rs.3.rs-12214889/v1",
+      "abstract": "Abstract\n                \n                  Soil ecosystems harbor diverse microbial communities essential for nutrient cycling, agricultural productivity, environmental remediation, and food biotechnology. This study investigated the isolation, viable enumeration, macroscopic colony morphology, and Gram-staining cellular characteristics of culturable heterotrophic bacteria from nutrient-rich agricultural soil in Kratie, Cambodia. Two standard solid media—Nutrient Agar (NA; 6.0 g/200 mL) for bacterial cultivation and Potato Dextrose Agar (PDA; 8.0 g/200 mL) for fungal cultivation—were prepared and sterilized by autoclaving at 121 °C (15 psi) for 30 min. A 1.0 g soil sample was subjected to a 30-fold serial dilution series from 30⁻¹ to 30⁻⁴, and 100 µL aliquots from dilutions 30⁻² (DF = 900), 30⁻³ (DF = 27,000; duplicate plates), and 30⁻⁴ (DF = 810,000) were plated onto NA using the spread-plate method, complemented by four-quadrant streak plating for pure colony isolation. Following 24 h of inverted incubation, plate counts were 27 CFU at 30⁻², 10 and 11 CFU at 30⁻³ (mean: 10.5 ± 0.71 CFU; CV = 6.7%), and 8 CFU at 30⁻⁴. Only the 30⁻² plate fell within the statistically valid FDA Bacteriological Analytical Manual (BAM) countable range (25–250 CFU), yielding a reliable viable bacterial density of 2.43 × 10⁵ CFU/g soil (5.39 log₁₀ CFU/g; 95% Poisson CI: 1.60 × 10⁵–3.54 × 10⁵ CFU/g; Poisson RSE = 19.2%). Higher dilutions yielded sub-countable plates (&lt;25 CFU) with elevated relative counting errors (30.2%–35.4%) and estimated aerobic plate counts (EAPC) of 2.84 × 10⁶ and 6.48 × 10⁷ CFU/g. Recovered colonies exhibited wide macroscopic diversity in pigmentation (white, cream, light yellow, orange), shape (circular, irregular), margin (entire, undulate, filamentous), elevation (flat, convex), and surface texture (smooth, glossy, dull, wrinkled). Subsequent Gram staining and light microscopy of purified cream-white colonies confirmed purple-stained, Gram-positive, rod-shaped bacilli arranged singly, in pairs, in short dividing chains, and in dense cellular aggregates. Together, the macroscopic and microscopic evidence strongly supports the presumptive recovery of indigenous\n                  Bacillus\n                  -like soil bacteria, while definitive species-level identification requires endospore staining, biochemical profiling, and 16S rRNA gene sequencing.",
+      "citation": "Chhinhfa, C., Phoeun, P., Sai, S., Thida, K., & Sokra, I. (2026). Isolation, Enumeration, Morphological Characterization, and Gram Staining of Culturable Gram-Positive Soil Bacilli from Agricultural Soil in Kratie, Cambodia. Journal of Research Foundation, 1(1), 1–9. https://doi.org/10.21203/rs.3.rs-12214889/v1",
       "htmlUrl": "articles/jrf-2026-001.html",
       "pdfUrl": "articles/jrf-2026-001.pdf"
     }
