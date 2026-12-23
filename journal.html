@@ -174,6 +174,10 @@
                     <i data-lucide="arrow-left" class="w-4 h-4 text-slate-400"></i>
                     <span>Main Portal</span>
                 </a>
+                <a href="#indexing" class="px-3 py-2 rounded-xl hover:bg-sky-500/20 hover:text-sky-300 transition-all flex items-center gap-1.5">
+                    <i data-lucide="database" class="w-4 h-4 text-sky-400"></i>
+                    <span>Indexing</span>
+                </a>
                 <a href="#current-issue" class="px-3 py-2 rounded-xl hover:bg-purple-500/20 hover:text-purple-300 transition-all flex items-center gap-1.5">
                     <i data-lucide="file-text" class="w-4 h-4 text-purple-400"></i>
                     <span>Current Issue</span>
@@ -188,7 +192,7 @@
                 </a>
                 <a href="#submit" class="px-3 py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600 hover:text-white transition-all flex items-center gap-1.5">
                     <i data-lucide="send" class="w-4 h-4"></i>
-                    <span>Submit Manuscript</span>
+                    <span>Submit</span>
                 </a>
             </nav>
 
@@ -208,6 +212,7 @@
     <!-- Mobile Menu -->
     <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-800 bg-navy-900/98 px-5 pt-3 pb-5 space-y-2 text-sm">
         <a href="index.html" class="block px-4 py-2 rounded-xl text-slate-300 hover:bg-slate-800">← Main Portal</a>
+        <a href="#indexing" class="mobile-link block px-4 py-2 rounded-xl text-sky-300 hover:bg-slate-800">Indexing &amp; Databases</a>
         <a href="#current-issue" class="mobile-link block px-4 py-2 rounded-xl text-purple-300 hover:bg-slate-800">Current Issue</a>
         <a href="#archives" class="mobile-link block px-4 py-2 rounded-xl text-amber-300 hover:bg-slate-800">Archives</a>
         <a href="#editorial" class="mobile-link block px-4 py-2 rounded-xl text-cyan-300 hover:bg-slate-800">Editorial Board</a>
@@ -262,8 +267,50 @@
         </div>
     </section>
 
+    <!-- INDEXING, ABSTRACTING & PERSISTENT IDENTIFIERS (TRANSPARENT PUBLISHER-GRADE ROADMAP) -->
+    <section id="indexing" class="space-y-6 scroll-mt-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+                <div class="text-sky-400 text-xs uppercase font-bold tracking-widest flex items-center gap-2">
+                    <i data-lucide="database" class="w-4 h-4"></i>
+                    <span>INDEXING, ABSTRACTING &amp; PERSISTENT IDENTIFIERS</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
+                    Discoverability &amp; Indexing Roadmap
+                </h2>
+                <p id="indexingSubtitle" class="text-xs sm:text-sm text-slate-400 mt-1 max-w-3xl font-light">
+                    Transparent status of JRF's bibliographic indexing, persistent identifiers, and international database evaluations.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="openNewIndexingModal()" class="edit-only hidden px-3.5 py-2 rounded-xl bg-sky-500/20 border border-sky-500/40 text-sky-300 hover:bg-sky-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i> + Add Index
+                </button>
+            </div>
+        </div>
+
+        <!-- Dynamic Indexing Cards Grid -->
+        <div id="indexingGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Populated dynamically by renderIndexing() -->
+        </div>
+
+        <!-- Transparent DOI & Evaluation Transparency Note -->
+        <div id="indexingNoteBar" class="p-4 sm:p-5 rounded-2xl bg-slate-900/70 border border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400">
+            <div class="flex items-start gap-2.5 leading-relaxed">
+                <i data-lucide="info" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
+                <span id="indexingNoteText">
+                    <strong class="text-slate-200">Transparency Notice:</strong> JRF currently links Crossref DOIs via verified Research Square preprint archiving while preparing direct Crossref publisher membership. DOAJ evaluation is in progress, and Scopus application is scheduled upon completing the required publication history.
+                </span>
+            </div>
+            <button type="button" onclick="openEditIndexingNoteModal()" class="edit-only hidden shrink-0 px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-500/40 text-sky-300 hover:bg-sky-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit Note
+            </button>
+        </div>
+    </section>
+
     <!-- ARCHIVES FILTER & SEARCH BAR -->
-    <section id="archives" class="space-y-6 scroll-mt-24">
+    <section id="archives" class="space-y-6 scroll-mt-24 pt-4 border-t border-slate-800/80">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
                 <div class="text-amber-400 text-xs uppercase font-bold tracking-widest flex items-center gap-2">
@@ -400,44 +447,82 @@
         </div>
     </section>
 
-    <!-- EDITORIAL BOARD & AIMS/SCOPE -->
-    <section id="editorial" class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 border-t border-slate-800/80 scroll-mt-24">
-        <div class="lg:col-span-6 p-7 rounded-3xl card-glass space-y-4 relative">
-            <button type="button" onclick="openEditScopeModal()" class="edit-only hidden absolute top-5 right-5 px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1 transition-all">
-                <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit
-            </button>
+    <!-- EDITORIAL BOARD, AIMS/SCOPE & PUBLICATION ETHICS (DOAJ & SCOPUS COMPLIANCE) -->
+    <section id="editorial" class="space-y-6 pt-6 border-t border-slate-800/80 scroll-mt-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 p-7 rounded-3xl card-glass space-y-4 relative">
+                <button type="button" onclick="openEditScopeModal()" class="edit-only hidden absolute top-5 right-5 px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1 transition-all">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit
+                </button>
 
-            <div class="text-cyan-400 text-xs uppercase font-bold tracking-widest flex items-center gap-2">
-                <i data-lucide="compass" class="w-4 h-4"></i>
-                <span>Aims &amp; Scope</span>
+                <div class="text-cyan-400 text-xs uppercase font-bold tracking-widest flex items-center gap-2">
+                    <i data-lucide="compass" class="w-4 h-4"></i>
+                    <span>Aims &amp; Scope</span>
+                </div>
+                <h3 id="scopeTitle" class="text-xl font-bold text-white">Journal Scope &amp; Open Access Policy</h3>
+                <p id="scopeIntro" class="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
+                    The Journal of Research Foundation (JRF) publishes original research articles, short communications, and systematic reviews covering:
+                </p>
+                <ul id="scopeList" class="space-y-2 text-xs sm:text-sm text-slate-300 pl-4 border-l-2 border-cyan-500/40">
+                    <li>• Agricultural Sciences, Plant Pathology &amp; Postharvest Technology</li>
+                    <li>• Food Engineering, Fermentation &amp; Food Safety</li>
+                    <li>• Biotechnology, Applied Microbiology &amp; Environmental Water Quality</li>
+                    <li>• Biostatistics, Experimental Design &amp; Scientific Computing</li>
+                </ul>
+                <p id="scopeLicense" class="text-xs text-slate-400 pt-2">
+                    All published articles are distributed under the Creative Commons Attribution 4.0 International License (CC BY 4.0) with zero Article Processing Charges ($0 APC).
+                </p>
             </div>
-            <h3 id="scopeTitle" class="text-xl font-bold text-white">Journal Scope &amp; Open Access Policy</h3>
-            <p id="scopeIntro" class="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
-                The Journal of Research Foundation (JRF) publishes original research articles, short communications, and systematic reviews covering:
-            </p>
-            <ul id="scopeList" class="space-y-2 text-xs sm:text-sm text-slate-300 pl-4 border-l-2 border-cyan-500/40">
-                <li>• Agricultural Sciences, Plant Pathology &amp; Postharvest Technology</li>
-                <li>• Food Engineering, Fermentation &amp; Food Safety</li>
-                <li>• Biotechnology, Applied Microbiology &amp; Environmental Water Quality</li>
-                <li>• Biostatistics, Experimental Design &amp; Scientific Computing</li>
-            </ul>
-            <p id="scopeLicense" class="text-xs text-slate-400 pt-2">
-                All published articles are distributed under the Creative Commons Attribution 4.0 International License (CC BY 4.0) with zero Article Processing Charges ($0 APC).
-            </p>
+
+            <div class="lg:col-span-6 p-7 rounded-3xl card-glass space-y-4 relative">
+                <button type="button" onclick="openNewEditorModal()" class="edit-only hidden absolute top-5 right-5 px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-500/40 text-purple-300 hover:bg-purple-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1 transition-all">
+                    <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> + Add Member
+                </button>
+
+                <div class="text-purple-400 text-xs uppercase font-bold tracking-widest flex items-center gap-2">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                    <span>Editorial Board</span>
+                </div>
+                <h3 class="text-xl font-bold text-white">Editorial Leadership</h3>
+                <div id="editorialList" class="space-y-3 text-xs sm:text-sm">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
         </div>
 
-        <div class="lg:col-span-6 p-7 rounded-3xl card-glass space-y-4 relative">
-            <button type="button" onclick="openNewEditorModal()" class="edit-only hidden absolute top-5 right-5 px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-500/40 text-purple-300 hover:bg-purple-500 hover:text-navy-950 text-xs font-semibold flex items-center gap-1 transition-all">
-                <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> + Add Member
-            </button>
-
-            <div class="text-purple-400 text-xs uppercase font-bold tracking-widest flex items-center gap-2">
-                <i data-lucide="users" class="w-4 h-4"></i>
-                <span>Editorial Board</span>
+        <!-- Editorial Standards & Publication Ethics Strip (Required for DOAJ & Scopus Evaluation) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div class="p-5 rounded-2xl card-glass space-y-1.5">
+                <div class="flex items-center gap-2 text-emerald-400 font-bold uppercase tracking-wider text-[11px] font-mono">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i> Publication Ethics
+                </div>
+                <p class="text-slate-400 leading-relaxed">
+                    Aligned with COPE core practices. All submissions undergo originality and similarity screening prior to external peer review.
+                </p>
             </div>
-            <h3 class="text-xl font-bold text-white">Editorial Leadership</h3>
-            <div id="editorialList" class="space-y-3 text-xs sm:text-sm">
-                <!-- Populated dynamically -->
+            <div class="p-5 rounded-2xl card-glass space-y-1.5">
+                <div class="flex items-center gap-2 text-purple-300 font-bold uppercase tracking-wider text-[11px] font-mono">
+                    <i data-lucide="eye-off" class="w-4 h-4"></i> Double-Blind Review
+                </div>
+                <p class="text-slate-400 leading-relaxed">
+                    Every manuscript is evaluated independently by at least two qualified subject-matter reviewers with identities anonymized.
+                </p>
+            </div>
+            <div class="p-5 rounded-2xl card-glass space-y-1.5">
+                <div class="flex items-center gap-2 text-amber-300 font-bold uppercase tracking-wider text-[11px] font-mono">
+                    <i data-lucide="unlock" class="w-4 h-4"></i> Diamond Open Access
+                </div>
+                <p class="text-slate-400 leading-relaxed">
+                    Immediate free access under CC BY 4.0. Authors retain full copyright with $0 submission and $0 Article Processing Charges.
+                </p>
+            </div>
+            <div class="p-5 rounded-2xl card-glass space-y-1.5">
+                <div class="flex items-center gap-2 text-sky-300 font-bold uppercase tracking-wider text-[11px] font-mono">
+                    <i data-lucide="hard-drive" class="w-4 h-4"></i> Digital Preservation
+                </div>
+                <p class="text-slate-400 leading-relaxed">
+                    Full-text HTML and searchable PDFs are permanently archived in version-controlled repositories with persistent citation links.
+                </p>
             </div>
         </div>
     </section>
@@ -478,8 +563,9 @@
                 <div class="text-[11px] text-slate-500">Published by Research Foundation Cambodia</div>
             </div>
         </div>
-        <div class="flex items-center gap-4">
+        <div class="flex flex-wrap items-center gap-4">
             <a href="index.html" class="hover:text-emerald-400 transition-colors">Main Portal</a>
+            <a href="#indexing" class="hover:text-sky-400 transition-colors">Indexing</a>
             <a href="#current-issue" class="hover:text-purple-400 transition-colors">Current Issue</a>
             <a href="#archives" class="hover:text-amber-400 transition-colors">Archives</a>
             <a href="#submit" class="hover:text-emerald-400 transition-colors">Submit</a>
@@ -601,6 +687,29 @@
 
     const ORCID_SVG = `<svg class="w-4 h-4" viewBox="0 0 256 256" aria-label="ORCID iD"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#FFF" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM78.6 56.8c-5.7 0-10.3 4.6-10.3 10.3s4.6 10.3 10.3 10.3 10.3-4.6 10.3-10.3-4.6-10.3-10.3-10.3z"/></svg>`;
 
+    const INDEX_STATUS_STYLES = {
+        indexed: {
+            badge: "bg-emerald-500/15 border-emerald-500/40 text-emerald-300",
+            dot: "bg-emerald-400",
+            iconBg: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+        },
+        preprint: {
+            badge: "bg-sky-500/15 border-sky-500/40 text-sky-300",
+            dot: "bg-sky-400",
+            iconBg: "bg-sky-500/15 text-sky-400 border-sky-500/30"
+        },
+        applying: {
+            badge: "bg-amber-500/15 border-amber-500/40 text-amber-300",
+            dot: "bg-amber-400",
+            iconBg: "bg-amber-500/15 text-amber-400 border-amber-500/30"
+        },
+        planned: {
+            badge: "bg-purple-500/15 border-purple-500/40 text-purple-300",
+            dot: "bg-purple-400",
+            iconBg: "bg-purple-500/15 text-purple-400 border-purple-500/30"
+        }
+    };
+
     const DEFAULT_JOURNAL_DATA = {
         updatedAt: 1,
         hero: {
@@ -613,6 +722,63 @@
             statVolume: "Vol. 1, No. 1 (2026)",
             statLangs: "English"
         },
+        indexingNote: "Transparency Notice: JRF currently links Crossref DOIs via verified Research Square preprint archiving while preparing direct Crossref publisher membership. DOAJ evaluation is in progress, and Scopus application is scheduled upon completing the required publication history.",
+        indexing: [
+            {
+                id: "idx-scholar",
+                name: "Google Scholar",
+                statusType: "indexed",
+                statusLabel: "Indexed / Active",
+                icon: "graduation-cap",
+                description: "Full Highwire Press citation_* metadata, searchable PDFs, and automated sitemap.xml indexing.",
+                url: "https://scholar.google.com/"
+            },
+            {
+                id: "idx-crossref",
+                name: "Crossref DOI",
+                statusType: "preprint",
+                statusLabel: "Preprint DOI (Research Square)",
+                icon: "link-2",
+                description: "Articles link verified Crossref DOIs via Research Square preprint deposition while direct JRF Crossref prefix registration is in preparation.",
+                url: "https://www.crossref.org/"
+            },
+            {
+                id: "idx-orcid",
+                name: "ORCID Registry",
+                statusType: "indexed",
+                statusLabel: "Integrated",
+                icon: "badge-check",
+                description: "Verified researcher ORCID iDs embedded in article pages, HTML citation metadata, and editorial profiles.",
+                url: "https://orcid.org/"
+            },
+            {
+                id: "idx-doaj",
+                name: "DOAJ",
+                statusType: "applying",
+                statusLabel: "Application in Progress",
+                icon: "clock",
+                description: "Directory of Open Access Journals — compliant with CC BY 4.0, Zero-APC, and transparent peer-review standards.",
+                url: "https://doaj.org/"
+            },
+            {
+                id: "idx-scopus",
+                name: "Scopus (Elsevier)",
+                statusType: "planned",
+                statusLabel: "Planned Evaluation",
+                icon: "trending-up",
+                description: "Scheduled for CSAB submission upon completing a consistent two-year publication track record and ISSN registration.",
+                url: "https://www.scopus.com/"
+            },
+            {
+                id: "idx-issn",
+                name: "ISSN International",
+                statusType: "applying",
+                statusLabel: "Registration in Progress",
+                icon: "hash",
+                description: "Online e-ISSN assignment underway for formal bibliographic identification of Volume 1 (2026) onward.",
+                url: "https://portal.issn.org/"
+            }
+        ],
         issues: [
             {
                 id: "v1-i1",
@@ -685,6 +851,17 @@
 
     let journalData = {};
 
+    function ensureDataDefaults(dataObj) {
+        const merged = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_JOURNAL_DATA)), dataObj || {});
+        if (!Array.isArray(merged.indexing) || merged.indexing.length === 0) {
+            merged.indexing = JSON.parse(JSON.stringify(DEFAULT_JOURNAL_DATA.indexing));
+        }
+        if (!merged.indexingNote) {
+            merged.indexingNote = DEFAULT_JOURNAL_DATA.indexingNote;
+        }
+        return merged;
+    }
+
     // UTF-8 Base64 helpers
     function utf8ToBase64(str) {
         const bytes = new TextEncoder().encode(str);
@@ -737,7 +914,7 @@
             try { cachedData = JSON.parse(cached); } catch (e) {}
         }
 
-        journalData = cachedData || JSON.parse(JSON.stringify(DEFAULT_JOURNAL_DATA));
+        journalData = ensureDataDefaults(cachedData);
         if (sessionStorage.getItem('RF_ADMIN_LOGGED_IN') === 'true' || localStorage.getItem('RF_ADMIN_LOGGED_IN') === 'true') {
             isAdminLoggedIn = true;
             isEditMode = (localStorage.getItem('RF_ADMIN_EDIT_MODE') !== 'false');
@@ -795,7 +972,7 @@
         if (bestRemote) {
             const localDirty = localStorage.getItem('RF_JOURNAL_DIRTY') === 'true';
             if (!isAdminLoggedIn || !localDirty || (bestRemote.updatedAt || 0) >= (cachedData?.updatedAt || 0)) {
-                journalData = bestRemote;
+                journalData = ensureDataDefaults(bestRemote);
                 localStorage.setItem('RF_JOURNAL_DIRTY', 'false');
                 try {
                     localStorage.setItem('RF_JOURNAL_DATA', JSON.stringify(journalData));
@@ -876,7 +1053,6 @@
             );
 
             if (dataRes && dataRes.ok) {
-                // Also auto-update sitemap.xml so Google Scholar discovers new article URLs
                 await commitFileToGitHub(
                     'sitemap.xml',
                     generateSitemapXml(),
@@ -1045,7 +1221,7 @@
         await commitJournalToGitHub();
     }
 
-    // RENDER FUNCTIONS (GOOGLE SCHOLAR STATIC <a href> SAFE)
+    // RENDER FUNCTIONS
     function renderHero() {
         const h = journalData.hero || DEFAULT_JOURNAL_DATA.hero;
         document.getElementById('heroBadge').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${h.badge}</span>`;
@@ -1056,6 +1232,66 @@
         document.getElementById('statReview').textContent = h.statReview;
         document.getElementById('statVolume').textContent = h.statVolume;
         document.getElementById('statLangs').textContent = h.statLangs;
+    }
+
+    function renderIndexing() {
+        const grid = document.getElementById('indexingGrid');
+        const noteEl = document.getElementById('indexingNoteText');
+        const items = journalData.indexing || DEFAULT_JOURNAL_DATA.indexing;
+        const showEdit = (isAdminLoggedIn && isEditMode) ? '' : 'hidden';
+
+        if (noteEl) {
+            noteEl.textContent = journalData.indexingNote || DEFAULT_JOURNAL_DATA.indexingNote;
+        }
+
+        grid.innerHTML = items.map((item, idx) => {
+            const st = INDEX_STATUS_STYLES[item.statusType] || INDEX_STATUS_STYLES.planned;
+            const iconName = item.icon || 'database';
+            const titleBlock = item.url
+                ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="text-base font-bold text-white hover:text-sky-300 transition-colors inline-flex items-center gap-1.5">
+                       <span>${escapeHtml(item.name)}</span>
+                       <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-500"></i>
+                   </a>`
+                : `<span class="text-base font-bold text-white">${escapeHtml(item.name)}</span>`;
+
+            return `
+                <div class="p-5 rounded-3xl card-glass flex flex-col justify-between gap-3 relative">
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-2xl border flex items-center justify-center shrink-0 ${st.iconBg}">
+                                    <i data-lucide="${escapeHtml(iconName)}" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    ${titleBlock}
+                                    <div class="mt-1">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] font-mono font-semibold ${st.badge}">
+                                            <span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>
+                                            <span>${escapeHtml(item.statusLabel)}</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="edit-only ${showEdit} flex items-center gap-1 shrink-0">
+                                <button type="button" onclick="openEditIndexingModal(${idx})" class="p-1.5 rounded-lg bg-sky-500/20 text-sky-300 hover:bg-sky-500 hover:text-navy-950" title="Edit">
+                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button type="button" onclick="deleteIndexingItem(${idx})" class="p-1.5 rounded-lg bg-rose-500/20 text-rose-300 hover:bg-rose-500 hover:text-white" title="Delete">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            ${escapeHtml(item.description)}
+                        </p>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        lucide.createIcons();
     }
 
     function renderArchiveButtons() {
@@ -1100,14 +1336,15 @@
                         return `<span class="inline-flex items-center gap-1.5"><strong class="text-white font-medium">${au.name}</strong>${orcidIcon}</span>`;
                     }).join('');
 
+                    const isRsPreprint = art.doi && /10\.21203\/rs\./i.test(art.doi);
+                    const doiLabel = isRsPreprint ? 'Preprint DOI (Research Square):' : 'DOI:';
                     const doiHtml = art.doi
                         ? `<div class="flex flex-wrap items-center gap-2 text-xs font-mono">
-                               <span class="text-slate-400">DOI:</span>
+                               <span class="text-slate-400">${doiLabel}</span>
                                <a href="${art.doi.startsWith('http') ? art.doi : 'https://doi.org/' + art.doi}" target="_blank" rel="noopener" class="text-emerald-400 hover:underline break-all">${art.doi}</a>
                            </div>`
                         : '';
 
-                    // Static <a href="..."> anchors ensure Google Scholar crawls every HTML and PDF path reliably
                     const htmlBtn = art.htmlUrl
                         ? `<a href="${art.htmlUrl}" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center gap-2 transition-all shadow-md shadow-purple-950/50">
                                <i data-lucide="book-open" class="w-4 h-4"></i>
@@ -1261,6 +1498,7 @@
 
     function renderAll() {
         renderHero();
+        renderIndexing();
         renderArchiveButtons();
         renderIssuesAndArticles();
         renderScopeAndEditorial();
@@ -1499,37 +1737,37 @@ ${articleUrls}
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-slate-400 mb-1">Top Badge</label>
-                        <input id="editHeroBadge" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${h.badge}">
+                        <input id="editHeroBadge" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${escapeHtml(h.badge)}">
                     </div>
                     <div>
                         <label class="block text-slate-400 mb-1">Publisher &amp; Frequency</label>
-                        <input id="editHeroMeta" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${h.meta}">
+                        <input id="editHeroMeta" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${escapeHtml(h.meta)}">
                     </div>
                 </div>
                 <div>
                     <label class="block text-slate-400 mb-1">Journal Title</label>
-                    <input id="editHeroTitle" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${h.title}">
+                    <input id="editHeroTitle" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${escapeHtml(h.title)}">
                 </div>
                 <div>
                     <label class="block text-slate-400 mb-1">Journal Description</label>
-                    <textarea id="editHeroSub" rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${h.subtitle || ''}</textarea>
+                    <textarea id="editHeroSub" rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${escapeHtml(h.subtitle || '')}</textarea>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     <div>
                         <label class="block text-slate-400 mb-1">Publication Fee</label>
-                        <input id="editStatFee" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" value="${h.statFee}">
+                        <input id="editStatFee" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" value="${escapeHtml(h.statFee)}">
                     </div>
                     <div>
                         <label class="block text-slate-400 mb-1">Review Process</label>
-                        <input id="editStatReview" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" value="${h.statReview}">
+                        <input id="editStatReview" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" value="${escapeHtml(h.statReview)}">
                     </div>
                     <div>
                         <label class="block text-slate-400 mb-1">Current Volume</label>
-                        <input id="editStatVolume" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" value="${h.statVolume}">
+                        <input id="editStatVolume" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" value="${escapeHtml(h.statVolume)}">
                     </div>
                     <div>
                         <label class="block text-slate-400 mb-1">Language</label>
-                        <input id="editStatLangs" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" value="${h.statLangs}">
+                        <input id="editStatLangs" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" value="${escapeHtml(h.statLangs)}">
                     </div>
                 </div>
             </div>
@@ -1543,6 +1781,113 @@ ${articleUrls}
             journalData.hero.statVolume = document.getElementById('editStatVolume').value;
             journalData.hero.statLangs = document.getElementById('editStatLangs').value;
             renderHero();
+            await saveJournalState();
+        });
+    }
+
+    // 1B. ADD / EDIT / DELETE INDEXING STATUS CARDS
+    function buildIndexingFormHtml(item = null) {
+        const it = item || {
+            name: '',
+            statusType: 'applying',
+            statusLabel: 'Application in Progress',
+            icon: 'database',
+            description: '',
+            url: ''
+        };
+        return `
+            <div class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-400 mb-1">Database / Identifier Name</label>
+                        <input id="idxName" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${escapeHtml(it.name)}" placeholder="e.g., DOAJ, Scopus, Crossref">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Status Category (Color)</label>
+                        <select id="idxStatusType" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                            <option value="indexed" ${it.statusType === 'indexed' ? 'selected' : ''}>Indexed / Active (Emerald)</option>
+                            <option value="preprint" ${it.statusType === 'preprint' ? 'selected' : ''}>Preprint / Linked (Sky Blue)</option>
+                            <option value="applying" ${it.statusType === 'applying' ? 'selected' : ''}>Applying / In Progress (Amber)</option>
+                            <option value="planned" ${it.statusType === 'planned' ? 'selected' : ''}>Planned Evaluation (Purple)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-400 mb-1">Status Badge Label</label>
+                        <input id="idxStatusLabel" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${escapeHtml(it.statusLabel)}" placeholder="e.g., Indexed, Applying, Planned">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Lucide Icon Name</label>
+                        <input id="idxIcon" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs" value="${escapeHtml(it.icon || 'database')}" placeholder="graduation-cap, link-2, clock, database">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">Short Description</label>
+                    <textarea id="idxDesc" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs">${escapeHtml(it.description)}</textarea>
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">Reference / Portal URL (Optional)</label>
+                    <input id="idxUrl" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs" value="${escapeHtml(it.url || '')}" placeholder="https://...">
+                </div>
+            </div>
+        `;
+    }
+
+    function openNewIndexingModal() {
+        openModal('<i data-lucide="database" class="w-5 h-5 text-sky-400"></i> Add Indexing / Database Entry', buildIndexingFormHtml(null), async () => {
+            if (!Array.isArray(journalData.indexing)) journalData.indexing = [];
+            journalData.indexing.push({
+                id: 'idx_' + Date.now(),
+                name: document.getElementById('idxName').value.trim() || 'Database',
+                statusType: document.getElementById('idxStatusType').value,
+                statusLabel: document.getElementById('idxStatusLabel').value.trim() || 'Active',
+                icon: document.getElementById('idxIcon').value.trim() || 'database',
+                description: document.getElementById('idxDesc').value.trim(),
+                url: document.getElementById('idxUrl').value.trim()
+            });
+            renderIndexing();
+            await saveJournalState();
+        });
+    }
+
+    function openEditIndexingModal(idx) {
+        const item = journalData.indexing[idx];
+        openModal('<i data-lucide="pencil" class="w-5 h-5 text-sky-400"></i> Edit Indexing Status', buildIndexingFormHtml(item), async () => {
+            journalData.indexing[idx] = {
+                id: item.id || ('idx_' + Date.now()),
+                name: document.getElementById('idxName').value.trim() || 'Database',
+                statusType: document.getElementById('idxStatusType').value,
+                statusLabel: document.getElementById('idxStatusLabel').value.trim() || 'Active',
+                icon: document.getElementById('idxIcon').value.trim() || 'database',
+                description: document.getElementById('idxDesc').value.trim(),
+                url: document.getElementById('idxUrl').value.trim()
+            };
+            renderIndexing();
+            await saveJournalState();
+        });
+    }
+
+    async function deleteIndexingItem(idx) {
+        if (!isAdminLoggedIn) return;
+        if (confirm("Remove this indexing card?")) {
+            journalData.indexing.splice(idx, 1);
+            renderIndexing();
+            await saveJournalState();
+        }
+    }
+
+    function openEditIndexingNoteModal() {
+        openModal('<i data-lucide="info" class="w-5 h-5 text-sky-400"></i> Edit Indexing Transparency Notice', `
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-slate-400 mb-1">Transparency Notice</label>
+                    <textarea id="editIdxNote" rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs">${escapeHtml(journalData.indexingNote || DEFAULT_JOURNAL_DATA.indexingNote)}</textarea>
+                </div>
+            </div>
+        `, async () => {
+            journalData.indexingNote = document.getElementById('editIdxNote').value.trim();
+            renderIndexing();
             await saveJournalState();
         });
     }
@@ -1623,7 +1968,7 @@ ${articleUrls}
                 </div>
                 <div>
                     <label class="block text-slate-400 mb-1">Publication Meta</label>
-                    <input id="issMeta" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${iss.meta}">
+                    <input id="issMeta" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${escapeHtml(iss.meta)}">
                 </div>
                 <label class="flex items-center gap-2 text-xs text-slate-300 pt-1 cursor-pointer">
                     <input id="issIsCurrent" type="checkbox" ${iss.isCurrent ? 'checked' : ''} class="w-4 h-4 accent-purple-500">
@@ -1710,9 +2055,9 @@ ${articleUrls}
                 </div>
 
                 <div class="p-3 rounded-2xl bg-purple-950/30 border border-purple-500/40">
-                    <label class="block text-purple-300 font-semibold text-xs mb-1">DOI Auto-Fill (Optional)</label>
+                    <label class="block text-purple-300 font-semibold text-xs mb-1">Crossref / Research Square Preprint DOI Auto-Fill (Optional)</label>
                     <div class="flex items-center gap-2">
-                        <input id="artDoi" type="text" oninput="autoBuildCitationPreview()" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs" value="${a.doi || ''}" placeholder="https://doi.org/10.xxxx/...">
+                        <input id="artDoi" type="text" oninput="autoBuildCitationPreview()" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs" value="${escapeHtml(a.doi || '')}" placeholder="https://doi.org/10.21203/rs.3.rs-...">
                         <button type="button" onclick="fetchJournalDoi()" class="px-3 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs flex items-center gap-1 shrink-0">
                             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Fetch
                         </button>
@@ -1727,65 +2072,65 @@ ${articleUrls}
                     </div>
                     <div>
                         <label class="block text-slate-400 mb-1">Article ID (Slug)</label>
-                        <input id="artId" type="text" oninput="syncArticleIdPaths()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" value="${a.id}">
+                        <input id="artId" type="text" oninput="syncArticleIdPaths()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" value="${escapeHtml(a.id)}">
                     </div>
                     <div>
                         <label class="block text-slate-400 mb-1">Article Type</label>
-                        <input id="artType" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${a.type}">
+                        <input id="artType" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${escapeHtml(a.type)}">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
                     <div>
                         <label class="block text-slate-400 mb-1">Vol.</label>
-                        <input id="artVolume" type="text" oninput="autoBuildCitationPreview()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" value="${a.volume || '1'}">
+                        <input id="artVolume" type="text" oninput="autoBuildCitationPreview()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" value="${escapeHtml(a.volume || '1')}">
                     </div>
                     <div>
                         <label class="block text-slate-400 mb-1">Issue</label>
-                        <input id="artIssueNum" type="text" oninput="autoBuildCitationPreview()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" value="${a.issue || '1'}">
+                        <input id="artIssueNum" type="text" oninput="autoBuildCitationPreview()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" value="${escapeHtml(a.issue || '1')}">
                     </div>
                     <div>
                         <label class="block text-slate-400 mb-1">First Page</label>
-                        <input id="artFirstPage" type="text" oninput="autoBuildCitationPreview()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" value="${a.firstPage || '1'}">
+                        <input id="artFirstPage" type="text" oninput="autoBuildCitationPreview()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" value="${escapeHtml(a.firstPage || '1')}">
                     </div>
                     <div>
                         <label class="block text-slate-400 mb-1">Last Page</label>
-                        <input id="artLastPage" type="text" oninput="autoBuildCitationPreview()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" value="${a.lastPage || '12'}">
+                        <input id="artLastPage" type="text" oninput="autoBuildCitationPreview()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" value="${escapeHtml(a.lastPage || '12')}">
                     </div>
                     <div class="col-span-2 sm:col-span-1">
                         <label class="block text-slate-400 mb-1">Date</label>
-                        <input id="artPubDate" type="text" oninput="autoBuildCitationPreview()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" value="${a.pubDate}">
+                        <input id="artPubDate" type="text" oninput="autoBuildCitationPreview()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" value="${escapeHtml(a.pubDate)}">
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-slate-400 mb-1">Article Title *</label>
-                    <textarea id="artTitle" rows="2" oninput="autoBuildCitationPreview()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${a.title}</textarea>
+                    <textarea id="artTitle" rows="2" oninput="autoBuildCitationPreview()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${escapeHtml(a.title)}</textarea>
                 </div>
 
                 <div>
                     <label class="block text-slate-400 mb-1">Authors (one per line; format: <code class="text-emerald-400">Full Name | 0000-0000-0000-0000</code>)</label>
-                    <textarea id="artAuthors" rows="3" oninput="autoBuildCitationPreview()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" placeholder="In Sokra | 0009-0002-8842-8070&#10;Srun Somaly">${authorsLines}</textarea>
+                    <textarea id="artAuthors" rows="3" oninput="autoBuildCitationPreview()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" placeholder="In Sokra | 0009-0002-8842-8070&#10;Srun Somaly">${escapeHtml(authorsLines)}</textarea>
                 </div>
 
                 <div>
                     <label class="block text-slate-400 mb-1">Abstract</label>
-                    <textarea id="artAbstract" rows="4" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs">${a.abstract || ''}</textarea>
+                    <textarea id="artAbstract" rows="4" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs">${escapeHtml(a.abstract || '')}</textarea>
                 </div>
 
                 <div>
                     <label class="block text-slate-400 mb-1">APA 7th Citation (auto-updates as you type)</label>
-                    <textarea id="artCitation" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs">${a.citation || ''}</textarea>
+                    <textarea id="artCitation" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs">${escapeHtml(a.citation || '')}</textarea>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-slate-400 mb-1">Article HTML Path</label>
-                        <input id="artHtmlUrl" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs" value="${a.htmlUrl || ''}">
+                        <input id="artHtmlUrl" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs" value="${escapeHtml(a.htmlUrl || '')}">
                     </div>
                     <div>
                         <label class="block text-slate-400 mb-1">Full-Text PDF Path</label>
-                        <input id="artPdfUrl" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs" value="${a.pdfUrl || ''}">
+                        <input id="artPdfUrl" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs" value="${escapeHtml(a.pdfUrl || '')}">
                     </div>
                 </div>
             </div>
@@ -1861,19 +2206,19 @@ ${articleUrls}
             <div class="space-y-3">
                 <div>
                     <label class="block text-slate-400 mb-1">Heading</label>
-                    <input id="scTitle" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${sc.title}">
+                    <input id="scTitle" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${escapeHtml(sc.title)}">
                 </div>
                 <div>
                     <label class="block text-slate-400 mb-1">Introduction</label>
-                    <textarea id="scIntro" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${sc.intro}</textarea>
+                    <textarea id="scIntro" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${escapeHtml(sc.intro)}</textarea>
                 </div>
                 <div>
                     <label class="block text-slate-400 mb-1">Scope Bullet Points (one per line)</label>
-                    <textarea id="scItems" rows="4" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${(sc.items || []).join('\n')}</textarea>
+                    <textarea id="scItems" rows="4" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${escapeHtml((sc.items || []).join('\n'))}</textarea>
                 </div>
                 <div>
                     <label class="block text-slate-400 mb-1">License &amp; APC Statement</label>
-                    <textarea id="scLicense" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${sc.license}</textarea>
+                    <textarea id="scLicense" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${escapeHtml(sc.license)}</textarea>
                 </div>
             </div>
         `, async () => {
@@ -1925,19 +2270,19 @@ ${articleUrls}
             <div class="space-y-3">
                 <div>
                     <label class="block text-slate-400 mb-1">Role</label>
-                    <input id="edRole" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${ed.role}">
+                    <input id="edRole" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${escapeHtml(ed.role)}">
                 </div>
                 <div>
                     <label class="block text-slate-400 mb-1">Name</label>
-                    <input id="edName" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${ed.name}">
+                    <input id="edName" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${escapeHtml(ed.name)}">
                 </div>
                 <div>
                     <label class="block text-slate-400 mb-1">ORCID iD</label>
-                    <input id="edOrcid" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" value="${ed.orcid || ''}">
+                    <input id="edOrcid" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" value="${escapeHtml(ed.orcid || '')}">
                 </div>
                 <div>
                     <label class="block text-slate-400 mb-1">Affiliation</label>
-                    <textarea id="edAff" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${ed.affiliation}</textarea>
+                    <textarea id="edAff" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${escapeHtml(ed.affiliation)}</textarea>
                 </div>
             </div>
         `, async () => {
@@ -1965,15 +2310,15 @@ ${articleUrls}
             <div class="space-y-3">
                 <div>
                     <label class="block text-slate-400 mb-1">Heading</label>
-                    <input id="subHead" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${sub.heading || ''}">
+                    <input id="subHead" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" value="${escapeHtml(sub.heading || '')}">
                 </div>
                 <div>
                     <label class="block text-slate-400 mb-1">Submission Instructions</label>
-                    <textarea id="subDesc" rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${sub.desc || ''}</textarea>
+                    <textarea id="subDesc" rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">${escapeHtml(sub.desc || '')}</textarea>
                 </div>
                 <div>
                     <label class="block text-slate-400 mb-1">Editorial Office Email</label>
-                    <input id="subEmail" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs" value="${sub.email}">
+                    <input id="subEmail" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs" value="${escapeHtml(sub.email)}">
                 </div>
             </div>
         `, async () => {
