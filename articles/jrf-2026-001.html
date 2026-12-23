@@ -98,6 +98,26 @@
         .article-prose p { margin-bottom: 1rem; line-height: 1.8; color: #cbd5e1; }
         .article-prose h2 { font-size: 1.35rem; font-weight: 700; color: #ffffff; margin-top: 2rem; margin-bottom: 0.75rem; padding-bottom: 0.4rem; border-bottom: 1px solid rgba(148, 163, 184, 0.18); }
         .article-prose h3 { font-size: 1.05rem; font-weight: 600; color: #e2e8f0; margin-top: 1.35rem; margin-bottom: 0.5rem; }
+    
+        /* Editor Mode Styles */
+        body.editor-active [data-editable="true"] {
+            outline: 1px dashed rgba(168, 85, 247, 0.45);
+            outline-offset: 3px;
+            border-radius: 6px;
+            transition: outline-color 0.15s, background-color 0.15s;
+        }
+        body.editor-active [data-editable="true"]:hover {
+            outline-color: rgba(168, 85, 247, 0.9);
+            background-color: rgba(168, 85, 247, 0.06);
+        }
+        body.editor-active [data-editable="true"]:focus {
+            outline: 2px solid #10b981;
+            background-color: rgba(16, 185, 129, 0.08);
+        }
+        .editor-only { display: none; }
+        body.editor-active .editor-only { display: flex; }
+        body.editor-active .editor-only-block { display: block; }
+        .editor-only-block { display: none; }
     </style>
 </head>
 
@@ -120,6 +140,9 @@
             <span>Journal of Research Foundation</span>
         </a>
         <div class="flex items-center gap-2 text-xs">
+            <button id="toggleEditBtn" type="button" onclick="toggleEditorMode()" class="px-3 py-1.5 rounded-lg bg-purple-600/20 hover:bg-purple-600 border border-purple-500/40 text-purple-200 hover:text-white font-semibold flex items-center gap-1.5 transition-all">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i> <span id="toggleEditLabel">Edit Mode</span>
+            </button>
             <a href="../journal.html" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:text-white flex items-center gap-1.5">
                 <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Archives
             </a>
@@ -129,6 +152,88 @@
         </div>
     </div>
 </header>
+
+<!-- FLOATING EDITOR TOOLBAR (VISIBLE ONLY IN EDIT MODE) -->
+<div id="editorToolbar" class="editor-only sticky top-16 z-30 bg-slate-900/95 backdrop-blur-xl border-b border-purple-500/40 shadow-2xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <!-- Text Formatting Controls -->
+        <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2 py-1 rounded-md bg-purple-600/30 text-purple-200 font-mono font-bold mr-1">EDITING</span>
+            <button type="button" onmousedown="event.preventDefault(); execFmt('bold')" title="Bold" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold">B</button>
+            <button type="button" onmousedown="event.preventDefault(); execFmt('italic')" title="Italic (e.g. Bacillus)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white italic">I</button>
+            <button type="button" onmousedown="event.preventDefault(); execFmt('superscript')" title="Superscript (e.g. 10⁵)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white">X<sup>2</sup></button>
+            <button type="button" onmousedown="event.preventDefault(); execFmt('subscript')" title="Subscript (e.g. H₂O)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white">X<sub>2</sub></button>
+            <span class="text-slate-600 mx-1">|</span>
+            <button type="button" onclick="openInsertFigureModal()" class="px-3 py-1.5 rounded-lg bg-sky-600/20 hover:bg-sky-600 border border-sky-500/40 text-sky-200 hover:text-white font-semibold flex items-center gap-1.5 transition-all">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> Add New Figure
+            </button>
+            <button type="button" onclick="addHighlightItem()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center gap-1">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Highlight
+            </button>
+            <button type="button" onclick="addReferenceItem()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center gap-1">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Reference
+            </button>
+        </div>
+
+        <!-- Save / Export Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 text-slate-300 cursor-pointer select-none mr-1" title="When checked, downloaded HTML is clean for public publishing without the Edit button">
+                <input id="stripEditorOnExport" type="checkbox" checked class="accent-emerald-500 rounded">
+                <span>Clean publish export</span>
+            </label>
+            <button type="button" onclick="saveDraftToBrowser()" class="px-3 py-1.5 rounded-lg bg-amber-600/20 hover:bg-amber-600 border border-amber-500/40 text-amber-200 hover:text-white font-semibold flex items-center gap-1.5 transition-all">
+                <i data-lucide="save" class="w-3.5 h-3.5"></i> Save Draft
+            </button>
+            <button type="button" onclick="exportHtmlFile()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center gap-1.5 transition-all shadow-lg shadow-emerald-950/40">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Download HTML
+            </button>
+            <button type="button" onclick="resetDraft()" title="Clear saved browser draft and reload original" class="px-2.5 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600 border border-rose-500/40 text-rose-200 hover:text-white flex items-center gap-1 transition-all">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ADD NEW FIGURE MODAL -->
+<div id="addFigModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-slate-900 border border-slate-700 p-6 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="image-plus" class="w-5 h-5 text-sky-400"></i> Insert New Figure
+            </h3>
+            <button type="button" onclick="closeInsertFigureModal()" class="text-slate-400 hover:text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <div class="space-y-3 text-xs sm:text-sm">
+            <div>
+                <label class="block text-slate-300 font-semibold mb-1">Insert into Section</label>
+                <select id="newFigSection" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white">
+                    <option value="results">3. Results</option>
+                    <option value="methods">2. Materials and Methods</option>
+                    <option value="discussion">4. Discussion</option>
+                    <option value="introduction">1. Introduction</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-slate-300 font-semibold mb-1">Upload Image File (PNG, JPG, WebP)</label>
+                <input id="newFigFile" type="file" accept="image/*" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-slate-300 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-purple-600 file:text-white file:text-xs file:font-semibold hover:file:bg-purple-500">
+            </div>
+            <div>
+                <label class="block text-slate-300 font-semibold mb-1">Or Image URL / Relative Path</label>
+                <input id="newFigUrl" type="text" placeholder="images/jrf-2026-001/fig6.png" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white">
+            </div>
+            <div>
+                <label class="block text-slate-300 font-semibold mb-1">Figure Caption</label>
+                <textarea id="newFigCaption" rows="3" placeholder="Fig. 6. Description of the figure..." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white"></textarea>
+            </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeInsertFigureModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">Cancel</button>
+            <button type="button" onclick="confirmInsertFigure()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">Insert Figure</button>
+        </div>
+    </div>
+</div>
 
 <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
 
@@ -206,10 +311,21 @@
                 </ul>
             </div>
 
-            <div class="pt-5 border-t border-slate-800 space-y-3">
-                <h2 class="text-sm font-mono uppercase tracking-wider text-purple-300 font-bold">Graphical Abstract</h2>
-                <div class="rounded-2xl overflow-hidden bg-white p-2 border border-slate-700">
-                    <img src="images/jrf-2026-001/graphical-abstract.png" alt="Graphical Abstract: Isolation, 30-fold serial dilution, Poisson enumeration, and Gram-positive bacilli characterization from Kratie agricultural soil" class="w-full h-auto rounded-xl" loading="lazy">
+            <div class="pt-5 border-t border-slate-800 space-y-3" data-figure-box="true">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-sm font-mono uppercase tracking-wider text-purple-300 font-bold">Graphical Abstract</h2>
+                    <div class="editor-only items-center gap-2 text-xs">
+                        <label class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold cursor-pointer flex items-center gap-1.5 transition-all">
+                            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Picture
+                            <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this)">
+                        </label>
+                        <button type="button" onclick="promptImageUrl(this)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center gap-1">
+                            <i data-lucide="link" class="w-3.5 h-3.5"></i> Set URL
+                        </button>
+                    </div>
+                </div>
+                <div class="rounded-2xl overflow-hidden bg-white p-2 border border-slate-700 flex justify-center">
+                    <img src="images/jrf-2026-001/graphical-abstract.png" alt="Graphical Abstract: Isolation, 30-fold serial dilution, Poisson enumeration, and Gram-positive bacilli characterization from Kratie agricultural soil" class="w-full h-auto rounded-xl" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/1200x480/0f172a/a855f7?text=Graphical+Abstract+(Enable+Edit+Mode+to+Upload+Picture)';">
                 </div>
             </div>
         </section>
@@ -327,9 +443,28 @@
                     </div>
                 </div>
 
-                <figure class="my-6 p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3">
+                <figure class="my-6 p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3" data-figure-box="true">
+                    <div class="editor-only flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800 text-xs">
+                        <span class="font-mono text-purple-300 font-semibold">Figure 1 Controls</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <label class="px-3 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold cursor-pointer flex items-center gap-1.5 transition-all">
+                                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Picture
+                                <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this)">
+                            </label>
+                            <button type="button" onclick="promptImageUrl(this)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center gap-1">
+                                <i data-lucide="link" class="w-3.5 h-3.5"></i> URL
+                            </button>
+                            <label class="inline-flex items-center gap-1 text-slate-400">
+                                <span>Width:</span>
+                                <input type="range" min="40" max="100" value="100" oninput="resizeFigureImg(this)" class="w-16 accent-purple-500">
+                            </label>
+                            <button type="button" onclick="removeFigureBox(this)" title="Remove this figure" class="px-2 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white transition-all">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
                     <div class="rounded-xl overflow-hidden bg-white p-2 flex justify-center">
-                        <img src="images/jrf-2026-001/fig1.png" alt="30-fold serial dilution and plate isolation workflow" class="max-w-full h-auto rounded-lg" loading="lazy">
+                        <img src="images/jrf-2026-001/fig1.png" alt="30-fold serial dilution and plate isolation workflow" class="max-w-full h-auto rounded-lg" style="width: 100%;" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/1000x500/0f172a/38bdf8?text=Figure+1+(Enable+Edit+Mode+to+Upload+Picture)';">
                     </div>
                     <figcaption class="text-xs sm:text-sm text-slate-400 leading-relaxed">
                         <strong>Fig. 1. </strong>Schematic overview of the 30-fold serial dilution series (30⁻¹ to 30⁻⁴), spread-plate inoculation on Nutrient Agar (NA), four-quadrant streak plating, and downstream morphological characterization workflow.
@@ -362,9 +497,28 @@
 
                 <h3>3.1. Preparation and formulation of culture media</h3>
                 <p>Both NA and PDA media were successfully prepared, autoclaved, and solidified into clear, uniform, gel-like plates suitable for surface inoculation. Visual inspection of the dehydrated powders confirmed distinct physical textures: NA powder (6.0 g per 200 mL) appeared as a fine, pale cream powder, whereas PDA powder (8.0 g per 200 mL) exhibited a coarser, granular cream-tan consistency (Fig. 2). The manufacturer labels verified the nutritional divergence between the protein/peptone-based NA formulation (28.0 g/L standard) and the carbohydrate-rich PDA formulation (39.0 g/L standard, derived from 200 g/L potato infusion plus 20 g/L dextrose).</p>
-                <figure class="my-6 p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3">
+                <figure class="my-6 p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3" data-figure-box="true">
+                    <div class="editor-only flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800 text-xs">
+                        <span class="font-mono text-purple-300 font-semibold">Figure 2 Controls</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <label class="px-3 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold cursor-pointer flex items-center gap-1.5 transition-all">
+                                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Picture
+                                <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this)">
+                            </label>
+                            <button type="button" onclick="promptImageUrl(this)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center gap-1">
+                                <i data-lucide="link" class="w-3.5 h-3.5"></i> URL
+                            </button>
+                            <label class="inline-flex items-center gap-1 text-slate-400">
+                                <span>Width:</span>
+                                <input type="range" min="40" max="100" value="100" oninput="resizeFigureImg(this)" class="w-16 accent-purple-500">
+                            </label>
+                            <button type="button" onclick="removeFigureBox(this)" title="Remove this figure" class="px-2 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white transition-all">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
                     <div class="rounded-xl overflow-hidden bg-white p-2 flex justify-center">
-                        <img src="images/jrf-2026-001/fig2.png" alt="Preparation of Nutrient Agar and Potato Dextrose Agar media" class="max-w-full h-auto rounded-lg" loading="lazy">
+                        <img src="images/jrf-2026-001/fig2.png" alt="Preparation of Nutrient Agar and Potato Dextrose Agar media" class="max-w-full h-auto rounded-lg" style="width: 100%;" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/1000x500/0f172a/38bdf8?text=Figure+2+(Enable+Edit+Mode+to+Upload+Picture)';">
                     </div>
                     <figcaption class="text-xs sm:text-sm text-slate-400 leading-relaxed">
                         <strong>Fig. 2. </strong>Preparation of microbiological culture media: (A) weighing of 6.0 g Nutrient Agar (NA) powder; (B) commercial NA container (SRL REF 63971); (C) weighing of 8.0 g Potato Dextrose Agar (PDA) powder; and (D) commercial PDA container (SRL REF 71788).
@@ -434,9 +588,28 @@
                     <p class="text-xs text-slate-400 italic"><em>*Note: EAPC = Estimated Aerobic Plate Count; RSE = Poisson relative standard error (100/√N). Duplicate 30⁻³ plates: mean = 10.5 ± 0.71 CFU (CV = 6.7%), corresponding to 2.84 × 10⁶ ± 1.91 × 10⁵ CFU/g (6.45 log₁₀ CFU/g).</em></p>
                 </div>
 
-                <figure class="my-6 p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3">
+                <figure class="my-6 p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3" data-figure-box="true">
+                    <div class="editor-only flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800 text-xs">
+                        <span class="font-mono text-purple-300 font-semibold">Figure 3 Controls</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <label class="px-3 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold cursor-pointer flex items-center gap-1.5 transition-all">
+                                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Picture
+                                <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this)">
+                            </label>
+                            <button type="button" onclick="promptImageUrl(this)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center gap-1">
+                                <i data-lucide="link" class="w-3.5 h-3.5"></i> URL
+                            </button>
+                            <label class="inline-flex items-center gap-1 text-slate-400">
+                                <span>Width:</span>
+                                <input type="range" min="40" max="100" value="100" oninput="resizeFigureImg(this)" class="w-16 accent-purple-500">
+                            </label>
+                            <button type="button" onclick="removeFigureBox(this)" title="Remove this figure" class="px-2 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white transition-all">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
                     <div class="rounded-xl overflow-hidden bg-white p-2 flex justify-center">
-                        <img src="images/jrf-2026-001/fig3.png" alt="Quantitative enumeration and viable bacterial concentration across dilutions" class="max-w-full h-auto rounded-lg" loading="lazy">
+                        <img src="images/jrf-2026-001/fig3.png" alt="Quantitative enumeration and viable bacterial concentration across dilutions" class="max-w-full h-auto rounded-lg" style="width: 100%;" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/1000x500/0f172a/38bdf8?text=Figure+3+(Enable+Edit+Mode+to+Upload+Picture)';">
                     </div>
                     <figcaption class="text-xs sm:text-sm text-slate-400 leading-relaxed">
                         <strong>Fig. 3. </strong>Quantitative enumeration of culturable soil bacteria on Nutrient Agar: (A) colony counts per plate across 30⁻², 30⁻³ (mean with individual replicate points shown), and 30⁻⁴ dilutions relative to the FDA BAM countable range (25–250 CFU, shaded green); (B) corresponding log₁₀ viable bacterial load (CFU/g soil), illustrating apparent inflation for sub-countable (&lt;25 CFU) dilutions.
@@ -494,9 +667,28 @@
                     </div>
                 </div>
 
-                <figure class="my-6 p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3">
+                <figure class="my-6 p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3" data-figure-box="true">
+                    <div class="editor-only flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800 text-xs">
+                        <span class="font-mono text-purple-300 font-semibold">Figure 4 Controls</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <label class="px-3 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold cursor-pointer flex items-center gap-1.5 transition-all">
+                                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Picture
+                                <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this)">
+                            </label>
+                            <button type="button" onclick="promptImageUrl(this)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center gap-1">
+                                <i data-lucide="link" class="w-3.5 h-3.5"></i> URL
+                            </button>
+                            <label class="inline-flex items-center gap-1 text-slate-400">
+                                <span>Width:</span>
+                                <input type="range" min="40" max="100" value="100" oninput="resizeFigureImg(this)" class="w-16 accent-purple-500">
+                            </label>
+                            <button type="button" onclick="removeFigureBox(this)" title="Remove this figure" class="px-2 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white transition-all">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
                     <div class="rounded-xl overflow-hidden bg-white p-2 flex justify-center">
-                        <img src="images/jrf-2026-001/fig4.png" alt="Macroscopic bacterial colony growth on Nutrient Agar spread plates" class="max-w-full h-auto rounded-lg" loading="lazy">
+                        <img src="images/jrf-2026-001/fig4.png" alt="Macroscopic bacterial colony growth on Nutrient Agar spread plates" class="max-w-full h-auto rounded-lg" style="width: 100%;" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/1000x500/0f172a/38bdf8?text=Figure+4+(Enable+Edit+Mode+to+Upload+Picture)';">
                     </div>
                     <figcaption class="text-xs sm:text-sm text-slate-400 leading-relaxed">
                         <strong>Fig. 4. </strong>Macroscopic bacterial colony growth on Nutrient Agar (NA) spread plates after 24 h incubation, ordered by increasing dilution: (A) 30⁻² dilution (Sample 1, 27 CFU); (B) 30⁻³ dilution, Replicate 1 (Sample 2, 10 CFU); (C) 30⁻³ dilution, Replicate 2 (Sample 3, 11 CFU); and (D) 30⁻⁴ dilution (Sample 4, 8 CFU).
@@ -544,9 +736,28 @@
                     </div>
                 </div>
 
-                <figure class="my-6 p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3">
+                <figure class="my-6 p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3" data-figure-box="true">
+                    <div class="editor-only flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800 text-xs">
+                        <span class="font-mono text-purple-300 font-semibold">Figure 5 Controls</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <label class="px-3 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold cursor-pointer flex items-center gap-1.5 transition-all">
+                                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Picture
+                                <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this)">
+                            </label>
+                            <button type="button" onclick="promptImageUrl(this)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center gap-1">
+                                <i data-lucide="link" class="w-3.5 h-3.5"></i> URL
+                            </button>
+                            <label class="inline-flex items-center gap-1 text-slate-400">
+                                <span>Width:</span>
+                                <input type="range" min="40" max="100" value="100" oninput="resizeFigureImg(this)" class="w-16 accent-purple-500">
+                            </label>
+                            <button type="button" onclick="removeFigureBox(this)" title="Remove this figure" class="px-2 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white transition-all">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
                     <div class="rounded-xl overflow-hidden bg-white p-2 flex justify-center">
-                        <img src="images/jrf-2026-001/fig5.png" alt="Digital light micrographs of Gram-stained Gram-positive soil bacilli" class="max-w-full h-auto rounded-lg" loading="lazy">
+                        <img src="images/jrf-2026-001/fig5.png" alt="Digital light micrographs of Gram-stained Gram-positive soil bacilli" class="max-w-full h-auto rounded-lg" style="width: 100%;" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/1000x500/0f172a/38bdf8?text=Figure+5+(Enable+Edit+Mode+to+Upload+Picture)';">
                     </div>
                     <figcaption class="text-xs sm:text-sm text-slate-400 leading-relaxed">
                         <strong>Fig. 5. </strong>Digital light micrographs of Gram-stained bacterial isolates purified from Kratie agricultural soil on Nutrient Agar: (A) dispersed Gram-positive purple rod-shaped bacilli occurring as single cells and pairs; (B) short chains and dividing Gram-positive rods; and (C) dense chains and aggregates of Gram-positive bacilli.
@@ -664,21 +875,282 @@
 </main>
 
 <script>
+    const DRAFT_STORAGE_KEY = 'jrf_2026_001_editor_draft_v1';
+    let isEditorMode = false;
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-message').textContent = msg;
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        setTimeout(() => {
+            toast.classList.add('translate-y-20', 'opacity-0');
+            toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 3000);
+    }
+
     function copyText(elementId) {
         const text = document.getElementById(elementId)?.textContent.trim();
         if (!text) return;
-        navigator.clipboard.writeText(text).then(() => {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = 'Citation copied to clipboard!';
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-            setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-                toast.classList.remove('translate-y-0', 'opacity-100');
-            }, 3000);
-        });
+        navigator.clipboard.writeText(text).then(() => showToast('Citation copied to clipboard!'));
     }
-    window.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+
+    function getEditableElements() {
+        return document.querySelectorAll(
+            'article h1, article h2, article h3, article p, article figcaption, article li, article td, article th, #apaCitation, #bibtexCitation'
+        );
+    }
+
+    function toggleEditorMode(forceState) {
+        isEditorMode = typeof forceState === 'boolean' ? forceState : !isEditorMode;
+        document.body.classList.toggle('editor-active', isEditorMode);
+
+        const label = document.getElementById('toggleEditLabel');
+        const btn = document.getElementById('toggleEditBtn');
+        if (label) label.textContent = isEditorMode ? 'Exit Edit Mode' : 'Edit Mode';
+        if (btn) {
+            btn.classList.toggle('bg-emerald-600', isEditorMode);
+            btn.classList.toggle('text-white', isEditorMode);
+        }
+
+        getEditableElements().forEach(el => {
+            if (isEditorMode) {
+                el.setAttribute('contenteditable', 'true');
+                el.setAttribute('data-editable', 'true');
+            } else {
+                el.removeAttribute('contenteditable');
+                el.removeAttribute('data-editable');
+            }
+        });
+
+        if (isEditorMode) {
+            showToast('Edit Mode enabled — click any text to edit or upload pictures.');
+        } else {
+            showToast('Preview Mode — changes kept in page.');
+        }
+    }
+
+    function execFmt(cmd) {
+        document.execCommand(cmd, false, null);
+    }
+
+    function handleImageUpload(inputEl) {
+        const file = inputEl.files && inputEl.files[0];
+        if (!file) return;
+        const box = inputEl.closest('[data-figure-box="true"]');
+        const img = box ? box.querySelector('img') : null;
+        if (!img) return;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            img.src = e.target.result;
+            showToast('Picture uploaded: ' + file.name);
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function promptImageUrl(btnEl) {
+        const box = btnEl.closest('[data-figure-box="true"]');
+        const img = box ? box.querySelector('img') : null;
+        if (!img) return;
+        const current = img.getAttribute('src') || '';
+        const nextUrl = prompt('Enter image URL or relative path (e.g., images/jrf-2026-001/fig1.png):', current.startsWith('data:') ? '' : current);
+        if (nextUrl && nextUrl.trim()) {
+            img.src = nextUrl.trim();
+            showToast('Image path updated!');
+        }
+    }
+
+    function resizeFigureImg(rangeEl) {
+        const box = rangeEl.closest('[data-figure-box="true"]');
+        const img = box ? box.querySelector('img') : null;
+        if (img) img.style.width = rangeEl.value + '%';
+    }
+
+    function removeFigureBox(btnEl) {
+        const box = btnEl.closest('[data-figure-box="true"]');
+        if (box && confirm('Remove this figure from the article?')) {
+            box.remove();
+            showToast('Figure removed.');
+        }
+    }
+
+    function openInsertFigureModal() {
+        const modal = document.getElementById('addFigModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeInsertFigureModal() {
+        const modal = document.getElementById('addFigModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    function buildFigureElement(imgSrc, captionText) {
+        const fig = document.createElement('figure');
+        fig.className = 'my-6 p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3';
+        fig.setAttribute('data-figure-box', 'true');
+        fig.innerHTML = `
+            <div class="editor-only flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800 text-xs">
+                <span class="font-mono text-purple-300 font-semibold">Custom Figure Controls</span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <label class="px-3 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold cursor-pointer flex items-center gap-1.5 transition-all">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Picture
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this)">
+                    </label>
+                    <button type="button" onclick="promptImageUrl(this)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center gap-1">
+                        <i data-lucide="link" class="w-3.5 h-3.5"></i> URL
+                    </button>
+                    <label class="inline-flex items-center gap-1 text-slate-400">
+                        <span>Width:</span>
+                        <input type="range" min="40" max="100" value="100" oninput="resizeFigureImg(this)" class="w-16 accent-purple-500">
+                    </label>
+                    <button type="button" onclick="removeFigureBox(this)" title="Remove this figure" class="px-2 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white transition-all">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="rounded-xl overflow-hidden bg-white p-2 flex justify-center">
+                <img src="${imgSrc}" alt="Article figure" class="max-w-full h-auto rounded-lg" style="width: 100%;" loading="lazy">
+            </div>
+            <figcaption class="text-xs sm:text-sm text-slate-400 leading-relaxed" contenteditable="true" data-editable="true">
+                ${captionText || '<strong>Fig. 6.</strong> Enter figure caption here.'}
+            </figcaption>
+        `;
+        return fig;
+    }
+
+    function confirmInsertFigure() {
+        const secId = document.getElementById('newFigSection').value;
+        const fileInput = document.getElementById('newFigFile');
+        const urlInput = document.getElementById('newFigUrl').value.trim();
+        const capText = document.getElementById('newFigCaption').value.trim();
+        const targetSec = document.getElementById(secId);
+        if (!targetSec) return;
+
+        const insertWithSrc = (src) => {
+            const figEl = buildFigureElement(src, capText);
+            targetSec.appendChild(figEl);
+            lucide.createIcons();
+            closeInsertFigureModal();
+            fileInput.value = '';
+            document.getElementById('newFigUrl').value = '';
+            document.getElementById('newFigCaption').value = '';
+            figEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast('New figure inserted!');
+        };
+
+        if (fileInput.files && fileInput.files[0]) {
+            const reader = new FileReader();
+            reader.onload = (e) => insertWithSrc(e.target.result);
+            reader.readAsDataURL(fileInput.files[0]);
+        } else if (urlInput) {
+            insertWithSrc(urlInput);
+        } else {
+            insertWithSrc('https://placehold.co/1000x500/0f172a/38bdf8?text=New+Figure+(Click+Upload+Picture)');
+        }
+    }
+
+    function addHighlightItem() {
+        const ul = document.querySelector('#highlights ul');
+        if (!ul) return;
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2.5';
+        li.setAttribute('contenteditable', 'true');
+        li.setAttribute('data-editable', 'true');
+        li.innerHTML = '<span class="text-emerald-400 mt-1">•</span><span>New key highlight point...</span>';
+        ul.appendChild(li);
+        li.focus();
+        showToast('Highlight bullet added.');
+    }
+
+    function addReferenceItem() {
+        const ol = document.querySelector('#references ol');
+        if (!ol) return;
+        const li = document.createElement('li');
+        li.setAttribute('contenteditable', 'true');
+        li.setAttribute('data-editable', 'true');
+        li.innerHTML = 'Author, A. A. (2026). Title of article. <em>Journal Name</em>, <em>1</em>(1), 1–10. https://doi.org/10.xxxx/xxxxx';
+        ol.appendChild(li);
+        li.focus();
+        showToast('Reference entry added.');
+    }
+
+    function saveDraftToBrowser() {
+        const mainEl = document.querySelector('main');
+        if (!mainEl) return;
+        try {
+            localStorage.setItem(DRAFT_STORAGE_KEY, mainEl.innerHTML);
+            showToast('Draft saved in browser!');
+        } catch (err) {
+            showToast('Draft too large for browser storage — click Download HTML to save.');
+        }
+    }
+
+    function resetDraft() {
+        if (!confirm('Reset all unsaved edits and restore original article?')) return;
+        localStorage.removeItem(DRAFT_STORAGE_KEY);
+        location.reload();
+    }
+
+    function exportHtmlFile() {
+        const stripEditor = document.getElementById('stripEditorOnExport')?.checked;
+        // Clone the entire document so live editor state isn't disturbed
+        const clone = document.documentElement.cloneNode(true);
+
+        // Sync title & Google Scholar citation_title with edited H1
+        const h1Text = document.querySelector('article h1')?.textContent.trim();
+        if (h1Text) {
+            const titleEl = clone.querySelector('title');
+            if (titleEl) titleEl.textContent = h1Text + ' | Journal of Research Foundation';
+            const metaTitle = clone.querySelector('meta[name="citation_title"]');
+            if (metaTitle) metaTitle.setAttribute('content', h1Text);
+        }
+
+        // Clean editing attributes on clone
+        const cloneBody = clone.querySelector('body');
+        cloneBody.classList.remove('editor-active');
+        clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+        clone.querySelectorAll('[data-editable]').forEach(el => el.removeAttribute('data-editable'));
+
+        if (stripEditor) {
+            clone.querySelectorAll('#toggleEditBtn, #editorToolbar, #addFigModal, .editor-only, .editor-only-block').forEach(el => el.remove());
+        } else {
+            const lbl = clone.querySelector('#toggleEditLabel');
+            if (lbl) lbl.textContent = 'Edit Mode';
+            const btn = clone.querySelector('#toggleEditBtn');
+            if (btn) btn.classList.remove('bg-emerald-600', 'text-white');
+        }
+
+        const finalHtml = '<!DOCTYPE html>
+' + clone.outerHTML;
+        const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = stripEditor ? 'jrf-2026-001.html' : 'jrf-2026-001-editable.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(stripEditor ? 'Clean published HTML downloaded!' : 'Editable HTML downloaded!');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        // Restore saved browser draft if present
+        const saved = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (saved) {
+            const mainEl = document.querySelector('main');
+            if (mainEl) mainEl.innerHTML = saved;
+        }
+        lucide.createIcons();
+
+        // Auto-open Editor Mode if URL has ?edit=1
+        if (new URLSearchParams(window.location.search).get('edit') === '1') {
+            toggleEditorMode(true);
+        }
+    });
 </script>
 
 </body>
