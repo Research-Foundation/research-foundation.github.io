@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797958135716,
+  "updatedAt": 1797992480692,
   "hero": {
     "badge": "Open Access • Zero-APC • CC BY 4.0",
     "meta": "Publisher: Research Foundation Cambodia • Frequency: Biannual",
@@ -76,9 +76,9 @@
     {
       "id": "ed1",
       "role": "Editor-in-Chief",
-      "name": "In Sokra, M.Sc.",
+      "name": "In Sokra",
       "orcid": "0009-0002-8842-8070",
-      "affiliation": "Department of Food Engineering, Faculty of Agro-Industry, University of Kratie, Cambodia"
+      "affiliation": "Research Foundation, Kampong Cham, Cambodia\nFaculty of Agro-Industry, University of Kratie, Cambodia\nFaculty of Agronomy, University of Kratie, Cambodia"
     },
     {
       "id": "ed2",
