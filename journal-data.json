@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797996616812,
+  "updatedAt": 1797999802140,
   "hero": {
     "badge": "Open Access • Zero-APC • CC BY 4.0",
     "meta": "Publisher: Research Foundation Cambodia • Frequency: Biannual",
@@ -143,9 +143,9 @@
     {
       "id": "ed2",
       "role": "Associate Editors & Reviewers",
-      "name": "Editorial & Peer-Review Panel",
-      "orcid": "",
-      "affiliation": "Open call for academic reviewers in Plant Pathology, Food Science, Microbiology, and Biostatistics. Contact the editorial office to join."
+      "name": "Dr. Horn Sarun",
+      "orcid": "0009-0009-8775-2320",
+      "affiliation": "Royal University of Agriculture, Cambodia: Phnom Penh, KH"
     }
   ],
   "submit": {
