@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798082900717,
+  "updatedAt": 1798085524439,
   "hero": {
     "badge": "Open Access • Zero-APC • CC BY 4.0",
     "meta": "Publisher: Research Foundation Cambodia • Frequency: Biannual",
@@ -81,6 +81,29 @@
     }
   ],
   "articles": [
+    {
+      "id": "jrf-2026-002",
+      "issueId": "v1-i1",
+      "type": "Research Article",
+      "volume": "1",
+      "issue": "1",
+      "firstPage": "10",
+      "lastPage": "17",
+      "volPages": "Vol. 1, No. 1, pp. 10–17",
+      "pubDate": "2026-12-24",
+      "title": "Major Biotic Pathogens in Crop Production: Comparative Etiology, Symptomatology, and Diagnostic Advances Across Fungi, Oomycetes, Bacteria, Viruses, Phytoplasmas, and Nematodes",
+      "authors": [
+        {
+          "name": "Srun Somaly",
+          "orcid": "0009-0004-6252-3090"
+        }
+      ],
+      "doi": "https://researchfoundation.top/articles/jrf-2026-002.html",
+      "abstract": "Biotic plant pathogens constitute one of the most persistent constraints to global agricultural productivity, food security, and postharvest crop preservation. In modern field diagnostics, accurate disease management is frequently hindered by convergent symptom expression across taxonomically unrelated infectious agents and overlapping abiotic mimics. This review provides an integrative, comparative synthesis of the six principal groups of biotic plant pathogens—true fungi, fungus-like oomycetes, walled phytopathogenic bacteria, cell-wall-less phloem-limited phytoplasmas, plant viruses and subviral agents, and plant-parasitic nematodes. First, this review contrasts their cellular architecture, genome organization, trophic lifestyles (biotrophic, hemibiotrophic, and necrotrophic), and host colonization mechanisms. Second, it systematizes characteristic macroscopic signs and host symptomatology—from chitinous fungal acervuli and coenocytic oomycete sporangia to bacterial vascular ooze, viral systemic mosaic, phytoplasmal phyllody, and nematode-induced root-knot galls—highlighting diagnostic pitfalls where symptoms converge. Third, it evaluates the evolution of diagnostic methodologies from classical culture-based isolation, selective media, and microscopic morphometrics to serological immunoassays (ELISA and lateral flow devices), isothermal nucleic acid amplification (LAMP and RPA), CRISPR-Cas12a/13a biosensing, quantitative PCR, and portable high-throughput metagenomic sequencing. Finally, it synthesizes how rapid multi-kingdom diagnostics anchor integrated disease management (IDM), biological control deployment using adapted Trichoderma and Bacillus consortia, and phytosanitary quarantine enforcement across vulnerable cropping systems.",
+      "citation": "Somaly, S. (2026). Major biotic pathogens in crop production: Comparative etiology, symptomatology, and diagnostic advances across fungi, oomycetes, bacteria, viruses, phytoplasmas, and nematodes. Journal of Research Foundation, 1(1), 10–17. https://researchfoundation.top/articles/jrf-2026-002.html",
+      "htmlUrl": "articles/jrf-2026-002.html",
+      "pdfUrl": "articles/jrf-2026-002.pdf"
+    },
     {
       "id": "jrf-2026-001",
       "issueId": "v1-i1",
