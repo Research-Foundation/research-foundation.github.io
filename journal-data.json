@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798099115659,
+  "updatedAt": 1798099146475,
   "hero": {
     "badge": "Open Access • Zero-APC • CC BY 4.0",
     "meta": "Publisher: Research Foundation Cambodia • Frequency: Biannual",
@@ -61,8 +61,8 @@
     {
       "id": "idx-issn",
       "name": "ISSN International",
-      "statusType": "applying",
-      "statusLabel": "Registration in Progress",
+      "statusType": "planned",
+      "statusLabel": "Planned Evaluation",
       "icon": "hash",
       "description": "Online e-ISSN assignment underway for formal bibliographic identification of Volume 1 (2026) onward.",
       "url": "https://portal.issn.org/"
