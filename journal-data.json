@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798098990928,
+  "updatedAt": 1798099046177,
   "hero": {
     "badge": "Open Access • Zero-APC • CC BY 4.0",
     "meta": "Publisher: Research Foundation Cambodia • Frequency: Biannual",
@@ -25,10 +25,10 @@
     {
       "id": "idx-crossref",
       "name": "Crossref DOI",
-      "statusType": "preprint",
-      "statusLabel": "Preprint DOI (Research Square)",
+      "statusType": "applying",
+      "statusLabel": "In Progress",
       "icon": "link-2",
-      "description": "Articles link verified Crossref DOIs via Research Square preprint deposition while direct JRF Crossref prefix registration is in preparation.",
+      "description": "Applying",
       "url": "https://www.crossref.org/"
     },
     {
