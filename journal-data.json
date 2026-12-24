@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798086332894,
+  "updatedAt": 1798098990928,
   "hero": {
     "badge": "Open Access • Zero-APC • CC BY 4.0",
     "meta": "Publisher: Research Foundation Cambodia • Frequency: Biannual",
@@ -16,8 +16,8 @@
     {
       "id": "idx-scholar",
       "name": "Google Scholar",
-      "statusType": "indexed",
-      "statusLabel": "Indexed / Active",
+      "statusType": "applying",
+      "statusLabel": "In Progress",
       "icon": "graduation-cap",
       "description": "Full Highwire Press citation_* metadata, searchable PDFs, and automated sitemap.xml indexing.",
       "url": "https://scholar.google.com/"
