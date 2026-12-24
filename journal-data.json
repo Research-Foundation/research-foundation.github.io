@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798085524439,
+  "updatedAt": 1798086332894,
   "hero": {
     "badge": "Open Access • Zero-APC • CC BY 4.0",
     "meta": "Publisher: Research Foundation Cambodia • Frequency: Biannual",
@@ -84,7 +84,7 @@
     {
       "id": "jrf-2026-002",
       "issueId": "v1-i1",
-      "type": "Research Article",
+      "type": "Review Article",
       "volume": "1",
       "issue": "1",
       "firstPage": "10",
