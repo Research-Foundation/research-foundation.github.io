@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798099146475,
+  "updatedAt": 1798099162804,
   "hero": {
     "badge": "Open Access • Zero-APC • CC BY 4.0",
     "meta": "Publisher: Research Foundation Cambodia • Frequency: Biannual",
@@ -35,7 +35,7 @@
       "id": "idx-orcid",
       "name": "ORCID Registry",
       "statusType": "planned",
-      "statusLabel": "Planned",
+      "statusLabel": "Planned Evaluation",
       "icon": "badge-check",
       "description": "Verified researcher ORCID iDs embedded in article pages, HTML citation metadata, and editorial profiles.",
       "url": "https://orcid.org/"
