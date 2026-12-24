@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798099088404,
+  "updatedAt": 1798099115659,
   "hero": {
     "badge": "Open Access • Zero-APC • CC BY 4.0",
     "meta": "Publisher: Research Foundation Cambodia • Frequency: Biannual",
@@ -43,8 +43,8 @@
     {
       "id": "idx-doaj",
       "name": "DOAJ",
-      "statusType": "applying",
-      "statusLabel": "Application in Progress",
+      "statusType": "planned",
+      "statusLabel": "Planned Evaluation",
       "icon": "clock",
       "description": "Directory of Open Access Journals — compliant with CC BY 4.0, Zero-APC, and transparent peer-review standards.",
       "url": "https://doaj.org/"
